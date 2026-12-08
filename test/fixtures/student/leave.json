@@ -1,0 +1,140 @@
+{
+    "leave": [
+        {
+            "id": 11,
+            "start_date": "2026-12-21",
+            "end_date": "2026-12-21",
+            "days": 1,
+            "reason": "Passport office appointment.",
+            "status": "pending",
+            "received_at": "2026-11-29T15:28:41.876060Z",
+            "via": "student",
+            "after_absence": false,
+            "has_document": false,
+            "covers_assessment": false,
+            "can_withdraw": true
+        },
+        {
+            "id": 10,
+            "start_date": "2026-12-15",
+            "end_date": "2026-12-16",
+            "days": 2,
+            "reason": "Sister's graduation in Karachi.",
+            "status": "withdrawn",
+            "received_at": "2026-11-29T15:28:24.327194Z",
+            "via": "student",
+            "after_absence": false,
+            "has_document": true,
+            "covers_assessment": false,
+            "can_withdraw": false
+        },
+        {
+            "id": 5,
+            "start_date": "2026-12-08",
+            "end_date": "2026-12-09",
+            "days": 2,
+            "reason": "Cousin's wedding in Lahore.",
+            "status": "pending",
+            "received_at": "2026-11-29T15:28:11.753741Z",
+            "via": "student",
+            "after_absence": false,
+            "has_document": false,
+            "covers_assessment": false,
+            "can_withdraw": true
+        },
+        {
+            "id": 6,
+            "start_date": "2026-12-04",
+            "end_date": "2026-12-04",
+            "days": 1,
+            "reason": "Hospital appointment (orthodontist).",
+            "status": "pending",
+            "received_at": "2026-11-29T15:28:11.781401Z",
+            "via": "student",
+            "after_absence": false,
+            "has_document": false,
+            "covers_assessment": true,
+            "can_withdraw": true
+        },
+        {
+            "id": 9,
+            "start_date": "2026-11-10",
+            "end_date": "2026-11-10",
+            "days": 1,
+            "reason": "Dentist.",
+            "status": "withdrawn",
+            "received_at": "2026-11-07T04:00:00Z",
+            "via": "student",
+            "after_absence": false,
+            "has_document": false,
+            "covers_assessment": false,
+            "can_withdraw": false
+        },
+        {
+            "id": 7,
+            "start_date": "2026-10-20",
+            "end_date": "2026-10-21",
+            "days": 2,
+            "reason": "Family travel to Islamabad.",
+            "status": "approved",
+            "received_at": "2026-10-17T04:00:00Z",
+            "via": "parent_email",
+            "after_absence": false,
+            "has_document": false,
+            "covers_assessment": false,
+            "can_withdraw": false
+        },
+        {
+            "id": 8,
+            "start_date": "2026-09-30",
+            "end_date": "2026-09-30",
+            "days": 1,
+            "reason": "Driving test.",
+            "status": "declined",
+            "received_at": "2026-09-27T04:00:00Z",
+            "via": "student",
+            "after_absence": false,
+            "has_document": false,
+            "covers_assessment": false,
+            "can_withdraw": false
+        }
+    ],
+    "absences": [
+        {
+            "date": "2026-11-26",
+            "status": "open",
+            "documents_received_on": null,
+            "decision": ""
+        },
+        {
+            "date": "2026-10-14",
+            "status": "closed",
+            "documents_received_on": "2026-10-15",
+            "decision": "Treated as leave"
+        },
+        {
+            "date": "2026-10-02",
+            "status": "closed",
+            "documents_received_on": null,
+            "decision": "Uninformed absence stands"
+        },
+        {
+            "date": "2026-09-14",
+            "status": "closed",
+            "documents_received_on": null,
+            "decision": ""
+        },
+        {
+            "date": "2026-09-09",
+            "status": "closed",
+            "documents_received_on": null,
+            "decision": ""
+        },
+        {
+            "date": "2026-08-19",
+            "status": "closed",
+            "documents_received_on": null,
+            "decision": ""
+        }
+    ]
+}

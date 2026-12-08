@@ -12,127 +12,84 @@ class AppearancePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Translations.of(context).appearance;
-    return HScaffold(
-      appBar: HAppBar(title: t.title),
-      body: BlocBuilder<ThemeCubit, ThemeState>(
-        builder: (context, state) {
-          final cubit = context.read<ThemeCubit>();
-          final resolved = state.resolved;
-          return ListView(
-            padding: HSpace.page,
-            children: [
-              HText(t.modeTitle, style: HTextStyle.titleMd),
-              HSpace.gap3,
-              HSegmented<HThemeMode>(
-                segments: [
-                  HSegment(value: HThemeMode.system, label: t.modeSystem),
-                  HSegment(
-                    value: HThemeMode.light,
-                    label: t.modeLight,
-                    icon: HIcons.lightMode,
-                  ),
-                  HSegment(
-                    value: HThemeMode.dark,
-                    label: t.modeDark,
-                    icon: HIcons.darkMode,
-                  ),
-                ],
-                value: state.pref.mode,
-                onChanged: cubit.chooseMode,
-              ),
-              HSpace.gap8,
-              Row(
-                children: [
-                  Expanded(
-                    child: HText(t.presetTitle, style: HTextStyle.titleMd),
-                  ),
-                  if (!resolved.userCanOverride)
-                    HStatusPill(
-                      t.setByAdmin,
-                      tone: HTone.info,
-                      icon: HIcons.lock,
-                    ),
-                ],
-              ),
-              HSpace.gap2,
-              HText(
-                resolved.userCanOverride ? t.presetHint : t.presetLocked,
-                style: HTextStyle.bodySm,
-                tone: HTextTone.secondary,
-              ),
-              HSpace.gap4,
-              for (final preset in resolved.available) ...[
-                _PresetCard(
-                  preset: preset,
-                  selected: preset.id == resolved.preset.id,
-                  enabled: resolved.userCanOverride,
-                  dark: state.data.isDark,
-                  onTap: () => cubit.choosePreset(preset.id),
-                ),
-                HSpace.gap3,
-              ],
-              if (resolved.userCanOverride && state.pref.presetId != null)
-                HButton.ghost(
-                  label: t.resetPreset,
-                  onPressed: () => cubit.choosePreset(null),
-                  expand: true,
-                ),
-            ].hStaggered(context),
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _PresetCard extends StatelessWidget {
-  const _PresetCard({
-    required this.preset,
-    required this.selected,
-    required this.enabled,
-    required this.dark,
-    required this.onTap,
-  });
-
-  final HPreset preset;
-  final bool selected;
-  final bool enabled;
-  final bool dark;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.h.colors;
-    final scheme = preset.schemeFor(dark: dark);
-    return HCard(
-      onTap: enabled ? onTap : null,
-      borderColor: selected ? c.brand : null,
-      elevation: selected ? HCardElevation.raised : HCardElevation.flat,
-      semanticsLabel: preset.label,
-      child: Row(
-        children: [
-          _Swatches(scheme: scheme),
-          HSpace.hgap3,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return BlocBuilder<ThemeCubit, ThemeState>(
+      builder: (context, state) {
+        final cubit = context.read<ThemeCubit>();
+        final resolved = state.resolved;
+        final canPick = resolved.userCanOverride;
+        return HLargeTitleScaffold(
+          title: t.title,
+          grouped: true,
+          backLabel: Translations.of(context).common.back,
+          previousTitle: Translations.of(context).profile.title,
+          padding: const EdgeInsets.only(top: HSpace.x2, bottom: HSpace.x6),
+          children: [
+            HListSection(
+              header: t.modeTitle,
+              hasLeading: false,
               children: [
-                HText(preset.label, style: HTextStyle.titleMd),
-                if (preset.description.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  HText(
-                    preset.description,
-                    style: HTextStyle.bodySm,
-                    tone: HTextTone.secondary,
-                    maxLines: 2,
+                HListRow(
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: HSegmented<HThemeMode>(
+                      segments: [
+                        HSegment(value: HThemeMode.system, label: t.modeSystem),
+                        HSegment(
+                          value: HThemeMode.light,
+                          label: t.modeLight,
+                          icon: HIcons.lightMode,
+                        ),
+                        HSegment(
+                          value: HThemeMode.dark,
+                          label: t.modeDark,
+                          icon: HIcons.darkMode,
+                        ),
+                      ],
+                      value: state.pref.mode,
+                      onChanged: cubit.chooseMode,
+                    ),
                   ),
-                ],
+                ),
               ],
             ),
-          ),
-          if (selected) const HIcon(HIcons.checkCircle, tone: HTextTone.brand),
-        ],
-      ),
+            HListSection(
+              header: canPick
+                  ? t.presetTitle
+                  : '${t.presetTitle} · ${t.setByAdmin}',
+              footer: canPick ? t.presetHint : t.presetLocked,
+              children: [
+                for (final preset in resolved.available)
+                  HListTile(
+                    leading: _Swatches(
+                      scheme: preset.schemeFor(dark: state.data.isDark),
+                    ),
+                    title: preset.label,
+                    subtitle: preset.description.isEmpty
+                        ? null
+                        : preset.description,
+                    enabled: canPick,
+                    showChevron: false,
+                    trailing: preset.id == resolved.preset.id
+                        ? const HIcon(HIcons.check, tone: HTextTone.brand)
+                        : null,
+                    onTap: canPick ? () => cubit.choosePreset(preset.id) : null,
+                  ),
+              ],
+            ),
+            if (canPick && state.pref.presetId != null)
+              HListSection(
+                hasLeading: false,
+                children: [
+                  HListTile(
+                    title: t.resetPreset,
+                    showChevron: false,
+                    onTap: () => cubit.choosePreset(null),
+                  ),
+                ],
+              ),
+          ].hStaggered(context),
+        );
+      },
     );
   }
 }
@@ -144,8 +101,8 @@ class _Swatches extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: HSpace.x16,
-      height: HSpace.x12,
+      width: HListTile.leadingSize,
+      height: HListTile.leadingSize,
       padding: const EdgeInsets.all(HSpace.x1),
       decoration: BoxDecoration(
         color: scheme.surface,
@@ -153,14 +110,10 @@ class _Swatches extends StatelessWidget {
         border: Border.all(color: context.h.colors.outlineSoft),
       ),
       child: Row(
-        spacing: HSpace.x1,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: HSpace.x1 / 2,
         children: [
-          for (final color in [
-            scheme.brand,
-            scheme.brandSoft,
-            scheme.accent,
-            scheme.surfaceRaised,
-          ])
+          for (final color in [scheme.brand, scheme.brandSoft, scheme.accent])
             Expanded(
               child: DecoratedBox(
                 decoration: BoxDecoration(

@@ -1,0 +1,8 @@
+{
+    "status": 200,
+    "data": {
+        "type": "totp",
+        "created_at": 1795984896.692852,
+        "last_used_at": null
+    }
+}

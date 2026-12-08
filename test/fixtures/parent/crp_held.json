@@ -1,0 +1,23 @@
+{
+  "places": [
+    {
+      "id": 59,
+      "crp": 60,
+      "crp_name": "Law & policy",
+      "group": 75,
+      "group_name": "Law & policy · Group 1",
+      "student": 2151,
+      "student_name": "Rayan Naqvi",
+      "std_id": "2025000020",
+      "status": "held",
+      "status_label": "Seat held — awaiting payment",
+      "joined_on": "2026-12-01",
+      "counts_from": "2026-12-10",
+      "ended_on": null,
+      "fee_due": "6000.00",
+      "hold_expires_on": "2026-12-08",
+      "invoice": "INV-2026-000006"
+    }
+  ],
+  "blocked": false
+}

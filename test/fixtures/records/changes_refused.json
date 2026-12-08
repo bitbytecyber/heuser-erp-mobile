@@ -1,0 +1,157 @@
+{
+    "options": {
+        "enrolled": true,
+        "program": "A2 Level",
+        "count": 4,
+        "held": [
+            {
+                "course": 2,
+                "name": "Biology",
+                "section": "A2 BIO – Javed Khan Afridi",
+                "sections": [
+                    {
+                        "id": 6,
+                        "name": "A2 BIO – Dr. Hussham Arshad"
+                    }
+                ]
+            },
+            {
+                "course": 3,
+                "name": "Business Studies",
+                "section": "A2 BUS – Salman Amin",
+                "sections": [
+                    {
+                        "id": 8,
+                        "name": "A2 BUS – Asad Kothari"
+                    },
+                    {
+                        "id": 10,
+                        "name": "A2 BUS – Sohaib Munir"
+                    }
+                ]
+            },
+            {
+                "course": 15,
+                "name": "Psychology",
+                "section": "A2 PSY – Salman Amin",
+                "sections": []
+            },
+            {
+                "course": 16,
+                "name": "Sociology",
+                "section": "A2 SOC – Abdullah Shahmeer",
+                "sections": []
+            }
+        ],
+        "addable": [
+            {
+                "course": 1,
+                "name": "Accounting"
+            },
+            {
+                "course": 4,
+                "name": "Chemistry"
+            },
+            {
+                "course": 5,
+                "name": "Computer Science"
+            },
+            {
+                "course": 6,
+                "name": "Economics"
+            },
+            {
+                "course": 7,
+                "name": "English"
+            },
+            {
+                "course": 8,
+                "name": "Further Math"
+            },
+            {
+                "course": 9,
+                "name": "Information and Communication Technology"
+            },
+            {
+                "course": 10,
+                "name": "Islamic Studies"
+            },
+            {
+                "course": 11,
+                "name": "Law"
+            },
+            {
+                "course": 12,
+                "name": "Mathematics"
+            },
+            {
+                "course": 13,
+                "name": "Media Studies"
+            },
+            {
+                "course": 14,
+                "name": "Physics"
+            },
+            {
+                "course": 17,
+                "name": "Travel and Tourism"
+            },
+            {
+                "course": 18,
+                "name": "Urdu"
+            }
+        ],
+        "window": {
+            "gate1_from": "2026-11-14",
+            "gate1_to": "2026-11-24",
+            "gate2_from": "2026-11-25",
+            "gate2_to": "2026-11-26",
+            "decision_on": "2026-11-27",
+            "effective_on": "2026-11-29",
+            "appeals_decided_on": "2026-12-02",
+            "appeals_effective_on": "2026-12-06",
+            "backstop_on": "2026-12-20",
+            "opens_at": "2026-11-14T04:00:00Z",
+            "closes_at": "2026-11-18T12:00:00Z",
+            "appeal_by": "2026-12-01T12:00:00Z",
+            "materially_below": null,
+            "batch_issued_at": "2026-11-27T05:00:00.099998Z"
+        },
+        "phase": "late",
+        "open_request": null
+    },
+    "requests": [
+        {
+            "id": 20,
+            "student": 720,
+            "student_name": "Faris Ahmed",
+            "std_id": "2025000005",
+            "offering": 4,
+            "category": "drop",
+            "category_label": "Drop only",
+            "what": "drop Biology",
+            "reason": "The workload is too heavy with my other subjects.",
+            "raised_as": "student",
+            "raised_as_label": "The student",
+            "raised_by": "Faris Ahmed",
+            "submitted_at": "2026-11-16T05:00:00.000195Z",
+            "late": false,
+            "stage": "issued",
+            "stage_label": "Decision issued",
+            "outcome": "refused",
+            "outcome_label": "Refused",
+            "rule": "§21.2",
+            "effective_on": null,
+            "issued_at": "2026-11-27T05:00:00.080857Z",
+            "placed_group": null,
+            "from_group": null,
+            "to_group": null,
+            "subject": null,
+            "withdrawn_at": null,
+            "student_status": "Decision issued: refused",
+            "gate1_due": null,
+            "appeal": null,
+            "can_appeal": true
+        }
+    ]
+}

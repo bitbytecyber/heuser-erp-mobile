@@ -5,11 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:heuser_ds/heuser_ds.dart';
 import 'package:heuser_erp_mobile/core/i18n/failure_messages.dart';
 import 'package:heuser_erp_mobile/core/i18n/strings.g.dart';
-import 'package:heuser_erp_mobile/features/applications/presentation/widgets/application_card.dart';
 import 'package:heuser_erp_mobile/features/notifications/data/models/inbox_item.dart';
 import 'package:heuser_erp_mobile/features/notifications/domain/notification_link.dart';
 import 'package:heuser_erp_mobile/features/notifications/presentation/bloc/notifications_bloc.dart';
 import 'package:heuser_erp_mobile/features/notifications/presentation/cubit/unread_cubit.dart';
+import 'package:heuser_erp_mobile/features/notifications/presentation/widgets/notification_card.dart';
+import 'package:heuser_erp_mobile/features/notifications/presentation/widgets/notifications_skeleton.dart';
 
 /// Notifications tab: the inbox, newest first. Reads [NotificationsBloc]
 /// from the route and the shell's [UnreadCubit].
@@ -50,10 +51,17 @@ class NotificationsPage extends StatelessWidget {
       child: BlocBuilder<NotificationsBloc, NotificationsState>(
         builder: (context, state) {
           final bloc = context.read<NotificationsBloc>();
-          return HScaffold(
-            appBar: HAppBar(
+          return NotificationListener<ScrollNotification>(
+            onNotification: (n) {
+              if (state.items.isNotEmpty && n.metrics.extentAfter < 400) {
+                bloc.add(const NotificationsEvent.moreRequested());
+              }
+              return false;
+            },
+            child: HLargeTitleScaffold(
               title: t.notifications.title,
               showBack: false,
+              refreshLabel: t.common.loading,
               actions: [
                 if (state.anyUnread)
                   HButton.ghost(
@@ -65,82 +73,155 @@ class NotificationsPage extends StatelessWidget {
                     },
                   ),
               ],
+              onRefresh: () async {
+                bloc.add(const NotificationsEvent.refreshed());
+                unawaited(context.read<UnreadCubit>().refresh());
+                await bloc.stream
+                    .firstWhere((s) => !s.loading)
+                    .timeout(
+                      const Duration(seconds: 15),
+                      onTimeout: () => bloc.state,
+                    );
+              },
+              slivers: _slivers(context, state, t),
             ),
-            body: _body(context, state, t),
           );
         },
       ),
     );
   }
 
-  Widget _body(BuildContext context, NotificationsState state, Translations t) {
+  List<Widget> _slivers(
+    BuildContext context,
+    NotificationsState state,
+    Translations t,
+  ) {
     final bloc = context.read<NotificationsBloc>();
+    Widget fill(Widget child) =>
+        SliverFillRemaining(hasScrollBody: false, child: Center(child: child));
     if (state.loading) {
-      return const Center(child: HSpinner(size: HSpace.x7));
+      // Layout-exact skeleton: the real group header and cards, shimmering.
+      return const [SliverToBoxAdapter(child: NotificationsSkeleton())];
     }
     final f = state.failure;
     if (f != null && state.items.isEmpty) {
-      return Center(
-        child: HEmptyState(
-          icon: HIcons.warning,
-          tone: HTone.warning,
-          title: t.notifications.loadFailed,
-          message: failureMessage(f, t),
-          actionLabel: t.common.retry,
-          onAction: () => bloc.add(const NotificationsEvent.refreshed()),
+      return [
+        fill(
+          HEmptyState(
+            icon: HIcons.warning,
+            tone: HTone.warning,
+            title: t.notifications.loadFailed,
+            message: failureMessage(f, t),
+            actionLabel: t.common.retry,
+            onAction: () => bloc.add(const NotificationsEvent.refreshed()),
+          ),
         ),
-      );
+      ];
     }
     if (state.items.isEmpty) {
-      return Center(
-        child: HEmptyState(
-          icon: HIcons.bell,
-          tone: HTone.neutral,
-          title: t.notifications.emptyTitle,
-          message: t.notifications.emptyBody,
+      return [
+        fill(
+          HEmptyState(
+            icon: HIcons.bell,
+            tone: HTone.neutral,
+            title: t.notifications.emptyTitle,
+            message: t.notifications.emptyBody,
+          ),
         ),
-      );
+      ];
     }
-    return NotificationListener<ScrollNotification>(
-      onNotification: (n) {
-        if (n.metrics.extentAfter < 400) {
-          bloc.add(const NotificationsEvent.moreRequested());
-        }
-        return false;
-      },
-      child: HRefreshable(
-        semanticsLabel: t.common.loading,
-        onRefresh: () async {
-          bloc.add(const NotificationsEvent.refreshed());
-          unawaited(context.read<UnreadCubit>().refresh());
-          await bloc.stream
-              .firstWhere((s) => !s.loading)
-              .timeout(
-                const Duration(seconds: 15),
-                onTimeout: () => bloc.state,
-              );
-        },
-        child: ListView.separated(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: HSpace.page,
-          itemCount: state.items.length + (state.loadingMore ? 1 : 0),
+    final now = DateTime.now();
+    bool isToday(InboxItem i) {
+      final d = i.createdAtTime;
+      return d != null &&
+          d.year == now.year &&
+          d.month == now.month &&
+          d.day == now.day;
+    }
+
+    final today = state.items.where(isToday).toList();
+    final earlier = state.items.where((i) => !isToday(i)).toList();
+    return [
+      if (today.isNotEmpty) ..._group(context, t.notifications.today, today),
+      if (earlier.isNotEmpty)
+        ..._group(context, t.notifications.earlier, earlier),
+      if (state.loadingMore)
+        const SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.all(HSpace.x4),
+            child: Center(child: HSpinner()),
+          ),
+        ),
+    ];
+  }
+
+  List<Widget> _group(
+    BuildContext context,
+    String label,
+    List<InboxItem> items,
+  ) {
+    final bloc = context.read<NotificationsBloc>();
+    final t = Translations.of(context);
+    return [
+      SliverPadding(
+        padding: const EdgeInsets.fromLTRB(
+          HSpace.gutter,
+          HSpace.x3,
+          HSpace.gutter,
+          HSpace.x2,
+        ),
+        sliver: SliverToBoxAdapter(
+          child: HText(
+            label.toUpperCase(),
+            style: HTextStyle.labelSm,
+            tone: HTextTone.secondary,
+          ),
+        ),
+      ),
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: HSpace.gutter),
+        sliver: SliverList.separated(
+          itemCount: items.length,
           separatorBuilder: (_, _) => HSpace.gap2,
           itemBuilder: (context, i) {
-            if (i >= state.items.length) {
-              return const Center(child: HSpinner());
-            }
-            final item = state.items[i];
+            final item = items[i];
             return Dismissible(
               key: ValueKey(item.id),
               direction: DismissDirection.endToStart,
-              onDismissed: (_) =>
-                  bloc.add(NotificationsEvent.dismissed(item.id)),
-              child: _ItemCard(item: item, onTap: () => _open(context, item)),
+              background: const _DismissBackground(),
+              // No undo: the swipe itself is the confirmation, felt as a
+              // haptic. A refused dismissal puts the row back.
+              onDismissed: (_) {
+                HHaptics.success().ignore();
+                bloc.add(NotificationsEvent.dismissed(item.id));
+              },
+              child: HContextMenu(
+                actions: [
+                  HMenuAction(
+                    label: t.notifications.open,
+                    icon: HIcons.chevronRight,
+                    onPressed: () => _open(context, item),
+                  ),
+                  HMenuAction(
+                    label: t.notifications.dismiss,
+                    icon: HIcons.delete,
+                    destructive: true,
+                    onPressed: () {
+                      HHaptics.success().ignore();
+                      bloc.add(NotificationsEvent.dismissed(item.id));
+                    },
+                  ),
+                ],
+                child: NotificationCard(
+                  item: item,
+                  onTap: () => _open(context, item),
+                ),
+              ),
             );
           },
         ),
       ),
-    );
+    ];
   }
 
   void _open(BuildContext context, InboxItem item) {
@@ -151,63 +232,24 @@ class NotificationsPage extends StatelessWidget {
   }
 }
 
-class _ItemCard extends StatelessWidget {
-  const _ItemCard({required this.item, required this.onTap});
-
-  final InboxItem item;
-  final VoidCallback onTap;
+/// Behind a row being swiped away: the danger tint with a bin at the end.
+class _DismissBackground extends StatelessWidget {
+  const _DismissBackground();
 
   @override
   Widget build(BuildContext context) {
-    final t = Translations.of(context);
     final c = context.h.colors;
-    return HCard(
-      onTap: onTap,
-      color: item.isRead ? null : c.brandSoft,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: HSpace.x1),
-            child: Semantics(
-              label: item.isRead ? null : t.notifications.unreadA11y,
-              child: HBadge(count: item.isRead ? 0 : null, tone: HTone.brand),
-            ),
-          ),
-          HSpace.hgap3,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Unread reads stronger through tone (and the card tint and
-                // dot), not a hand-picked weight.
-                HText(
-                  item.title,
-                  style: HTextStyle.titleSm,
-                  tone: item.isRead ? HTextTone.secondary : HTextTone.primary,
-                ),
-                if (item.body.isNotEmpty) ...[
-                  HSpace.gap1,
-                  HText(
-                    item.body,
-                    style: HTextStyle.bodySm,
-                    tone: HTextTone.secondary,
-                    maxLines: 3,
-                  ),
-                ],
-                HSpace.gap1,
-                HText(
-                  [
-                    if (item.categoryLabel.isNotEmpty) item.categoryLabel,
-                    relativeTime(item.createdAtTime, t),
-                  ].join(' · '),
-                  style: HTextStyle.bodySm,
-                  tone: HTextTone.tertiary,
-                ),
-              ],
-            ),
-          ),
-        ],
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.dangerSoft,
+        borderRadius: const BorderRadius.all(Radius.circular(HRadius.lg)),
+      ),
+      child: const Align(
+        alignment: Alignment.centerRight,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: HSpace.x5),
+          child: HIcon(HIcons.delete, tone: HTextTone.danger),
+        ),
       ),
     );
   }

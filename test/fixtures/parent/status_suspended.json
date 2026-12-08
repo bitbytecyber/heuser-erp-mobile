@@ -1,0 +1,11 @@
+{
+  "suspension": {
+    "id": 25,
+    "outcome": "Suspended by the Head of Academics.",
+    "rule": "Student Manual §9",
+    "starts_on": "2026-12-01",
+    "lift_condition": "It is lifted by the Head of Academics.",
+    "means": "While it is in force the student is not admitted to classes or college activities; only the Academics Office may be visited."
+  },
+  "probation": null
+}

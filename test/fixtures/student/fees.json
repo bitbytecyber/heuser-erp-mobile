@@ -1,0 +1,61 @@
+{
+    "enabled": true,
+    "reason": "",
+    "currency": "PKR",
+    "household": {
+        "children": 1,
+        "invoices": 1,
+        "billed": "6000.00",
+        "concessions": "0.00",
+        "paid": "0.00",
+        "outstanding": "6000.00",
+        "overdue": "0.00",
+        "credit": "0.00"
+    },
+    "children": [
+        {
+            "student_id": 735,
+            "name": "Rayan Naqvi",
+            "std_id": "2025000020",
+            "account_number": "SA-000001",
+            "totals": {
+                "children": 1,
+                "invoices": 1,
+                "billed": "6000.00",
+                "concessions": "0.00",
+                "paid": "0.00",
+                "outstanding": "6000.00",
+                "overdue": "0.00",
+                "credit": "0.00"
+            },
+            "invoices": [
+                {
+                    "id": 1,
+                    "invoice_number": "INV-2026-000001",
+                    "period_label": "",
+                    "period_start": null,
+                    "period_end": null,
+                    "issue_date": "2026-11-29",
+                    "due_date": "2026-12-06",
+                    "status": "issued",
+                    "is_overdue": false,
+                    "gross_amount": "6000.00",
+                    "concession_amount": "0.00",
+                    "net_amount": "6000.00",
+                    "paid_amount": "0.00",
+                    "outstanding_amount": "6000.00",
+                    "lines": [
+                        {
+                            "fee_head": "Career Readiness Program",
+                            "description": "Law & policy \u00b7 Group 1 (Career Readiness Program)",
+                            "gross_amount": "6000.00",
+                            "concession_amount": "0.00",
+                            "net_amount": "6000.00"
+                        }
+                    ],
+                    "payments": []
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "id": 49,
+    "student": 10,
+    "student_name": "Zainab Bukhari",
+    "std_id": "2026000010",
+    "course": 4,
+    "subject": "Chemistry",
+    "route": "offer",
+    "route_label": "Staff offer",
+    "status": "approved",
+    "status_label": "Approved",
+    "note": "Your Chemistry teacher thinks you would make a great tutor.",
+    "raised_at": "2026-11-29T19:00:33.566642Z",
+    "decided_at": "2026-11-29T19:00:51.866430Z",
+    "decision_note": "",
+    "ended_at": null,
+    "end_reason": "",
+    "no_shows": 0
+}

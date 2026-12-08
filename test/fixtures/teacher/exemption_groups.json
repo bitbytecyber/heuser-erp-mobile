@@ -1,0 +1,81 @@
+{
+ "groups": [
+  {
+   "id": 275,
+   "name": "A2 BIO \u2013 Dr. Hussham Arshad",
+   "type": "course",
+   "type_label": "Course section",
+   "subject": "Biology"
+  },
+  {
+   "id": 273,
+   "name": "A2 BIO \u2013 Javed Khan Afridi",
+   "type": "course",
+   "type_label": "Course section",
+   "subject": "Biology"
+  },
+  {
+   "id": 274,
+   "name": "AS BIO \u2013 Dr. Hussham Arshad",
+   "type": "course",
+   "type_label": "Course section",
+   "subject": "Biology"
+  },
+  {
+   "id": 272,
+   "name": "AS BIO \u2013 Javed Khan Afridi",
+   "type": "course",
+   "type_label": "Course section",
+   "subject": "Biology"
+  },
+  {
+   "id": 410,
+   "name": "Biology \u2013 Teacher Associate (Wed 14:00)",
+   "type": "support",
+   "type_label": "Guided Study group",
+   "subject": "Biology"
+  },
+  {
+   "id": 332,
+   "name": "A2 BIO \u2013 Dr. Hussham Arshad \u00b7 G1",
+   "type": "teaching",
+   "type_label": "Teaching group",
+   "subject": "Biology"
+  },
+  {
+   "id": 333,
+   "name": "A2 BIO \u2013 Javed Khan Afridi \u00b7 G1",
+   "type": "teaching",
+   "type_label": "Teaching group",
+   "subject": "Biology"
+  },
+  {
+   "id": 334,
+   "name": "A2 BIO \u2013 Javed Khan Afridi \u00b7 G2",
+   "type": "teaching",
+   "type_label": "Teaching group",
+   "subject": "Biology"
+  },
+  {
+   "id": 371,
+   "name": "AS BIO \u2013 Dr. Hussham Arshad \u00b7 G1",
+   "type": "teaching",
+   "type_label": "Teaching group",
+   "subject": "Biology"
+  },
+  {
+   "id": 372,
+   "name": "AS BIO \u2013 Javed Khan Afridi \u00b7 G1",
+   "type": "teaching",
+   "type_label": "Teaching group",
+   "subject": "Biology"
+  },
+  {
+   "id": 373,
+   "name": "AS BIO \u2013 Javed Khan Afridi \u00b7 G2",
+   "type": "teaching",
+   "type_label": "Teaching group",
+   "subject": "Biology"
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+  "downloads": true,
+  "message": null,
+  "reports": [
+    {
+      "id": 4698,
+      "kind": "cycle",
+      "title": "Cycle 1 report",
+      "period": "2026-27",
+      "cycle": "Cycle 1",
+      "issued_on": "2026-12-01",
+      "data": {
+        "kind": "cycle",
+        "show": {
+          "band": true,
+          "means": true,
+          "grades": false,
+          "attendance": true
+        },
+        "year": "2026-27",
+        "cycle": {
+          "id": 4,
+          "title": "Cycle 1",
+          "position": 1
+        },
+        "title": "Cycle 1 report",
+        "campus": "Heuser College",
+        "period": "2026-27",
+        "program": "AS Level",
+        "student": {
+          "name": "Ibrahim Baig",
+          "std_id": "2026000029"
+        },
+        "subjects": [
+          {
+            "band": "satisfactory",
+            "grade": null,
+            "means": [
+              {
+                "code": "MONTHLY",
+                "mean": 85.0,
+                "name": "Monthly Assessment",
+                "weight": 40.0
+              }
+            ],
+            "course": "Computer Science",
+            "figure": 85.0,
+            "in_gsp": false,
+            "course_id": 5,
+            "attendance": 66.7,
+            "running_average": 85.0
+          },
+          {
+            "band": null,
+            "grade": null,
+            "means": [],
+            "course": "English",
+            "figure": null,
+            "in_gsp": false,
+            "course_id": 7,
+            "attendance": 100.0,
+            "running_average": null
+          },
+          {
+            "band": "satisfactory",
+            "grade": null,
+            "means": [
+              {
+                "code": "MONTHLY",
+                "mean": 84.0,
+                "name": "Monthly Assessment",
+                "weight": 40.0
+              }
+            ],
+            "course": "Mathematics",
+            "figure": 84.0,
+            "in_gsp": false,
+            "course_id": 12,
+            "attendance": 100.0,
+            "running_average": 84.0
+          },
+          {
+            "band": "satisfactory",
+            "grade": null,
+            "means": [
+              {
+                "code": "MONTHLY",
+                "mean": 85.0,
+                "name": "Monthly Assessment",
+                "weight": 40.0
+              }
+            ],
+            "course": "Physics",
+            "figure": 85.0,
+            "in_gsp": false,
+            "course_id": 14,
+            "attendance": 100.0,
+            "running_average": 85.0
+          }
+        ],
+        "signatory": "Academic Manager",
+        "footer_note": "",
+        "overall_attendance": 91.7
+      }
+    },
+    {
+      "id": 3339,
+      "kind": "monthly",
+      "title": "Monthly statement",
+      "period": "November 2026",
+      "cycle": "Cycle 1",
+      "issued_on": "2026-11-30",
+      "data": {
+        "kind": "monthly",
+        "show": {
+          "band": true,
+          "means": true,
+          "grades": false,
+          "attendance": true
+        },
+        "year": "2026-27",
+        "cycle": {
+          "id": 4,
+          "title": "Cycle 1",
+          "position": 1
+        },
+        "title": "Monthly statement",
+        "campus": "Heuser College",
+        "period": "November 2026",
+        "program": "AS Level",
+        "student": {
+          "name": "Ibrahim Baig",
+          "std_id": "2026000029"
+        },
+        "subjects": [
+          {
+            "band": "satisfactory",
+            "course": "Computer Science",
+            "in_gsp": false,
+            "course_id": 5,
+            "attendance": 66.7,
+            "running_average": 85.0
+          },
+          {
+            "band": "satisfactory",
+            "course": "Mathematics",
+            "in_gsp": false,
+            "course_id": 12,
+            "attendance": 100.0,
+            "running_average": 84.0
+          },
+          {
+            "band": "satisfactory",
+            "course": "Physics",
+            "in_gsp": false,
+            "course_id": 14,
+            "attendance": 100.0,
+            "running_average": 85.0
+          }
+        ],
+        "signatory": "Academic Manager",
+        "footer_note": "",
+        "review_date": "2026-11-30",
+        "overall_attendance": 91.7
+      }
+    }
+  ]
+}

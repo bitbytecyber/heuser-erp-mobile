@@ -1,0 +1,22 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1570,
+      "email": "asma.abbas@heuser.test",
+      "username": "asma.abbas@heuser.test",
+      "first_name": "Asma",
+      "last_name": "Abbas",
+      "fullname": "Asma Abbas",
+      "designation": null,
+      "has_usable_password": true,
+      "is_email_verified": true,
+      "is_active": true,
+      "is_staff": false,
+      "avatar": null,
+      "phone": ""
+    }
+  ]
+}

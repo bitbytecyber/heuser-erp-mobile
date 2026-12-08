@@ -1,0 +1,19 @@
+{
+    "id": 53,
+    "student": 10,
+    "student_name": "Zainab Bukhari",
+    "std_id": "2026000010",
+    "course": 1,
+    "subject": "Accounting",
+    "route": "application",
+    "route_label": "Student's application",
+    "status": "applied",
+    "status_label": "Applied — waiting for a decision",
+    "note": "I got an A in the mock and like helping friends with ledgers.",
+    "raised_at": "2026-11-29T19:00:51.786246Z",
+    "decided_at": null,
+    "decision_note": "",
+    "ended_at": null,
+    "end_reason": "",
+    "no_shows": 0
+}

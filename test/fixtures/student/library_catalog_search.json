@@ -1,0 +1,14 @@
+{
+    "count": 1,
+    "items": [
+        {
+            "id": 1,
+            "title": "Cambridge International AS & A Level Chemistry",
+            "author": "Peter Cann, Peter Hughes",
+            "classification_no": "540 CAN",
+            "accession_no": "HC-1001",
+            "available": 3,
+            "total_stock": 4
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "ok": true,
+    "data": {
+        "preferences": [
+            {
+                "category_key": "announcement.general",
+                "category_id": 66,
+                "transport": "email",
+                "enabled": false
+            },
+            {
+                "category_key": "library.due_soon",
+                "category_id": 56,
+                "transport": "push",
+                "enabled": true
+            }
+        ]
+    },
+    "meta": {
+        "request_id": "bd74bf1821f24b4c96ec170209cd689b"
+    }
+}

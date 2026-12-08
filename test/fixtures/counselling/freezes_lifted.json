@@ -1,0 +1,17 @@
+{
+ "freezes": [
+  {
+   "id": 3,
+   "student": 2266,
+   "student_name": "Ahmed Abbasi",
+   "std_id": "2025000135",
+   "reason": "2B test freeze: lifted str",
+   "frozen_by": "Sadia Rehman",
+   "since": "2026-12-02T11:08:40.411142Z",
+   "review_on": null,
+   "lifted_at": "2026-12-02T11:08:58.628564Z",
+   "lifted_by": "Sadia Rehman",
+   "lift_note": "2B test lift"
+  }
+ ]
+}

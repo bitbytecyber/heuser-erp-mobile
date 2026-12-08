@@ -1,4 +1,5 @@
 // Result types of `TrackerRules`.
+import 'package:heuser_erp_mobile/features/applications/data/models/application.dart';
 
 /// Which status card applies.
 enum StatusKind {
@@ -61,7 +62,12 @@ enum StatusKind {
 /// The status card's facts.
 class StatusCard {
   /// Creates the card.
-  const StatusCard(this.kind, {this.at, this.missing = const []});
+  const StatusCard(
+    this.kind, {
+    this.at,
+    this.missing = const [],
+    this.registration,
+  });
 
   /// Which card.
   final StatusKind kind;
@@ -71,6 +77,9 @@ class StatusCard {
 
   /// Titles of documents needed before the interview.
   final List<String> missing;
+
+  /// Registration progress, for the enrolled card.
+  final ApplicantRegistration? registration;
 }
 
 /// Documents task variants.

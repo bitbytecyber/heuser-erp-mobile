@@ -1,0 +1,31 @@
+{
+  "results": [
+    {
+      "id": "0000124",
+      "subject": "Fee challan shows the wrong amount",
+      "status": "Open",
+      "priority": "Medium",
+      "opened_at": "2026-11-27T19:00:00Z",
+      "first_responded_at": null,
+      "resolved_at": null
+    },
+    {
+      "id": "0000123",
+      "subject": "Cannot see my October results",
+      "status": "Replied",
+      "priority": "Medium",
+      "opened_at": "2026-11-19T19:00:00Z",
+      "first_responded_at": "2026-11-20T11:40:00Z",
+      "resolved_at": null
+    },
+    {
+      "id": "0000117",
+      "subject": "ID card photo is blurred",
+      "status": "Resolved",
+      "priority": "Medium",
+      "opened_at": "2026-11-01T19:00:00Z",
+      "first_responded_at": "2026-11-02T05:05:00Z",
+      "resolved_at": "2026-11-04T07:00:00Z"
+    }
+  ]
+}

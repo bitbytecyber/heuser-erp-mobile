@@ -1,0 +1,32 @@
+{
+    "id": "96d06d12-a25f-4a74-b1fd-c03835b92e04",
+    "course": 4,
+    "subject": "Chemistry",
+    "code": "CHE",
+    "teacher": "Dr. Parsa Asif",
+    "title": "Titration practical write-up",
+    "assignment_type": "homework",
+    "assigned_date": "2026-11-10",
+    "due_date": "2026-11-17T18:59:00+00:00",
+    "max_marks": 20,
+    "status": "graded",
+    "submitted_at": "2026-11-16T15:05:00+00:00",
+    "marks_obtained": 17,
+    "graded_at": "2026-11-20T07:59:00+00:00",
+    "description": "Write up last week's titration practical: method, results table, mean titre and evaluation.\u200b",
+    "attachments": [],
+    "submission": {
+        "id": "b7bb2d92-d857-4983-93be-f9df658df670",
+        "text": "",
+        "attachments": [
+            {
+                "id": 3,
+                "filename": "titration-results.png",
+                "url": "http://localhost:8095/api/v1/student-portal/homework/submissions/b7bb2d92-d857-4983-93be-f9df658df670/files/3/",
+                "size": 1210,
+                "created_at": "2026-11-30T19:55:47.371567+05:00"
+            }
+        ],
+        "feedback": "Clear method and a tidy results table. Your evaluation needs a sentence on the uncertainty of the burette readings. Well done on concordant titres."
+    }
+}

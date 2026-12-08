@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "data": {
+    "count": 0,
+    "next": null,
+    "previous": null,
+    "results": []
+  },
+  "meta": {
+    "request_id": "221304c7e8e74dc09db4f15e2818edd0"
+  }
+}

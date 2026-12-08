@@ -1,0 +1,70 @@
+{
+  "steps": [
+    {
+      "type": "threshold",
+      "kind": "threshold",
+      "kind_label": "Below 95%",
+      "level": 95,
+      "subject": "Computer Science",
+      "on": "2026-08-21",
+      "action": "Early warning email to the student and parents.",
+      "rule": "§8.1",
+      "status": "open"
+    },
+    {
+      "type": "threshold",
+      "kind": "threshold",
+      "kind_label": "Below 95%",
+      "level": 95,
+      "subject": null,
+      "on": "2026-08-21",
+      "action": "Early warning email to the student and parents.",
+      "rule": "§8.1",
+      "status": "open"
+    },
+    {
+      "type": "threshold",
+      "kind": "threshold",
+      "kind_label": "Below 90%",
+      "level": 90,
+      "subject": "Computer Science",
+      "on": "2026-08-21",
+      "action": "Written warning to the parents; on the weekly report.",
+      "rule": "§8.1",
+      "status": "open"
+    },
+    {
+      "type": "threshold",
+      "kind": "threshold",
+      "kind_label": "Below 85%",
+      "level": 85,
+      "subject": "Computer Science",
+      "on": "2026-08-21",
+      "action": "Formal flag: parent meeting, signed undertaking, CAIE registration review, scholarship at risk.",
+      "rule": "§8.1",
+      "status": "open"
+    },
+    {
+      "type": "threshold",
+      "kind": "threshold",
+      "kind_label": "Below 75%",
+      "level": 75,
+      "subject": "Computer Science",
+      "on": "2026-08-21",
+      "action": "Probation, on the Head of Academics' recommendation to the Office of the Director; the notice states that below 70% suspension is automatic.",
+      "rule": "§8.1",
+      "status": "open"
+    },
+    {
+      "type": "threshold",
+      "kind": "threshold",
+      "kind_label": "Below 70%",
+      "level": 70,
+      "subject": "Computer Science",
+      "on": "2026-08-21",
+      "action": "Automatic suspension; referred to the Dean.",
+      "rule": "§8.1",
+      "status": "open"
+    }
+  ]
+}

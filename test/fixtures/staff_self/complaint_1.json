@@ -1,0 +1,35 @@
+{
+ "id": 1,
+ "complainant": {
+  "id": 132,
+  "name": "Academic Manager",
+  "code": ""
+ },
+ "subjects": [
+  {
+   "id": 141,
+   "name": "Academics Officer",
+   "code": ""
+  }
+ ],
+ "category": "other",
+ "category_label": "Other",
+ "description": "2B test complaint, removed after the check.",
+ "incident_on": null,
+ "status": "open",
+ "status_label": "Open",
+ "outcome": "",
+ "filed_by": "Sadia Rehman",
+ "filed_at": "2026-12-02T11:13:48.731297Z",
+ "closed_at": null,
+ "closed_by": null,
+ "meetings": [],
+ "attachments": [],
+ "history": [
+  {
+   "at": "2026-12-02T11:13:48.740672Z",
+   "by": "Sadia Rehman",
+   "text": "Filed."
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "head": false,
+ "can_flag": true,
+ "students": [
+  {
+   "student": 2266,
+   "name": "Ahmed Abbasi",
+   "std_id": "2025000135",
+   "counsellor": "Sadia Rehman",
+   "attendance": 100.0,
+   "attended": 348,
+   "delivered": 348,
+   "threshold_flags": [],
+   "counselling_flag": null,
+   "freeze": null,
+   "recommendation": null
+  },
+  {
+   "student": 1533,
+   "name": "Ahmed Bukhari",
+   "std_id": "2026000117",
+   "counsellor": "Sadia Rehman",
+   "attendance": 100.0,
+   "attended": 348,
+   "delivered": 348,
+   "threshold_flags": [],
+   "counselling_flag": null,
+   "freeze": null,
+   "recommendation": null
+  },
+  {
+   "student": 1521,
+   "name": "Ahmed Jafri",
+   "std_id": "2026000105",
+   "counsellor": "Sadia Rehman",
+   "attendance": 100.0,
+   "attended": 348,
+   "delivered": 348,
+   "threshold_flags": [],
+   "counselling_flag": null,
+   "freeze": null,
+   "recommendation": null
+  },
+  {
+   "student": 1498,
+   "name": "Dua Baig",
+   "std_id": "2026000082",
+   "counsellor": "Sadia Rehman",
+   "attendance": 100.0,
+   "attended": 348,
+   "delivered": 348,
+   "threshold_flags": [],
+   "counselling_flag": null,
+   "freeze": {
+    "id": 2,
+    "reason": "Ignored two calls to counselling; parents informed by the AM.",
+    "since": "2026-12-01T10:00:00.001437Z",
+    "review_on": "2026-12-08"
+   },
+   "recommendation": null
+  },
+  {
+   "student": 1495,
+   "name": "Yahya Memon",
+   "std_id": "2026000079",
+   "counsellor": "Sadia Rehman",
+   "attendance": 97.7,
+   "attended": 340,
+   "delivered": 348,
+   "threshold_flags": [],
+   "counselling_flag": {
+    "id": 2,
+    "note": "Misses every Monday first period; above the thresholds for now.",
+    "since": "2026-11-30T07:00:00.001028Z"
+   },
+   "freeze": null,
+   "recommendation": null
+  },
+  {
+   "student": 1496,
+   "name": "Anaya Kazmi",
+   "std_id": "2026000080",
+   "counsellor": "Sadia Rehman",
+   "attendance": 100.0,
+   "attended": 347,
+   "delivered": 347,
+   "threshold_flags": [],
+   "counselling_flag": null,
+   "freeze": null,
+   "recommendation": {
+    "id": 2,
+    "wants": "probation",
+    "since": "2026-12-01T09:00:00.001700Z"
+   }
+  },
+  {
+   "student": 2304,
+   "name": "Ahmed Naqvi",
+   "std_id": "2025000173",
+   "counsellor": "Sadia Rehman",
+   "attendance": 98.6,
+   "attended": 343,
+   "delivered": 348,
+   "threshold_flags": [
+    {
+     "level": 95,
+     "course": "Economics",
+     "percent": 94.3
+    }
+   ],
+   "counselling_flag": null,
+   "freeze": null,
+   "recommendation": null
+  },
+  {
+   "student": 1537,
+   "name": "Ahmed Lodhi",
+   "std_id": "2026000121",
+   "counsellor": "Sadia Rehman",
+   "attendance": 97.7,
+   "attended": 340,
+   "delivered": 348,
+   "threshold_flags": [],
+   "counselling_flag": null,
+   "freeze": null,
+   "recommendation": null
+  }
+ ]
+}

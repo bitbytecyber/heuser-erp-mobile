@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "data": {
+    "count": 1,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 2,
+        "title": "Winter uniform reminder",
+        "body": "<p>From Monday, winter uniform is required.</p>",
+        "priority": "normal",
+        "expires_at": null,
+        "scheduled_publish_at": null,
+        "published_at": null,
+        "status": "draft",
+        "is_silent": false,
+        "transports_selected": null,
+        "effective_transports": [
+          "in_app",
+          "websocket",
+          "push",
+          "email"
+        ],
+        "created_by_id": 1571,
+        "created_by": {
+          "id": 1571,
+          "name": "Bilal Zindani",
+          "avatar": null
+        },
+        "campus_id": 1,
+        "audience_filter": {
+          "clauses": [
+            {
+              "type": "user",
+              "user_id": 1571
+            }
+          ],
+          "combinator": "OR"
+        },
+        "audience_summary": {
+          "combinator": "OR",
+          "items": [
+            {
+              "type": "user",
+              "label": "1 person",
+              "entries": []
+            }
+          ]
+        },
+        "template_id": null,
+        "notification_id": null,
+        "attachments": [],
+        "created_at": "2026-12-03T03:01:53.043054+05:00",
+        "updated_at": "2026-12-03T03:01:53.043056+05:00"
+      }
+    ]
+  },
+  "meta": {
+    "request_id": "52f305587cb9489ea6b7a72ee63fd247"
+  }
+}

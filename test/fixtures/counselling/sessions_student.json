@@ -1,0 +1,70 @@
+{
+ "sessions": [
+  {
+   "id": 57,
+   "student": 1486,
+   "kind": "academic",
+   "kind_label": "Academic",
+   "session_type": "academic",
+   "status": "held",
+   "status_label": "Held",
+   "topic": "Monthly check-in",
+   "scheduled_at": null,
+   "place": "",
+   "held_on": "2026-11-30",
+   "counsellor": "Sadia Rehman",
+   "counsellor_id": 3109,
+   "student_note": "Hand in the two Chemistry practicals you owe by Friday; ask Ms Noor for the sheets.",
+   "private_note": "Says the bus from Gulshan is late most days; mother works nights.",
+   "private_hidden": false,
+   "notes": "Says the bus from Gulshan is late most days; mother works nights.",
+   "follow_up_on": null,
+   "cancel_reason": "",
+   "repeat_of": null,
+   "change_request": null,
+   "duration_minutes": 30,
+   "excuse_problem": null,
+   "can": {
+    "act": false,
+    "edit_notes": true,
+    "repeat": true
+   },
+   "editable_until": "2026-12-07",
+   "student_name": "Hira Ansari",
+   "std_id": "2026000070"
+  }
+ ],
+ "kinds": [
+  {
+   "value": "wellness",
+   "label": "Wellness"
+  },
+  {
+   "value": "academic",
+   "label": "Academic"
+  },
+  {
+   "value": "career",
+   "label": "Career"
+  }
+ ],
+ "statuses": [
+  {
+   "value": "proposed",
+   "label": "Proposed"
+  },
+  {
+   "value": "held",
+   "label": "Held"
+  },
+  {
+   "value": "missed",
+   "label": "Missed"
+  },
+  {
+   "value": "cancelled",
+   "label": "Cancelled"
+  }
+ ],
+ "can_log": true
+}

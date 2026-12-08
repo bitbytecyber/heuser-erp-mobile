@@ -1,6 +1,6 @@
 #!/bin/sh
 # Line-coverage gate on the parts that carry logic: lib/core/ and every
-# feature's domain/. Presentation is covered by widget and golden tests, not by
+# feature's (and lib/shared area's) domain/. Presentation is covered by widget and golden tests, not by
 # this number. Requires coverage/lcov.info from `flutter test --coverage`.
 set -e
 MIN=${MIN_COVERAGE:-80}
@@ -12,7 +12,7 @@ fi
 awk -v min="$MIN" '
   /^SF:/ {
     f = $0
-    gated = (f ~ /lib[\\\/]core[\\\/]/ || f ~ /lib[\\\/]features[\\\/][^\\\/]+[\\\/]domain[\\\/]/)
+    gated = (f ~ /lib[\\\/]core[\\\/]/ || f ~ /lib[\\\/](features|shared)[\\\/][^\\\/]+[\\\/]domain[\\\/]/)
     if (f ~ /\.(g|freezed|config)\.dart$/ || f ~ /strings\.g\.dart$/) gated = 0
   }
   gated && /^LF:/ { lf += substr($0, 4) }

@@ -1,0 +1,129 @@
+{
+ "students": [
+  {
+   "id": 2122,
+   "name": "Ahmed Abbasi",
+   "std_id": "2026000706"
+  },
+  {
+   "id": 1856,
+   "name": "Ahmed Abbasi",
+   "std_id": "2026000440"
+  },
+  {
+   "id": 1886,
+   "name": "Ahmed Abbasi",
+   "std_id": "2026000470"
+  },
+  {
+   "id": 2266,
+   "name": "Ahmed Abbasi",
+   "std_id": "2025000135"
+  },
+  {
+   "id": 2529,
+   "name": "Ahmed Baig",
+   "std_id": "2025000398"
+  },
+  {
+   "id": 2654,
+   "name": "Ahmed Baig",
+   "std_id": "2025000523"
+  },
+  {
+   "id": 1533,
+   "name": "Ahmed Bukhari",
+   "std_id": "2026000117"
+  },
+  {
+   "id": 1817,
+   "name": "Ahmed Bukhari",
+   "std_id": "2026000401"
+  },
+  {
+   "id": 2404,
+   "name": "Ahmed Butt",
+   "std_id": "2025000273"
+  },
+  {
+   "id": 2460,
+   "name": "Ahmed Chaudhry",
+   "std_id": "2025000329"
+  },
+  {
+   "id": 1521,
+   "name": "Ahmed Jafri",
+   "std_id": "2026000105"
+  },
+  {
+   "id": 2390,
+   "name": "Ahmed Kazmi",
+   "std_id": "2025000259"
+  },
+  {
+   "id": 2275,
+   "name": "Ahmed Lodhi",
+   "std_id": "2025000144"
+  },
+  {
+   "id": 1537,
+   "name": "Ahmed Lodhi",
+   "std_id": "2026000121"
+  },
+  {
+   "id": 2369,
+   "name": "Ahmed Malik",
+   "std_id": "2025000238"
+  },
+  {
+   "id": 2636,
+   "name": "Ahmed Memon",
+   "std_id": "2025000505"
+  },
+  {
+   "id": 2594,
+   "name": "Ahmed Mirza",
+   "std_id": "2025000463"
+  },
+  {
+   "id": 2344,
+   "name": "Ahmed Mirza",
+   "std_id": "2025000213"
+  },
+  {
+   "id": 2359,
+   "name": "Ahmed Naqvi",
+   "std_id": "2025000228"
+  },
+  {
+   "id": 2304,
+   "name": "Ahmed Naqvi",
+   "std_id": "2025000173"
+  },
+  {
+   "id": 1954,
+   "name": "Ahmed Rizvi",
+   "std_id": "2026000538"
+  },
+  {
+   "id": 2300,
+   "name": "Ahmed Zaidi",
+   "std_id": "2025000169"
+  },
+  {
+   "id": 2227,
+   "name": "Aiza Ahmed",
+   "std_id": "2025000096"
+  },
+  {
+   "id": 1457,
+   "name": "Alishba Ahmed",
+   "std_id": "2026000041"
+  },
+  {
+   "id": 1721,
+   "name": "Anaya Ahmed",
+   "std_id": "2026000305"
+  }
+ ]
+}

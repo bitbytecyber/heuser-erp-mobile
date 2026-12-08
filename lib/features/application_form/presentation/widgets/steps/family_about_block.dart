@@ -78,6 +78,7 @@ class FamilyAboutBlock extends StatelessWidget {
         HSpace.gap3,
         HDatePicker(
           label: a.dob,
+          doneLabel: Translations.of(context).common.done,
           required: true,
           value: d.dateOfBirth == null
               ? null

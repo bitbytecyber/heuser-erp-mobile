@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "data": {
+    "count": 1,
+    "sample_users": [
+      {
+        "id": 1571,
+        "email": "bilal.zindani@heuser.test",
+        "display_name": "Bilal Zindani",
+        "role": "Staff",
+        "department": null
+      }
+    ]
+  },
+  "meta": {
+    "request_id": "6410c9279ea04d4ab3b0754afcfe325a"
+  }
+}

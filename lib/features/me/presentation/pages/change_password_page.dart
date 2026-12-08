@@ -72,6 +72,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
         context.pop();
       },
       child: AuthScaffold(
+        asSheet: true,
         icon: HIcons.lock,
         title: widget.hasPassword
             ? t.profile.changePassword

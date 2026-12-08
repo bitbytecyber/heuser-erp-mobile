@@ -1,0 +1,228 @@
+{
+ "departments": [
+  {
+   "value": 1,
+   "label": "Academics & Curriculum Management"
+  },
+  {
+   "value": 3,
+   "label": "Admissions & Enrollment"
+  },
+  {
+   "value": 7,
+   "label": "Data & Records Management"
+  },
+  {
+   "value": 2,
+   "label": "Executive Leadership & Governance"
+  },
+  {
+   "value": 9,
+   "label": "Finance & Accounts"
+  },
+  {
+   "value": 8,
+   "label": "Human Resources (HR)"
+  },
+  {
+   "value": 5,
+   "label": "Operations & Campus Administration"
+  },
+  {
+   "value": 4,
+   "label": "Registration"
+  },
+  {
+   "value": 6,
+   "label": "Student Affairs & Discipline"
+  }
+ ],
+ "designations": [
+  "Academics & Curriculum Management",
+  "Admissions & Enrollment",
+  "Counsellor",
+  "Data & Records Management",
+  "Executive Leadership & Governance",
+  "Finance & Accounts",
+  "Human Resources (HR)",
+  "Operations & Campus Administration",
+  "Registration",
+  "Student Affairs & Discipline"
+ ],
+ "employees": [
+  {
+   "id": 132,
+   "name": "Academic Manager",
+   "code": "",
+   "department": "Academics & Curriculum Management",
+   "designation": "Academics & Curriculum Management",
+   "status": "active"
+  },
+  {
+   "id": 131,
+   "name": "Academics HOA",
+   "code": "",
+   "department": "Academics & Curriculum Management",
+   "designation": "Academics & Curriculum Management",
+   "status": "active"
+  },
+  {
+   "id": 141,
+   "name": "Academics Officer",
+   "code": "",
+   "department": "Academics & Curriculum Management",
+   "designation": "Academics & Curriculum Management",
+   "status": "active"
+  },
+  {
+   "id": 111,
+   "name": "Admissions HOA",
+   "code": "",
+   "department": "Admissions & Enrollment",
+   "designation": "Admissions & Enrollment",
+   "status": "active"
+  },
+  {
+   "id": 112,
+   "name": "Admissions Manager",
+   "code": "",
+   "department": "Admissions & Enrollment",
+   "designation": "Admissions & Enrollment",
+   "status": "active"
+  },
+  {
+   "id": 117,
+   "name": "Aqsa Shoaib",
+   "code": "",
+   "department": "Admissions & Enrollment",
+   "designation": "Admissions & Enrollment",
+   "status": "active"
+  }
+ ],
+ "meeting_kinds": [
+  {
+   "value": "general",
+   "label": "General"
+  },
+  {
+   "value": "call_in",
+   "label": "Call-in"
+  },
+  {
+   "value": "review",
+   "label": "Review / disciplinary"
+  }
+ ],
+ "meeting_statuses": [
+  {
+   "value": "scheduled",
+   "label": "Scheduled"
+  },
+  {
+   "value": "held",
+   "label": "Held"
+  },
+  {
+   "value": "missed",
+   "label": "Missed"
+  },
+  {
+   "value": "cancelled",
+   "label": "Cancelled"
+  }
+ ],
+ "complaint_categories": [
+  {
+   "value": "conduct",
+   "label": "Conduct"
+  },
+  {
+   "value": "harassment",
+   "label": "Harassment"
+  },
+  {
+   "value": "workload",
+   "label": "Workload"
+  },
+  {
+   "value": "attendance",
+   "label": "Attendance / punctuality"
+  },
+  {
+   "value": "dispute",
+   "label": "Dispute between colleagues"
+  },
+  {
+   "value": "other",
+   "label": "Other"
+  }
+ ],
+ "complaint_statuses": [
+  {
+   "value": "open",
+   "label": "Open"
+  },
+  {
+   "value": "under_review",
+   "label": "Under review"
+  },
+  {
+   "value": "resolved",
+   "label": "Resolved"
+  },
+  {
+   "value": "dismissed",
+   "label": "Dismissed"
+  }
+ ],
+ "templates": [
+  {
+   "id": 1,
+   "name": "Missing checkouts",
+   "title": "Missing checkouts: {missing_count} this period",
+   "body": "Dear {first_name},\n\nThe gate register shows {missing_count} day(s) between {period} when you checked in but did not check out: {dates}.\n\nPlease scan out at the gate every time you leave. If a scan failed, let HR know.\n\nHR",
+   "description": "For someone who checks in but does not check out.",
+   "college_wide": true
+  }
+ ],
+ "blanks": [
+  {
+   "name": "name",
+   "label": "Full name",
+   "example": "Sana Malik"
+  },
+  {
+   "name": "first_name",
+   "label": "First name",
+   "example": "Sana"
+  },
+  {
+   "name": "missing_count",
+   "label": "Missing checkouts in the period",
+   "example": "4"
+  },
+  {
+   "name": "dates",
+   "label": "Dates of those missing checkouts",
+   "example": "03 Nov, 07 Nov"
+  },
+  {
+   "name": "period",
+   "label": "The period",
+   "example": "01 Nov \u2013 22 Nov 2026"
+  }
+ ],
+ "settings": {
+  "flag_count": 3,
+  "flag_days": 30
+ },
+ "can": {
+  "meetings": true,
+  "manage_meetings": true,
+  "complaints": true,
+  "manage_complaints": true,
+  "notice": true,
+  "templates": true,
+  "settings": true
+ }
+}

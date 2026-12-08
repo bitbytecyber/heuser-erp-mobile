@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "data": {
+    "count": 1,
+    "sample_users": [
+      {
+        "id": 1657,
+        "email": "academics.hoa@heuser.test",
+        "display_name": "Academics HOA",
+        "role": "Academics & Curriculum Management",
+        "department": "Academics & Curriculum Management"
+      }
+    ]
+  },
+  "meta": {
+    "request_id": "043a2d49f5bf4eeea2229e5de4e857dc"
+  }
+}

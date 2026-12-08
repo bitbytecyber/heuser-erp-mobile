@@ -1,0 +1,44 @@
+{
+  "student": {
+    "id": 1447,
+    "name": "Minahil Rizvi",
+    "std_id": "2026000031"
+  },
+  "access": "full",
+  "campus": "Heuser College",
+  "year": "2026-27",
+  "program": "AS Level",
+  "subjects": [
+    {
+      "course": 5,
+      "name": "Computer Science",
+      "section": "AS CS – Mohammad Ali Khan"
+    },
+    {
+      "course": 12,
+      "name": "Mathematics",
+      "section": "AS MATH – Raja Shafqat"
+    },
+    {
+      "course": 15,
+      "name": "Psychology",
+      "section": "AS PSY – Salman Amin"
+    },
+    {
+      "course": 16,
+      "name": "Sociology",
+      "section": "AS SOC – Abdullah Shahmeer"
+    }
+  ],
+  "banner": {
+    "suspension": {
+      "id": 25,
+      "outcome": "Suspended by the Head of Academics.",
+      "rule": "Student Manual §9",
+      "starts_on": "2026-12-01",
+      "lift_condition": "It is lifted by the Head of Academics.",
+      "means": "While it is in force the student is not admitted to classes or college activities; only the Academics Office may be visited."
+    },
+    "probation": null
+  }
+}

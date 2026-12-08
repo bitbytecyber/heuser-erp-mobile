@@ -1,0 +1,77 @@
+{
+    "status": 200,
+    "data": [
+        {
+            "user_agent": "curl/8.7.1",
+            "ip": "192.168.65.1",
+            "created_at": 1795969461.341854,
+            "is_current": false,
+            "id": 24,
+            "last_seen_at": 1795969461.341856
+        },
+        {
+            "user_agent": "curl/8.7.1",
+            "ip": "192.168.65.1",
+            "created_at": 1795969476.822678,
+            "is_current": false,
+            "id": 25,
+            "last_seen_at": 1795969476.82268
+        },
+        {
+            "user_agent": "curl/8.7.1",
+            "ip": "192.168.65.1",
+            "created_at": 1795969491.908358,
+            "is_current": false,
+            "id": 26,
+            "last_seen_at": 1795969491.90836
+        },
+        {
+            "user_agent": "curl/8.7.1",
+            "ip": "192.168.65.1",
+            "created_at": 1795969510.597935,
+            "is_current": false,
+            "id": 27,
+            "last_seen_at": 1795969510.597937
+        },
+        {
+            "user_agent": "HeuserApp/0.1.0 (1) iOS/26.5 (iPhone181) Dart/3.13",
+            "ip": "192.168.65.1",
+            "created_at": 1795971016.751797,
+            "is_current": false,
+            "id": 30,
+            "last_seen_at": 1795971016.751799
+        },
+        {
+            "user_agent": "HeuserApp/0.1.0-dev (1) Android/17 (sdk_gphone16k_arm64) Dart/3.13",
+            "ip": "192.168.65.1",
+            "created_at": 1795971592.031566,
+            "is_current": false,
+            "id": 31,
+            "last_seen_at": 1795971592.031577
+        },
+        {
+            "user_agent": "Python-urllib/3.9",
+            "ip": "192.168.65.1",
+            "created_at": 1795978851.032275,
+            "is_current": false,
+            "id": 32,
+            "last_seen_at": 1795978851.032276
+        },
+        {
+            "user_agent": "curl-capture",
+            "ip": "192.168.65.1",
+            "created_at": 1795984324.52215,
+            "is_current": true,
+            "id": 35,
+            "last_seen_at": 1795984324.522151
+        },
+        {
+            "user_agent": "curl/8.7.1",
+            "ip": "192.168.65.1",
+            "created_at": 1795984912.399201,
+            "is_current": false,
+            "id": 36,
+            "last_seen_at": 1795984912.399203
+        }
+    ]
+}

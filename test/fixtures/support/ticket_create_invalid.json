@@ -1,0 +1,8 @@
+{
+  "subject": [
+    "This field may not be blank."
+  ],
+  "phone": [
+    "This field is required."
+  ]
+}

@@ -1,0 +1,224 @@
+{
+    "counsellor": "Imran Siddiqui",
+    "upcoming": [
+        {
+            "id": 31,
+            "session_type": "career",
+            "type_label": "Career",
+            "status": "proposed",
+            "status_label": "Proposed",
+            "topic": "University shortlist",
+            "scheduled_at": "2026-12-02T06:30:00Z",
+            "place": "Counselling room 2",
+            "held_on": null,
+            "counsellor": "Imran Siddiqui",
+            "student_note": ""
+        }
+    ],
+    "past": [
+        {
+            "id": 32,
+            "session_type": "academic",
+            "type_label": "Academic",
+            "status": "held",
+            "status_label": "Held",
+            "topic": "Business Studies attendance",
+            "scheduled_at": "2026-11-27T05:00:00Z",
+            "place": "Counselling room 2",
+            "held_on": "2026-11-27",
+            "counsellor": "Imran Siddiqui",
+            "student_note": "We agreed you will attend every Business Studies class for the next three weeks and see Mr Munir about the missed October work."
+        },
+        {
+            "id": 33,
+            "session_type": "wellness",
+            "type_label": "Wellness",
+            "status": "held",
+            "status_label": "Held",
+            "topic": "",
+            "scheduled_at": "2026-11-20T07:00:00Z",
+            "place": "Counselling room 2",
+            "held_on": "2026-11-20",
+            "counsellor": "Imran Siddiqui",
+            "student_note": ""
+        }
+    ],
+    "commitments": [
+        {
+            "id": 10,
+            "session": 32,
+            "what": "Read the university shortlist pack before your Career session.",
+            "due_on": "2026-12-02",
+            "consequence": "We use the session to read it together.",
+            "status": "awaiting",
+            "status_label": "Waiting for the student",
+            "answer_by": "2026-12-02",
+            "responded_at": null,
+            "reject_reason": "",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        },
+        {
+            "id": 9,
+            "session": 32,
+            "what": "Book a meeting with the Exams Officer about CAIE entries.",
+            "due_on": "2026-12-08",
+            "consequence": "Your entries are made as they stand.",
+            "status": "awaiting",
+            "status_label": "Waiting for the student",
+            "answer_by": "2026-12-02",
+            "responded_at": null,
+            "reject_reason": "",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        },
+        {
+            "id": 8,
+            "session": 32,
+            "what": "Keep a weekly study log and share it on Fridays.",
+            "due_on": "2026-12-20",
+            "consequence": "Your counsellor asks your parents to check it.",
+            "status": "accepted",
+            "status_label": "Accepted",
+            "answer_by": "2026-12-02",
+            "responded_at": "2026-11-29T15:53:07.599661Z",
+            "reject_reason": "",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        },
+        {
+            "id": 7,
+            "session": 32,
+            "what": "Sit the Business Studies retest on 10 December.",
+            "due_on": "2026-12-10",
+            "consequence": "The October mark stands.",
+            "status": "rejected",
+            "status_label": "Rejected by the student",
+            "answer_by": "2026-12-02",
+            "responded_at": "2026-11-29T15:55:37.571623Z",
+            "reject_reason": "The retest clashes with my Chemistry practical.",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        },
+        {
+            "id": 6,
+            "session": 32,
+            "what": "Bring your revision timetable to the next session.",
+            "due_on": "2026-12-02",
+            "consequence": "We set one together in the session.",
+            "status": "accepted",
+            "status_label": "Accepted",
+            "answer_by": "2026-12-02",
+            "responded_at": "2026-11-29T15:28:11.823554Z",
+            "reject_reason": "",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        },
+        {
+            "id": 5,
+            "session": 32,
+            "what": "Meet Mr Munir in office hours once a week.",
+            "due_on": "2026-12-13",
+            "consequence": "Your counsellor reviews the plan with your parents.",
+            "status": "accepted",
+            "status_label": "Accepted",
+            "answer_by": "2026-12-02",
+            "responded_at": "2026-11-29T15:44:20.669844Z",
+            "reject_reason": "",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        },
+        {
+            "id": 4,
+            "session": 32,
+            "what": "Hand in the October Business Studies case study.",
+            "due_on": "2026-12-06",
+            "consequence": "Recorded as not submitted on your report.",
+            "status": "rejected",
+            "status_label": "Rejected by the student",
+            "answer_by": "2026-12-02",
+            "responded_at": "2026-11-29T15:44:41.709482Z",
+            "reject_reason": "It clashes with my mock exams that week.",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        },
+        {
+            "id": 3,
+            "session": 32,
+            "what": "Attend every Business Studies class until 18 December.",
+            "due_on": "2026-12-18",
+            "consequence": "A meeting with your parents and the Dean.",
+            "status": "awaiting",
+            "status_label": "Waiting for the student",
+            "answer_by": "2026-12-02",
+            "responded_at": null,
+            "reject_reason": "",
+            "closed_at": null,
+            "close_note": "",
+            "revises": null,
+            "session_info": {
+                "session_type": "academic",
+                "type_label": "Academic",
+                "topic": "Business Studies attendance",
+                "held_on": "2026-11-27",
+                "scheduled_at": "2026-11-27T05:00:00Z"
+            }
+        }
+    ]
+}

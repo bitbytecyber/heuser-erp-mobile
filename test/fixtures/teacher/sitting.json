@@ -1,0 +1,871 @@
+{
+ "id": 35,
+ "title": "A2 Physics \u2014 November test",
+ "date": "2026-11-23",
+ "starts_at": null,
+ "ends_at": null,
+ "status": "held",
+ "max_marks": 50.0,
+ "instrument": "MONTHLY",
+ "instrument_name": "Monthly Assessment",
+ "on_calendar": true,
+ "cycle": 4,
+ "cycle_title": "Cycle 1",
+ "course": 14,
+ "course_name": "Physics",
+ "groups": [
+  {
+   "id": 319,
+   "name": "A2 PHY \u2013 Abdul Ghani Noor"
+  },
+  {
+   "id": 317,
+   "name": "A2 PHY \u2013 Hasnain Iftikhar"
+  },
+  {
+   "id": 315,
+   "name": "A2 PHY \u2013 Syed Faizan Pasha"
+  }
+ ],
+ "programs": [
+  "A2 Level"
+ ],
+ "declared_by": null,
+ "rooms": [
+  {
+   "id": 31,
+   "room": "Exam Hall",
+   "invigilator": "Nida Farooq",
+   "relief": "Saad Farooqi",
+   "report": {
+    "present": 338,
+    "absent": 0,
+    "actual_start": "09:00:00",
+    "actual_end": "10:30:00",
+    "incidents": "Nil",
+    "malpractice": false
+   }
+  }
+ ],
+ "cancel_reason": "",
+ "paper_due_on": "2026-11-16",
+ "marks_due_on": "2026-11-28",
+ "can": {
+  "assess_paper.view": false,
+  "assess_paper.receive": false,
+  "assess_room.manage": false,
+  "assess_room.report": true,
+  "assess_mark.view": false,
+  "assess_mark.enter": false,
+  "assess_mark.enter_own": true,
+  "assess_mark.excuse": false,
+  "assess_mark.approve": false,
+  "assess_calendar.manage": false
+ },
+ "sections": [
+  {
+   "id": 319,
+   "name": "A2 PHY \u2013 Abdul Ghani Noor",
+   "handed_in_on": null,
+   "mine": true,
+   "sheet": null
+  },
+  {
+   "id": 317,
+   "name": "A2 PHY \u2013 Hasnain Iftikhar",
+   "handed_in_on": null,
+   "mine": false,
+   "sheet": null
+  },
+  {
+   "id": 315,
+   "name": "A2 PHY \u2013 Syed Faizan Pasha",
+   "handed_in_on": null,
+   "mine": false,
+   "sheet": null
+  }
+ ],
+ "candidates": [
+  {
+   "student": 2266,
+   "std_id": "2025000135",
+   "full_name": "Ahmed Abbasi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2636,
+   "std_id": "2025000505",
+   "full_name": "Ahmed Memon",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2594,
+   "std_id": "2025000463",
+   "full_name": "Ahmed Mirza",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2329,
+   "std_id": "2025000198",
+   "full_name": "Aiza Ansari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2796,
+   "std_id": "2025000665",
+   "full_name": "Aiza Butt",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2706,
+   "std_id": "2025000575",
+   "full_name": "Aiza Hashmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2597,
+   "std_id": "2025000466",
+   "full_name": "Ali Hashmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2686,
+   "std_id": "2025000555",
+   "full_name": "Ali Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2244,
+   "std_id": "2025000113",
+   "full_name": "Ali Mirza",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2438,
+   "std_id": "2025000307",
+   "full_name": "Alishba Abbasi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2805,
+   "std_id": "2025000674",
+   "full_name": "Alishba Ansari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2806,
+   "std_id": "2025000675",
+   "full_name": "Anaya Chaudhry",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2268,
+   "std_id": "2025000137",
+   "full_name": "Anaya Khan",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2547,
+   "std_id": "2025000416",
+   "full_name": "Areesha Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2525,
+   "std_id": "2025000394",
+   "full_name": "Areesha Naqvi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2352,
+   "std_id": "2025000221",
+   "full_name": "Ayesha Ansari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2542,
+   "std_id": "2025000411",
+   "full_name": "Ayesha Rizvi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2228,
+   "std_id": "2025000097",
+   "full_name": "Bilal Bukhari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2278,
+   "std_id": "2025000147",
+   "full_name": "Danish Hashmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2644,
+   "std_id": "2025000513",
+   "full_name": "Danish Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2447,
+   "std_id": "2025000316",
+   "full_name": "Dua Malik",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2134,
+   "std_id": "2025000003",
+   "full_name": "Dua Siddiqui",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2406,
+   "std_id": "2025000275",
+   "full_name": "Emaan Malik",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2337,
+   "std_id": "2025000206",
+   "full_name": "Faris Abbasi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2469,
+   "std_id": "2025000338",
+   "full_name": "Faris Bukhari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2772,
+   "std_id": "2025000641",
+   "full_name": "Faris Butt",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2563,
+   "std_id": "2025000432",
+   "full_name": "Faris Naqvi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2474,
+   "std_id": "2025000343",
+   "full_name": "Fatima Abbasi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2281,
+   "std_id": "2025000150",
+   "full_name": "Hamza Baig",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2758,
+   "std_id": "2025000627",
+   "full_name": "Hamza Naqvi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2163,
+   "std_id": "2025000032",
+   "full_name": "Hania Sheikh",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2453,
+   "std_id": "2025000322",
+   "full_name": "Haris Mirza",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2559,
+   "std_id": "2025000428",
+   "full_name": "Haris Sheikh",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2471,
+   "std_id": "2025000340",
+   "full_name": "Inaya Siddiqui",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2370,
+   "std_id": "2025000239",
+   "full_name": "Inaya Zaidi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2323,
+   "std_id": "2025000192",
+   "full_name": "Iqra Farooqui",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2250,
+   "std_id": "2025000119",
+   "full_name": "Mahnoor Abbasi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2335,
+   "std_id": "2025000204",
+   "full_name": "Mahnoor Ahmed",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2760,
+   "std_id": "2025000629",
+   "full_name": "Mahnoor Ansari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2671,
+   "std_id": "2025000540",
+   "full_name": "Mahnoor Khan",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2451,
+   "std_id": "2025000320",
+   "full_name": "Maryam Bukhari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2545,
+   "std_id": "2025000414",
+   "full_name": "Maryam Bukhari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2148,
+   "std_id": "2025000017",
+   "full_name": "Maryam Farooqui",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2252,
+   "std_id": "2025000121",
+   "full_name": "Minahil Ansari",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2503,
+   "std_id": "2025000372",
+   "full_name": "Minahil Lodhi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2147,
+   "std_id": "2025000016",
+   "full_name": "Minahil Mirza",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2797,
+   "std_id": "2025000666",
+   "full_name": "Musa Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2446,
+   "std_id": "2025000315",
+   "full_name": "Noor Butt",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2241,
+   "std_id": "2025000110",
+   "full_name": "Noor Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2549,
+   "std_id": "2025000418",
+   "full_name": "Omar Siddiqui",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2807,
+   "std_id": "2025000676",
+   "full_name": "Rayan Butt",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2434,
+   "std_id": "2025000303",
+   "full_name": "Rayan Lodhi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2526,
+   "std_id": "2025000395",
+   "full_name": "Rida Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2616,
+   "std_id": "2025000485",
+   "full_name": "Sana Ahmed",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2657,
+   "std_id": "2025000526",
+   "full_name": "Shayan Baig",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2642,
+   "std_id": "2025000511",
+   "full_name": "Taha Chaudhry",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2388,
+   "std_id": "2025000257",
+   "full_name": "Taha Lodhi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2519,
+   "std_id": "2025000388",
+   "full_name": "Taha Siddiqui",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2627,
+   "std_id": "2025000496",
+   "full_name": "Talha Lodhi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2556,
+   "std_id": "2025000425",
+   "full_name": "Talha Sheikh",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2342,
+   "std_id": "2025000211",
+   "full_name": "Usman Baig",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2484,
+   "std_id": "2025000353",
+   "full_name": "Usman Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2400,
+   "std_id": "2025000269",
+   "full_name": "Usman Qureshi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2662,
+   "std_id": "2025000531",
+   "full_name": "Yahya Hashmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2422,
+   "std_id": "2025000291",
+   "full_name": "Zaid Baig",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2666,
+   "std_id": "2025000535",
+   "full_name": "Zaid Qureshi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2373,
+   "std_id": "2025000242",
+   "full_name": "Zaid Siddiqui",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2782,
+   "std_id": "2025000651",
+   "full_name": "Zain Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2773,
+   "std_id": "2025000642",
+   "full_name": "Zainab Kazmi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2615,
+   "std_id": "2025000484",
+   "full_name": "Zainab Khan",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  },
+  {
+   "student": 2585,
+   "std_id": "2025000454",
+   "full_name": "Zainab Qureshi",
+   "group": "A2 PHY \u2013 Abdul Ghani Noor",
+   "group_id": 319,
+   "marks": null,
+   "state": null,
+   "note": "",
+   "raised_by": null
+  }
+ ]
+}

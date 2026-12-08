@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-02",
+ "campus": {
+  "id": 1,
+  "name": "Heuser College"
+ },
+ "board": null,
+ "register": null,
+ "approvals": {
+  "kinds": [],
+  "counts": {},
+  "total": 0
+ },
+ "admissions": {
+  "pipeline": 44,
+  "interviews_today": 3,
+  "offers_to_approve": 0,
+  "to_enrol": 0
+ }
+}

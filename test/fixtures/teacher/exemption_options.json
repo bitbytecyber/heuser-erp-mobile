@@ -1,0 +1,115 @@
+{
+ "can_issue": true,
+ "can_view_all": false,
+ "can_manage_categories": false,
+ "can_off_campus": true,
+ "departments": [
+  {
+   "id": 3,
+   "name": "Admissions & Enrollment",
+   "categories": [
+    {
+     "id": 15,
+     "name": "Fee / Finance",
+     "hidden_from_student": false,
+     "department": null,
+     "campus": null
+    },
+    {
+     "id": 16,
+     "name": "Registration / Documents",
+     "hidden_from_student": false,
+     "department": null,
+     "campus": null
+    },
+    {
+     "id": 17,
+     "name": "Counselling",
+     "hidden_from_student": false,
+     "department": null,
+     "campus": null
+    },
+    {
+     "id": 18,
+     "name": "Discipline inquiry",
+     "hidden_from_student": true,
+     "department": null,
+     "campus": null
+    },
+    {
+     "id": 19,
+     "name": "Sports / Co-curricular",
+     "hidden_from_student": false,
+     "department": null,
+     "campus": null
+    },
+    {
+     "id": 20,
+     "name": "Medical",
+     "hidden_from_student": false,
+     "department": null,
+     "campus": null
+    },
+    {
+     "id": 21,
+     "name": "Admin / Other",
+     "hidden_from_student": false,
+     "department": null,
+     "campus": null
+    }
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "id": 15,
+   "name": "Fee / Finance",
+   "hidden_from_student": false,
+   "department": null,
+   "campus": null
+  },
+  {
+   "id": 16,
+   "name": "Registration / Documents",
+   "hidden_from_student": false,
+   "department": null,
+   "campus": null
+  },
+  {
+   "id": 17,
+   "name": "Counselling",
+   "hidden_from_student": false,
+   "department": null,
+   "campus": null
+  },
+  {
+   "id": 18,
+   "name": "Discipline inquiry",
+   "hidden_from_student": true,
+   "department": null,
+   "campus": null
+  },
+  {
+   "id": 19,
+   "name": "Sports / Co-curricular",
+   "hidden_from_student": false,
+   "department": null,
+   "campus": null
+  },
+  {
+   "id": 20,
+   "name": "Medical",
+   "hidden_from_student": false,
+   "department": null,
+   "campus": null
+  },
+  {
+   "id": 21,
+   "name": "Admin / Other",
+   "hidden_from_student": false,
+   "department": null,
+   "campus": null
+  }
+ ],
+ "today": "2026-12-02"
+}

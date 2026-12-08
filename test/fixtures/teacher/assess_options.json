@@ -1,0 +1,513 @@
+{
+ "academic_year": 2,
+ "instruments": [
+  {
+   "code": "QUIZ",
+   "name": "Quiz",
+   "on_calendar": false
+  },
+  {
+   "code": "MONTHLY",
+   "name": "Monthly Assessment",
+   "on_calendar": true
+  },
+  {
+   "code": "MIDTERM",
+   "name": "Mid Term / Grand Test",
+   "on_calendar": true
+  },
+  {
+   "code": "MOCK",
+   "name": "Mock Examination",
+   "on_calendar": true
+  }
+ ],
+ "cycles": [
+  {
+   "id": 4,
+   "title": "Cycle 1",
+   "starts_on": "2026-08-24",
+   "ends_on": "2026-12-18"
+  },
+  {
+   "id": 5,
+   "title": "Cycle 2",
+   "starts_on": "2027-01-04",
+   "ends_on": "2027-03-12"
+  },
+  {
+   "id": 6,
+   "title": "Cycle 3",
+   "starts_on": "2027-03-15",
+   "ends_on": "2027-06-30"
+  }
+ ],
+ "subjects": [
+  {
+   "id": 14,
+   "name": "Physics",
+   "sections": [
+    {
+     "id": 319,
+     "name": "A2 PHY \u2013 Abdul Ghani Noor",
+     "type": "course"
+    },
+    {
+     "id": 318,
+     "name": "AS PHY \u2013 Abdul Ghani Noor",
+     "type": "course"
+    }
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "id": 58,
+   "name": "Exam Hall"
+  },
+  {
+   "id": 56,
+   "name": "Lab-Biology"
+  },
+  {
+   "id": 55,
+   "name": "Lab-Chemistry"
+  },
+  {
+   "id": 57,
+   "name": "Lab-Computing"
+  },
+  {
+   "id": 54,
+   "name": "Lab-Physics"
+  },
+  {
+   "id": 30,
+   "name": "R101"
+  },
+  {
+   "id": 31,
+   "name": "R102"
+  },
+  {
+   "id": 32,
+   "name": "R103"
+  },
+  {
+   "id": 33,
+   "name": "R104"
+  },
+  {
+   "id": 34,
+   "name": "R105"
+  },
+  {
+   "id": 35,
+   "name": "R106"
+  },
+  {
+   "id": 36,
+   "name": "R107"
+  },
+  {
+   "id": 37,
+   "name": "R108"
+  },
+  {
+   "id": 38,
+   "name": "R109"
+  },
+  {
+   "id": 39,
+   "name": "R110"
+  },
+  {
+   "id": 40,
+   "name": "R111"
+  },
+  {
+   "id": 41,
+   "name": "R112"
+  },
+  {
+   "id": 42,
+   "name": "R113"
+  },
+  {
+   "id": 43,
+   "name": "R114"
+  },
+  {
+   "id": 44,
+   "name": "R115"
+  },
+  {
+   "id": 45,
+   "name": "R116"
+  },
+  {
+   "id": 46,
+   "name": "R117"
+  },
+  {
+   "id": 47,
+   "name": "R118"
+  },
+  {
+   "id": 48,
+   "name": "R119"
+  },
+  {
+   "id": 49,
+   "name": "R120"
+  },
+  {
+   "id": 50,
+   "name": "R121"
+  },
+  {
+   "id": 51,
+   "name": "R122"
+  },
+  {
+   "id": 52,
+   "name": "R123"
+  },
+  {
+   "id": 53,
+   "name": "R124"
+  }
+ ],
+ "invigilators": [
+  {
+   "id": 132,
+   "name": "Academic Manager"
+  },
+  {
+   "id": 131,
+   "name": "Academics HOA"
+  },
+  {
+   "id": 141,
+   "name": "Academics Officer"
+  },
+  {
+   "id": 111,
+   "name": "Admissions HOA"
+  },
+  {
+   "id": 112,
+   "name": "Admissions Manager"
+  },
+  {
+   "id": 117,
+   "name": "Aqsa Shoaib"
+  },
+  {
+   "id": 133,
+   "name": "Attendance Manager"
+  },
+  {
+   "id": 134,
+   "name": "Attendance Marker"
+  },
+  {
+   "id": 118,
+   "name": "Atuba Shoukat"
+  },
+  {
+   "id": 119,
+   "name": "Bilal Anwar"
+  },
+  {
+   "id": 120,
+   "name": "Brandon Manuel"
+  },
+  {
+   "id": 121,
+   "name": "Brandon Peters"
+  },
+  {
+   "id": 140,
+   "name": "College CEO"
+  },
+  {
+   "id": 139,
+   "name": "College Dean"
+  },
+  {
+   "id": 122,
+   "name": "Daniyal Yameen"
+  },
+  {
+   "id": 123,
+   "name": "Dr. Ayesha Khan"
+  },
+  {
+   "id": 124,
+   "name": "Dr. Imran Sethi"
+  },
+  {
+   "id": 113,
+   "name": "Finance Officer"
+  },
+  {
+   "id": 135,
+   "name": "Floor Staff"
+  },
+  {
+   "id": 137,
+   "name": "Gate Staff"
+  },
+  {
+   "id": 116,
+   "name": "HR Officer"
+  },
+  {
+   "id": 125,
+   "name": "Hammad"
+  },
+  {
+   "id": 138,
+   "name": "Head Counsellor"
+  },
+  {
+   "id": 164,
+   "name": "Imran Siddiqui"
+  },
+  {
+   "id": 126,
+   "name": "James Michael"
+  },
+  {
+   "id": 127,
+   "name": "Khurram Jah"
+  },
+  {
+   "id": 142,
+   "name": "Lab InCharge"
+  },
+  {
+   "id": 162,
+   "name": "Nadia Farooq"
+  },
+  {
+   "id": 128,
+   "name": "Nida Farooq"
+  },
+  {
+   "id": 136,
+   "name": "Office Director"
+  },
+  {
+   "id": 115,
+   "name": "Registration Officer"
+  },
+  {
+   "id": 129,
+   "name": "Saad Farooqi"
+  },
+  {
+   "id": 163,
+   "name": "Sadia Rehman"
+  },
+  {
+   "id": 130,
+   "name": "Salik Maqsood"
+  },
+  {
+   "id": 143,
+   "name": "Second Marker"
+  },
+  {
+   "id": 114,
+   "name": "Sports Coach"
+  },
+  {
+   "id": 144,
+   "name": "Wellness Counsellor"
+  }
+ ],
+ "teachers": [
+  {
+   "id": 70,
+   "name": "Abdul Ghani Noor"
+  },
+  {
+   "id": 67,
+   "name": "Abdullah Shahmeer"
+  },
+  {
+   "id": 46,
+   "name": "Adeel Paperwala"
+  },
+  {
+   "id": 80,
+   "name": "Amna Rauf"
+  },
+  {
+   "id": 66,
+   "name": "Amna Sohail"
+  },
+  {
+   "id": 49,
+   "name": "Asad Kothari"
+  },
+  {
+   "id": 73,
+   "name": "Asma Abbas"
+  },
+  {
+   "id": 81,
+   "name": "Bilal Khalid"
+  },
+  {
+   "id": 63,
+   "name": "Bilal Zindani"
+  },
+  {
+   "id": 87,
+   "name": "Danish Riaz"
+  },
+  {
+   "id": 48,
+   "name": "Dr. Hussham Arshad"
+  },
+  {
+   "id": 52,
+   "name": "Dr. Parsa Asif"
+  },
+  {
+   "id": 77,
+   "name": "Fahad Iqbal"
+  },
+  {
+   "id": 59,
+   "name": "Fareeha Kanwal"
+  },
+  {
+   "id": 53,
+   "name": "Farhan Khan"
+  },
+  {
+   "id": 60,
+   "name": "Farough Ahmed"
+  },
+  {
+   "id": 72,
+   "name": "Hafiz Suleman"
+  },
+  {
+   "id": 83,
+   "name": "Hamza Aslam"
+  },
+  {
+   "id": 58,
+   "name": "Hamza Shafiq"
+  },
+  {
+   "id": 69,
+   "name": "Hasnain Iftikhar"
+  },
+  {
+   "id": 74,
+   "name": "Hira Saeed"
+  },
+  {
+   "id": 84,
+   "name": "Iqra Shah"
+  },
+  {
+   "id": 47,
+   "name": "Javed Khan Afridi"
+  },
+  {
+   "id": 86,
+   "name": "Komal Aziz"
+  },
+  {
+   "id": 88,
+   "name": "Laiba Sohail"
+  },
+  {
+   "id": 90,
+   "name": "Maham Tahir"
+  },
+  {
+   "id": 76,
+   "name": "Mahnoor Ali"
+  },
+  {
+   "id": 56,
+   "name": "Minhas Rupsi"
+  },
+  {
+   "id": 57,
+   "name": "Mohammad Ali Khan"
+  },
+  {
+   "id": 61,
+   "name": "Nouman Shamim"
+  },
+  {
+   "id": 89,
+   "name": "Owais Qureshi"
+  },
+  {
+   "id": 82,
+   "name": "Rabia Noor"
+  },
+  {
+   "id": 64,
+   "name": "Raja Shafqat"
+  },
+  {
+   "id": 71,
+   "name": "Rukaiya Salman"
+  },
+  {
+   "id": 51,
+   "name": "Salman Amin"
+  },
+  {
+   "id": 78,
+   "name": "Sana Javed"
+  },
+  {
+   "id": 54,
+   "name": "Saqib Alauddin"
+  },
+  {
+   "id": 50,
+   "name": "Sohaib Munir"
+  },
+  {
+   "id": 68,
+   "name": "Syed Faizan Pasha"
+  },
+  {
+   "id": 85,
+   "name": "Talal Mirza"
+  },
+  {
+   "id": 75,
+   "name": "Usman Tariq"
+  },
+  {
+   "id": 65,
+   "name": "Waseem Taj"
+  },
+  {
+   "id": 62,
+   "name": "Zafar Alam"
+  },
+  {
+   "id": 55,
+   "name": "Zafar Ali Khan"
+  },
+  {
+   "id": 79,
+   "name": "Zeeshan Haider"
+  }
+ ]
+}

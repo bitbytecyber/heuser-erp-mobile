@@ -28,6 +28,18 @@ import 'package:heuser_erp_mobile/features/me/data/me_api.dart';
 import 'package:heuser_erp_mobile/features/notifications/data/datasources/notifications_api.dart';
 import 'package:heuser_erp_mobile/features/notifications/data/repositories/notifications_repository_impl.dart';
 import 'package:heuser_erp_mobile/features/notifications/domain/notifications_repository.dart';
+import 'package:heuser_erp_mobile/features/student/data/datasources/crp_api.dart';
+import 'package:heuser_erp_mobile/features/student/data/datasources/peer_learning_api.dart';
+import 'package:heuser_erp_mobile/features/student/data/repositories/attendance_repository_impl.dart';
+import 'package:heuser_erp_mobile/features/student/data/repositories/crp_repository_impl.dart';
+import 'package:heuser_erp_mobile/features/student/data/repositories/peer_repository_impl.dart';
+import 'package:heuser_erp_mobile/features/student/data/repositories/student_repository_impl.dart';
+import 'package:heuser_erp_mobile/features/student/domain/crp_repository.dart';
+import 'package:heuser_erp_mobile/features/student/domain/peer_repository.dart';
+import 'package:heuser_erp_mobile/features/student/domain/student_repository.dart';
+import 'package:heuser_erp_mobile/shared/student_record/data/datasources/attendance_api.dart';
+import 'package:heuser_erp_mobile/shared/student_record/data/datasources/student_api.dart';
+import 'package:heuser_erp_mobile/shared/student_record/domain/attendance_repository.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -122,6 +134,7 @@ abstract class CoreModule {
     GoogleAuthService google,
     AppleAuthService apple,
     @Named('drafts') JsonFileCache drafts,
+    @Named('student') JsonFileCache student,
   ) => AuthRepositoryImpl(
     allauth: allauth,
     social: social,
@@ -132,7 +145,7 @@ abstract class CoreModule {
     env: env,
     google: google,
     apple: apple,
-    onUserSignOut: [drafts.clearAll],
+    onUserSignOut: [drafts.clearAll, student.clearAll],
   );
 
   /// Applicant intake endpoints.
@@ -163,6 +176,55 @@ abstract class CoreModule {
   @Named('drafts')
   @lazySingleton
   JsonFileCache draftCache() => JsonFileCache('drafts');
+
+  /// The Student portal's cache-first payloads (Today), one file per user.
+  @Named('student')
+  @lazySingleton
+  JsonFileCache studentCache() => JsonFileCache('student');
+
+  /// Student portal endpoints.
+  @lazySingleton
+  StudentApi studentApi(Dio dio) => StudentApi(dio);
+
+  /// The Student portal, cache first.
+  @LazySingleton(as: StudentRepository)
+  StudentRepositoryImpl studentRepository(
+    StudentApi api,
+    @Named('student') JsonFileCache cache,
+  ) => StudentRepositoryImpl(api, cache);
+
+  /// The student's attendance endpoints.
+  @lazySingleton
+  AttendanceApi attendanceApi(Dio dio) => AttendanceApi(dio);
+
+  /// The student's attendance, cache first.
+  @LazySingleton(as: AttendanceRepository)
+  AttendanceRepositoryImpl attendanceRepository(
+    AttendanceApi api,
+    @Named('student') JsonFileCache cache,
+  ) => AttendanceRepositoryImpl(api, cache);
+
+  /// Career Readiness Program endpoints.
+  @lazySingleton
+  CrpApi crpApi(Dio dio) => CrpApi(dio);
+
+  /// The student's CRP page, cache first.
+  @LazySingleton(as: CrpRepository)
+  CrpRepositoryImpl crpRepository(
+    CrpApi api,
+    @Named('student') JsonFileCache cache,
+  ) => CrpRepositoryImpl(api, cache);
+
+  /// Peer Learning endpoints.
+  @lazySingleton
+  PeerLearningApi peerLearningApi(Dio dio) => PeerLearningApi(dio);
+
+  /// The student's Peer Learning page, cache first.
+  @LazySingleton(as: PeerRepository)
+  PeerRepositoryImpl peerRepository(
+    PeerLearningApi api,
+    @Named('student') JsonFileCache cache,
+  ) => PeerRepositoryImpl(api, cache);
 
   /// Camera / gallery / document picking with compression.
   @lazySingleton

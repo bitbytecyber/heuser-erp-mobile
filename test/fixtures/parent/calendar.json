@@ -1,0 +1,313 @@
+{
+  "month": "2026-12",
+  "days": [
+    {
+      "date": "2026-12-01",
+      "working": true,
+      "holiday": false,
+      "closed": true,
+      "worst": "present",
+      "classes": [
+        {
+          "period": "08:00",
+          "starts_at": "08:00:00",
+          "ends_at": "09:00:00",
+          "subject": "Economics",
+          "course": 6,
+          "group": "AS ECO – Hamza Shafiq · G2",
+          "kind": "Theory",
+          "pool": "regular",
+          "state": "present",
+          "peer_learning": false,
+          "crp": false,
+          "excused_by": null
+        },
+        {
+          "period": "09:00",
+          "starts_at": "09:00:00",
+          "ends_at": "10:00:00",
+          "subject": "Physics",
+          "course": 14,
+          "group": "AS PHY – Syed Faizan Pasha · G3",
+          "kind": "Theory",
+          "pool": "regular",
+          "state": "present",
+          "peer_learning": false,
+          "crp": false,
+          "excused_by": null
+        },
+        {
+          "period": "10:00",
+          "starts_at": "10:00:00",
+          "ends_at": "11:00:00",
+          "subject": "Mathematics",
+          "course": 12,
+          "group": "AS MATH – Waseem Taj · G1",
+          "kind": "Theory",
+          "pool": "regular",
+          "state": "present",
+          "peer_learning": false,
+          "crp": false,
+          "excused_by": null
+        },
+        {
+          "period": "11:00",
+          "starts_at": "11:00:00",
+          "ends_at": "12:00:00",
+          "subject": "Information and Communication Technology",
+          "course": 9,
+          "group": "AS ICT – Nouman Shamim · G1",
+          "kind": "Theory",
+          "pool": "regular",
+          "state": "present",
+          "peer_learning": false,
+          "crp": false,
+          "excused_by": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-03",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-04",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-05",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-06",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-07",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-08",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-09",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-10",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-11",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-12",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-13",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-14",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-15",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-16",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-17",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-18",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-19",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-20",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-21",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-22",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-23",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-24",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-25",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-26",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-27",
+      "working": false,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-28",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-29",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-30",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    },
+    {
+      "date": "2026-12-31",
+      "working": true,
+      "holiday": false,
+      "closed": false,
+      "worst": null,
+      "classes": []
+    }
+  ],
+  "counts": {
+    "present": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "freezes": [
+  {
+   "id": 2,
+   "student": 1498,
+   "student_name": "Dua Baig",
+   "std_id": "2026000082",
+   "reason": "Ignored two calls to counselling; parents informed by the AM.",
+   "frozen_by": "Sadia Rehman",
+   "since": "2026-12-01T10:00:00.001437Z",
+   "review_on": "2026-12-08",
+   "lifted_at": null,
+   "lifted_by": null,
+   "lift_note": ""
+  }
+ ]
+}

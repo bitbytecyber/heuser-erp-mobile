@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:heuser_erp_mobile/core/auth/session_token_store.dart';
 import 'package:heuser_erp_mobile/core/connectivity/connectivity_service.dart';
 import 'package:heuser_erp_mobile/core/env/app_env.dart';
+import 'package:heuser_erp_mobile/core/network/interceptors/etag_interceptor.dart';
 import 'package:heuser_erp_mobile/core/network/interceptors/network_error_interceptor.dart';
 import 'package:heuser_erp_mobile/core/network/interceptors/session_token_interceptor.dart';
 import 'package:heuser_erp_mobile/core/network/interceptors/transient_retry_interceptor.dart';
@@ -16,9 +17,13 @@ import 'package:heuser_erp_mobile/core/network/interceptors/truncating_log_inter
 ///    dead session;
 /// 2. [TruncatingLogInterceptor] (debug only) logs what actually went out,
 ///    token included;
-/// 3. [TransientRetryInterceptor] retries GET transport failures through
+/// 3. [EtagInterceptor] sends `If-None-Match` for a GET it holds an ETag for
+///    and answers a `304` with the remembered body as a `200`; after the token
+///    interceptor (it keys on the token the request carries), before retry and
+///    error classification (a revalidated 304 is never an error);
+/// 4. [TransientRetryInterceptor] retries GET transport failures through
 ///    `dio.fetch`, so a retry re-enters the chain from the top;
-/// 4. [NetworkErrorInterceptor] classifies the final outcome and feeds
+/// 5. [NetworkErrorInterceptor] classifies the final outcome and feeds
 ///    connectivity, so it must see the *last* error, not a retried one.
 abstract final class DioFactory {
   /// Creates the client.
@@ -51,6 +56,7 @@ abstract final class DioFactory {
         credentialSwap: credentialSwap,
       ),
       if (kDebugMode) TruncatingLogInterceptor(sink: logSink ?? debugPrint),
+      EtagInterceptor(),
       TransientRetryInterceptor(dio, connectivity: connectivity),
       NetworkErrorInterceptor(connectivity),
     ]);

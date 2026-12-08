@@ -1,0 +1,90 @@
+{
+ "campus": {
+  "id": 1,
+  "name": "Heuser College"
+ },
+ "kinds": [
+  "leave",
+  "tutor",
+  "crp_appeal"
+ ],
+ "counts": {
+  "leave": 2,
+  "tutor": 2,
+  "crp_appeal": 1
+ },
+ "items": [
+  {
+   "kind": "leave",
+   "id": "16",
+   "student": 1432,
+   "name": "Noor Khan",
+   "code": "2026000016",
+   "filed_at": "2026-12-01T12:30:00.001212Z",
+   "start_date": "2026-12-03",
+   "end_date": "2026-12-04",
+   "days": 2,
+   "reason": "Family wedding out of town.",
+   "via": "parent_email",
+   "covers_assessment": false,
+   "received_before_the_day": true,
+   "document_url": null
+  },
+  {
+   "kind": "crp_appeal",
+   "id": "5",
+   "student": 2148,
+   "name": "Maryam Farooqui",
+   "code": "2025000017",
+   "filed_at": "2026-12-01T13:45:34.456077Z",
+   "programme": "Medicine readiness",
+   "group": "Medicine readiness \u00b7 Group 1",
+   "reason": "Tuition has moved; I can attend from now on.",
+   "filed_as": "student",
+   "withdrawal_reason": "Missed four of the first five classes.",
+   "withdrawn_on": "2026-12-01"
+  },
+  {
+   "kind": "leave",
+   "id": "18",
+   "student": 1446,
+   "name": "Zain Malik",
+   "code": "2026000030",
+   "filed_at": "2026-12-01T13:45:35.655716Z",
+   "start_date": "2026-12-03",
+   "end_date": "2026-12-03",
+   "days": 1,
+   "reason": "Family wedding out of town.",
+   "via": "guardian",
+   "covers_assessment": false,
+   "received_before_the_day": true,
+   "document_url": null
+  },
+  {
+   "kind": "tutor",
+   "id": "63",
+   "student": 1487,
+   "name": "Hamza Abbasi",
+   "code": "2026000071",
+   "filed_at": "2026-12-02T02:00:00.896831Z",
+   "subject": "Chemistry",
+   "course": 4,
+   "route": "Student's application",
+   "reason": "I'd like to help with Chemistry.",
+   "raised_by": "Hamza Abbasi"
+  },
+  {
+   "kind": "tutor",
+   "id": "64",
+   "student": 1497,
+   "name": "Iqra Malik",
+   "code": "2026000081",
+   "filed_at": "2026-12-02T02:00:01.054889Z",
+   "subject": "Physics",
+   "course": 14,
+   "route": "Student's application",
+   "reason": "I'd like to help with Physics.",
+   "raised_by": "Iqra Malik"
+  }
+ ]
+}

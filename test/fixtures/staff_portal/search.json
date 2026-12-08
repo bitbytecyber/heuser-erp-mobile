@@ -1,0 +1,382 @@
+{
+ "count": 92,
+ "next": "http://localhost:8095/api/v1/students/summary/?limit=25&offset=25&ordering=person__full_name&search=rizvi",
+ "previous": null,
+ "results": [
+  {
+   "id": 2823,
+   "full_name": "Ali Rizvi",
+   "std_id": "2025000692",
+   "avatar": null,
+   "person": {
+    "id": 5887,
+    "full_name": "Ali Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:32.200441+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2734,
+   "full_name": "Inaya Rizvi",
+   "std_id": "2025000603",
+   "avatar": null,
+   "person": {
+    "id": 5709,
+    "full_name": "Inaya Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:30.711624+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2698,
+   "full_name": "Rida Rizvi",
+   "std_id": "2025000567",
+   "avatar": null,
+   "person": {
+    "id": 5637,
+    "full_name": "Rida Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:30.085935+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2652,
+   "full_name": "Hira Rizvi",
+   "std_id": "2025000521",
+   "avatar": null,
+   "person": {
+    "id": 5545,
+    "full_name": "Hira Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:29.306896+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2599,
+   "full_name": "Yahya Rizvi",
+   "std_id": "2025000468",
+   "avatar": null,
+   "person": {
+    "id": 5439,
+    "full_name": "Yahya Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:28.426596+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2588,
+   "full_name": "Shayan Rizvi",
+   "std_id": "2025000457",
+   "avatar": null,
+   "person": {
+    "id": 5417,
+    "full_name": "Shayan Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:28.231209+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2542,
+   "full_name": "Ayesha Rizvi",
+   "std_id": "2025000411",
+   "avatar": null,
+   "person": {
+    "id": 5325,
+    "full_name": "Ayesha Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:27.489139+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2539,
+   "full_name": "Hania Rizvi",
+   "std_id": "2025000408",
+   "avatar": null,
+   "person": {
+    "id": 5319,
+    "full_name": "Hania Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:27.439594+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2533,
+   "full_name": "Rayan Rizvi",
+   "std_id": "2025000402",
+   "avatar": null,
+   "person": {
+    "id": 5307,
+    "full_name": "Rayan Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:27.335870+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2492,
+   "full_name": "Zain Rizvi",
+   "std_id": "2025000361",
+   "avatar": null,
+   "person": {
+    "id": 5225,
+    "full_name": "Zain Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:26.649336+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2475,
+   "full_name": "Hassan Rizvi",
+   "std_id": "2025000344",
+   "avatar": null,
+   "person": {
+    "id": 5191,
+    "full_name": "Hassan Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:26.369795+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2448,
+   "full_name": "Hania Rizvi",
+   "std_id": "2025000317",
+   "avatar": null,
+   "person": {
+    "id": 5137,
+    "full_name": "Hania Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:25.905396+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2409,
+   "full_name": "Haris Rizvi",
+   "std_id": "2025000278",
+   "avatar": null,
+   "person": {
+    "id": 5059,
+    "full_name": "Haris Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:25.267168+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2402,
+   "full_name": "Usman Rizvi",
+   "std_id": "2025000271",
+   "avatar": null,
+   "person": {
+    "id": 5045,
+    "full_name": "Usman Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:25.151609+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2398,
+   "full_name": "Haris Rizvi",
+   "std_id": "2025000267",
+   "avatar": null,
+   "person": {
+    "id": 5037,
+    "full_name": "Haris Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:25.073158+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2394,
+   "full_name": "Sana Rizvi",
+   "std_id": "2025000263",
+   "avatar": null,
+   "person": {
+    "id": 5029,
+    "full_name": "Sana Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:24.990262+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2374,
+   "full_name": "Minahil Rizvi",
+   "std_id": "2025000243",
+   "avatar": null,
+   "person": {
+    "id": 4989,
+    "full_name": "Minahil Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:24.662620+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2354,
+   "full_name": "Musa Rizvi",
+   "std_id": "2025000223",
+   "avatar": null,
+   "person": {
+    "id": 4949,
+    "full_name": "Musa Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:24.277191+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2343,
+   "full_name": "Zain Rizvi",
+   "std_id": "2025000212",
+   "avatar": null,
+   "person": {
+    "id": 4927,
+    "full_name": "Zain Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:24.096862+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2271,
+   "full_name": "Sana Rizvi",
+   "std_id": "2025000140",
+   "avatar": null,
+   "person": {
+    "id": 4783,
+    "full_name": "Sana Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:22.897614+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2269,
+   "full_name": "Areesha Rizvi",
+   "std_id": "2025000138",
+   "avatar": null,
+   "person": {
+    "id": 4779,
+    "full_name": "Areesha Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:22.860086+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2260,
+   "full_name": "Haris Rizvi",
+   "std_id": "2025000129",
+   "avatar": null,
+   "person": {
+    "id": 4761,
+    "full_name": "Haris Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:22.691069+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2209,
+   "full_name": "Haris Rizvi",
+   "std_id": "2025000078",
+   "avatar": null,
+   "person": {
+    "id": 4659,
+    "full_name": "Haris Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:21.875282+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2127,
+   "full_name": "Inaya Rizvi",
+   "std_id": "2026000711",
+   "avatar": null,
+   "person": {
+    "id": 4495,
+    "full_name": "Inaya Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:20.503439+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2086,
+   "full_name": "Noor Rizvi",
+   "std_id": "2026000670",
+   "avatar": null,
+   "person": {
+    "id": 4413,
+    "full_name": "Noor Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:19.865700+05:00",
+   "enrollments": []
+  }
+ ]
+}

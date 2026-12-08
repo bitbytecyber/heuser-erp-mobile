@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:heuser_erp_mobile/features/auth/domain/auth_outcome.dart';
 import 'package:heuser_erp_mobile/features/auth/domain/auth_repository.dart';
 import 'package:heuser_erp_mobile/features/auth/domain/auth_user.dart';
 import 'package:heuser_erp_mobile/features/auth/domain/pending_flow.dart';
+import 'package:heuser_erp_mobile/features/auth/domain/portal_choice_store.dart';
 import 'package:heuser_erp_mobile/features/me/domain/abilities.dart';
 
 part 'auth_bloc.freezed.dart';
@@ -17,17 +19,21 @@ part 'auth_state.dart';
 /// router's `redirect` reads it.
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   /// Creates the bloc.
-  AuthBloc(this._repo) : super(const AuthState.unknown()) {
+  AuthBloc(this._repo, {this._choices}) : super(const AuthState.unknown()) {
     on<AuthStarted>(_onStarted);
-    on<AuthSessionEventReceived>(_onSessionEvent);
+    // sequential: a sign-in reads the remembered portal before it emits, and
+    // a sign-out right behind it must not land first.
+    on<AuthSessionEventReceived>(_onSessionEvent, transformer: sequential());
     on<AuthSignOutRequested>(_onSignOut);
     on<AuthAppResumed>(_onResumed);
+    on<AuthPortalSwitched>(_onPortalSwitched);
     _sub = _repo.events.listen((e) => add(AuthEvent.sessionEventReceived(e)));
   }
 
   static const _resumeRefreshAfter = Duration(minutes: 10);
 
   final AuthRepository _repo;
+  final PortalChoiceStore? _choices;
   StreamSubscription<SessionEvent>? _sub;
   DateTime? _lastAbilitiesRefresh;
 
@@ -44,18 +50,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }, (_) {});
   }
 
-  void _onSessionEvent(
+  Future<void> _onSessionEvent(
     AuthSessionEventReceived event,
     Emitter<AuthState> emit,
-  ) {
+  ) async {
     switch (event.event) {
       case SessionSignedIn(:final user, :final abilities, :final fromSnapshot):
         _lastAbilitiesRefresh = fromSnapshot ? null : DateTime.now();
+        final portal = await _portalFor(user.id, abilities);
+        if (emit.isDone) return;
         emit(
           AuthState.authenticated(
             user: user,
             abilities: abilities,
-            portal: abilities.portal,
+            portal: portal,
             fromSnapshot: fromSnapshot,
           ),
         );
@@ -86,15 +94,41 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       _lastAbilitiesRefresh = DateTime.now();
       final now = state;
       if (now is AuthAuthenticated) {
+        // Keep the portal on screen while the account still holds it.
+        final portal = abilities.portals.contains(now.portal)
+            ? now.portal
+            : abilities.portal;
         emit(
           now.copyWith(
             abilities: abilities,
-            portal: abilities.portal,
+            portal: portal,
             fromSnapshot: false,
           ),
         );
       }
     });
+  }
+
+  /// The portal to open: the one last chosen while the account still holds
+  /// it, else the abilities' own default.
+  Future<Portal> _portalFor(int userId, Abilities abilities) async {
+    final chosen = await _choices?.read(userId);
+    if (chosen != null && abilities.portals.contains(chosen)) return chosen;
+    return abilities.portal;
+  }
+
+  Future<void> _onPortalSwitched(
+    AuthPortalSwitched event,
+    Emitter<AuthState> emit,
+  ) async {
+    final now = state;
+    if (now is! AuthAuthenticated ||
+        now.portal == event.portal ||
+        !now.abilities.portals.contains(event.portal)) {
+      return;
+    }
+    emit(now.copyWith(portal: event.portal));
+    await _choices?.write(now.user.id, event.portal);
   }
 
   @override

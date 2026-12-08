@@ -1,0 +1,37 @@
+{
+  "student": {
+    "id": 1427,
+    "name": "Zain Chaudhry",
+    "std_id": "2026000011"
+  },
+  "access": "full",
+  "campus": "Heuser College",
+  "year": "2026-27",
+  "program": "AS Level",
+  "subjects": [
+    {
+      "course": 6,
+      "name": "Economics",
+      "section": "AS ECO – Hamza Shafiq"
+    },
+    {
+      "course": 9,
+      "name": "Information and Communication Technology",
+      "section": "AS ICT – Nouman Shamim"
+    },
+    {
+      "course": 12,
+      "name": "Mathematics",
+      "section": "AS MATH – Waseem Taj"
+    },
+    {
+      "course": 14,
+      "name": "Physics",
+      "section": "AS PHY – Syed Faizan Pasha"
+    }
+  ],
+  "banner": {
+    "suspension": null,
+    "probation": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+ "exemptions": [
+  {
+   "id": 5,
+   "date": "2026-12-02",
+   "starts_at": "10:00:00",
+   "ends_at": "11:00:00",
+   "department": {
+    "id": 3,
+    "name": "Admissions & Enrollment"
+   },
+   "category": {
+    "id": 19,
+    "name": "Sports / Co-curricular",
+    "hidden_from_student": false
+   },
+   "note": "Mobile 2A test: debate trials",
+   "label": "Admissions & Enrollment \u2014 Sports / Co-curricular: Mobile 2A test: debate trials",
+   "off_campus": false,
+   "clashes_acknowledged": false,
+   "issued_by": "Dr. Hussham Arshad",
+   "issued_at": "2026-12-01T22:45:04.712662Z",
+   "cancelled_at": null,
+   "cancelled_by": null,
+   "status": "active",
+   "students": [
+    {
+     "student": 2460,
+     "name": "Ahmed Chaudhry",
+     "std_id": "2025000329",
+     "released_at": null
+    },
+    {
+     "student": 2654,
+     "name": "Ahmed Baig",
+     "std_id": "2025000523",
+     "released_at": null
+    }
+   ],
+   "can_manage": true
+  }
+ ]
+}

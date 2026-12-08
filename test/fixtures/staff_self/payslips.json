@@ -1,0 +1,186 @@
+{
+ "count": 2,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "id": "32522bd5-aa48-4752-af20-00437fdff577",
+   "run_status": "released",
+   "period_label": "November 2026",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "employee": 163,
+   "employee_name": "Sadia Rehman",
+   "employee_code": "",
+   "designation": "Counsellor",
+   "department": "Student Affairs & Discipline",
+   "calendar_days": 30,
+   "working_days": 22.0,
+   "unpaid_days": 1.0,
+   "paid_days": 29.0,
+   "per_day_rate": 3895.83,
+   "basic": 85000.0,
+   "package": 116875.0,
+   "gross": 116875.0,
+   "attendance_deduction": 3896.0,
+   "tax": 4210.0,
+   "pf_employee": 0.0,
+   "pf_employer": 0.0,
+   "eobi_employee": 850.0,
+   "eobi_employer": 1850.0,
+   "corrections_total": 0.0,
+   "total_deductions": 10456.0,
+   "net_payable": 106419.0,
+   "lines": [
+    {
+     "id": "94599608-a5cd-4be9-aba7-58631c373013",
+     "kind": "earning",
+     "code": "basic",
+     "label": "Basic Salary",
+     "amount": 85000.0,
+     "sequence": 10,
+     "corrects": null
+    },
+    {
+     "id": "4dfbe893-a407-47da-82dc-cec385536cf1",
+     "kind": "earning",
+     "code": "house_rent",
+     "label": "House Rent Allowance",
+     "amount": 31875.0,
+     "sequence": 20,
+     "corrects": null
+    },
+    {
+     "id": "edfd595e-c434-4dd7-a79e-896629fea08f",
+     "kind": "deduction",
+     "code": "medical_insurance",
+     "label": "Medical Insurance",
+     "amount": -1500.0,
+     "sequence": 30,
+     "corrects": null
+    },
+    {
+     "id": "1a56bf63-f51e-4504-9f8c-e2830536cea4",
+     "kind": "deduction",
+     "code": "unpaid_days",
+     "label": "Unpaid days (1)",
+     "amount": -3896.0,
+     "sequence": 35,
+     "corrects": null
+    },
+    {
+     "id": "762ab988-a398-446d-b9e2-efe803921019",
+     "kind": "statutory",
+     "code": "income_tax",
+     "label": "Income Tax",
+     "amount": -4210.0,
+     "sequence": 40,
+     "corrects": null
+    },
+    {
+     "id": "aebc63dd-6e3c-463f-bc0c-9aa4e2016d24",
+     "kind": "statutory",
+     "code": "eobi",
+     "label": "EOBI (employee)",
+     "amount": -850.0,
+     "sequence": 45,
+     "corrects": null
+    },
+    {
+     "id": "78673a04-9a4d-4f42-8583-524d4d490a5f",
+     "kind": "employer_contribution",
+     "code": "eobi_employer",
+     "label": "EOBI (employer)",
+     "amount": 1850.0,
+     "sequence": 60,
+     "corrects": null
+    }
+   ]
+  },
+  {
+   "id": "d348493b-65fa-4148-bc81-f10e382e7f98",
+   "run_status": "released",
+   "period_label": "October 2026",
+   "period_start": "2026-10-01",
+   "period_end": "2026-10-31",
+   "employee": 163,
+   "employee_name": "Sadia Rehman",
+   "employee_code": "",
+   "designation": "Counsellor",
+   "department": "Student Affairs & Discipline",
+   "calendar_days": 31,
+   "working_days": 22.0,
+   "unpaid_days": 0.0,
+   "paid_days": 31.0,
+   "per_day_rate": 3895.83,
+   "basic": 85000.0,
+   "package": 116875.0,
+   "gross": 116875.0,
+   "attendance_deduction": 0.0,
+   "tax": 4210.0,
+   "pf_employee": 0.0,
+   "pf_employer": 0.0,
+   "eobi_employee": 850.0,
+   "eobi_employer": 1850.0,
+   "corrections_total": 0.0,
+   "total_deductions": 6560.0,
+   "net_payable": 110315.0,
+   "lines": [
+    {
+     "id": "edc91892-c83f-45ec-ab34-b5d4a4e7f340",
+     "kind": "earning",
+     "code": "basic",
+     "label": "Basic Salary",
+     "amount": 85000.0,
+     "sequence": 10,
+     "corrects": null
+    },
+    {
+     "id": "e09e85d7-627c-4ec1-8749-fcb661c79d42",
+     "kind": "earning",
+     "code": "house_rent",
+     "label": "House Rent Allowance",
+     "amount": 31875.0,
+     "sequence": 20,
+     "corrects": null
+    },
+    {
+     "id": "b760ea9c-0a2c-4a36-ad12-8f8405787123",
+     "kind": "deduction",
+     "code": "medical_insurance",
+     "label": "Medical Insurance",
+     "amount": -1500.0,
+     "sequence": 30,
+     "corrects": null
+    },
+    {
+     "id": "9d3a7084-cbb3-4e2b-bad0-6ffd9f4445f8",
+     "kind": "statutory",
+     "code": "income_tax",
+     "label": "Income Tax",
+     "amount": -4210.0,
+     "sequence": 40,
+     "corrects": null
+    },
+    {
+     "id": "13004098-a887-4328-bac9-c3bcba88f8d8",
+     "kind": "statutory",
+     "code": "eobi",
+     "label": "EOBI (employee)",
+     "amount": -850.0,
+     "sequence": 45,
+     "corrects": null
+    },
+    {
+     "id": "6e93ca9a-115c-436a-a224-0bbd4add038e",
+     "kind": "employer_contribution",
+     "code": "eobi_employer",
+     "label": "EOBI (employer)",
+     "amount": 1850.0,
+     "sequence": 60,
+     "corrects": null
+    }
+   ]
+  }
+ ]
+}

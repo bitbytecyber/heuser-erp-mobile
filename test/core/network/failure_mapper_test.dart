@@ -128,6 +128,41 @@ void main() {
       expect(allauth.message, 'Too short');
     });
 
+    test('nested DRF serializer errors become dotted field keys', () {
+      // `PATCH me/profile/` captured from the test API.
+      final v = FailureMapper.fromDio(
+        _bad(400, {
+          'user': {
+            'last_name': ['Ensure this field has no more than 150 characters.'],
+          },
+          'person': {
+            'full_name': ['Ensure this field has no more than 255 characters.'],
+          },
+        }),
+      ) as Validation;
+      expect(v.fieldErrors, {
+        'user.last_name': 'Ensure this field has no more than 150 characters.',
+        'person.full_name':
+            'Ensure this field has no more than 255 characters.',
+      });
+    });
+
+    test('enveloped 400 puts field errors under details', () {
+      final v = FailureMapper.fromDio(
+        _bad(400, {
+          'ok': false,
+          'error': 'VALIDATION_ERROR',
+          'code': 'VALIDATION_ERROR',
+          'message': 'Invalid input.',
+          'details': {
+            'token': ['This field is required.'],
+          },
+          'meta': <String, dynamic>{},
+        }),
+      ) as Validation;
+      expect(v.fieldErrors, {'token': 'This field is required.'});
+    });
+
     test('helpers', () {
       expect(const Failure.timeout().isConnectivity, isTrue);
       expect(const Failure.server().isTransient, isTrue);

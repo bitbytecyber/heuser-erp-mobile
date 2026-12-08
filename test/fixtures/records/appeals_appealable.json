@@ -1,0 +1,64 @@
+{
+    "appealable": [
+        {
+            "kind": "flag",
+            "id": 828,
+            "label": "Formal flag in Chemistry: below 85%, raised 01 Dec 2026",
+            "communicated_on": "2026-12-01",
+            "filing_deadline": "2026-12-04",
+            "in_time": true,
+            "authority": "dean",
+            "authority_label": "Dean"
+        }
+    ],
+    "appeals": [
+        {
+            "id": 8,
+            "kind": "flag",
+            "kind_label": "Formal flag (\u00a78.4)",
+            "consequence": "Formal flag in Media Studies: below 85%, raised 26 Nov 2026",
+            "authority_label": "Dean",
+            "communicated_on": "2026-11-26",
+            "filing_deadline": "2026-12-01",
+            "filed_at": "2026-11-30T17:52:35.574768Z",
+            "filed_via": "portal",
+            "grounds": "I missed the Media Studies classes on 12 and 13 November for the inter-school debating final; the college sent me. Without them I am above 85%.",
+            "status": "open",
+            "status_label": "Before the appeal authority",
+            "decision_due": "2026-12-07",
+            "decided_at": null
+        },
+        {
+            "id": 6,
+            "kind": "probation",
+            "kind_label": "Probation (\u00a710)",
+            "consequence": "Probation in Media Studies from 25 Nov 2026",
+            "authority_label": "Dean",
+            "communicated_on": "2026-11-24",
+            "filing_deadline": "2026-11-27",
+            "filed_at": "2026-11-26T07:00:00Z",
+            "filed_via": "office",
+            "grounds": "Two of the Media Studies absences were on 12 and 13 November, when I was at the inter-school debating final with the college team; the coursework was late because the lab cameras were booked out. I ask that the probation be withdrawn or shortened.",
+            "status": "open",
+            "status_label": "Before the appeal authority",
+            "decision_due": "2026-12-03",
+            "decided_at": null
+        },
+        {
+            "id": 5,
+            "kind": "suspension",
+            "kind_label": "Suspension (\u00a79)",
+            "consequence": "Suspension from 03 Nov 2026: Imposed by the Head of Academics",
+            "authority_label": "Dean",
+            "communicated_on": "2026-11-03",
+            "filing_deadline": "2026-11-06",
+            "filed_at": "2026-11-03T08:00:00Z",
+            "filed_via": "office",
+            "grounds": "The phone was switched off in my bag; the invigilator saw it on the desk only because I was handing it in. My classmate Hiba sat next to me and can confirm.",
+            "status": "allowed",
+            "status_label": "Allowed",
+            "decision_due": "2026-11-10",
+            "decided_at": "2026-11-04T06:00:00.001865Z"
+        }
+    ]
+}

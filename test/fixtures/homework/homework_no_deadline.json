@@ -1,0 +1,24 @@
+{
+    "id": "7dd93a9b-003f-4ef3-aa6d-f666c77f18ad",
+    "course": 13,
+    "subject": "Media Studies",
+    "code": "MED",
+    "teacher": "Abdullah Shahmeer",
+    "title": "Reading: Barthes, The Rhetoric of the Image",
+    "assignment_type": "homework",
+    "assigned_date": "2026-11-28",
+    "due_date": null,
+    "max_marks": null,
+    "status": "pending",
+    "submitted_at": null,
+    "marks_obtained": null,
+    "graded_at": null,
+    "description": "Read the chapter before Thursday's class and note three questions to bring.\u200b",
+    "attachments": [],
+    "submission": {
+        "id": "3ed37d52-d65e-40dc-978a-0df440dd0f3a",
+        "text": "",
+        "attachments": [],
+        "feedback": ""
+    }
+}

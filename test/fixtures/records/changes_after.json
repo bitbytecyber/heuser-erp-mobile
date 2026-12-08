@@ -1,0 +1,225 @@
+{
+    "options": {
+        "enrolled": true,
+        "program": "AS Level",
+        "count": 4,
+        "held": [
+            {
+                "course": 1,
+                "name": "Accounting",
+                "section": "AS ACC – Adeel Paperwala",
+                "sections": []
+            },
+            {
+                "course": 4,
+                "name": "Chemistry",
+                "section": "AS CHE – Dr. Parsa Asif",
+                "sections": [
+                    {
+                        "id": 15,
+                        "name": "AS CHE – Farhan Khan"
+                    },
+                    {
+                        "id": 17,
+                        "name": "AS CHE – Saqib Alauddin"
+                    }
+                ]
+            },
+            {
+                "course": 5,
+                "name": "Computer Science",
+                "section": "AS CS – Zafar Ali Khan",
+                "sections": [
+                    {
+                        "id": 21,
+                        "name": "AS CS – Minhas Rupsi"
+                    },
+                    {
+                        "id": 23,
+                        "name": "AS CS – Mohammad Ali Khan"
+                    }
+                ]
+            },
+            {
+                "course": 13,
+                "name": "Media Studies",
+                "section": "AS MED – Abdullah Shahmeer",
+                "sections": []
+            }
+        ],
+        "addable": [
+            {
+                "course": 2,
+                "name": "Biology"
+            },
+            {
+                "course": 3,
+                "name": "Business Studies"
+            },
+            {
+                "course": 6,
+                "name": "Economics"
+            },
+            {
+                "course": 7,
+                "name": "English"
+            },
+            {
+                "course": 8,
+                "name": "Further Math"
+            },
+            {
+                "course": 9,
+                "name": "Information and Communication Technology"
+            },
+            {
+                "course": 10,
+                "name": "Islamic Studies"
+            },
+            {
+                "course": 11,
+                "name": "Law"
+            },
+            {
+                "course": 12,
+                "name": "Mathematics"
+            },
+            {
+                "course": 14,
+                "name": "Physics"
+            },
+            {
+                "course": 15,
+                "name": "Psychology"
+            },
+            {
+                "course": 16,
+                "name": "Sociology"
+            },
+            {
+                "course": 17,
+                "name": "Travel and Tourism"
+            },
+            {
+                "course": 18,
+                "name": "Urdu"
+            }
+        ],
+        "window": {
+            "gate1_from": "2026-11-26",
+            "gate1_to": "2026-12-05",
+            "gate2_from": "2026-12-06",
+            "gate2_to": "2026-12-07",
+            "decision_on": "2026-12-08",
+            "effective_on": "2026-12-10",
+            "appeals_decided_on": "2026-12-13",
+            "appeals_effective_on": "2026-12-17",
+            "backstop_on": "2026-12-21",
+            "opens_at": "2026-11-26T04:00:00Z",
+            "closes_at": "2026-12-03T12:00:00Z",
+            "appeal_by": "2026-12-12T12:00:00Z",
+            "materially_below": null,
+            "batch_issued_at": null
+        },
+        "phase": "open",
+        "open_request": 32
+    },
+    "requests": [
+        {
+            "id": 32,
+            "student": 10,
+            "student_name": "Zainab Bukhari",
+            "std_id": "2026000010",
+            "offering": 3,
+            "category": "transition",
+            "category_label": "Transition (drop one, add one)",
+            "what": "drop Media Studies, add Psychology (or Sociology)",
+            "reason": "I want to read Psychology at university; Media Studies is not asked for by any of the courses I am applying to.",
+            "raised_as": "student",
+            "raised_as_label": "The student",
+            "raised_by": "Zainab Bukhari",
+            "submitted_at": "2026-11-30T17:37:36.105513Z",
+            "late": false,
+            "stage": "gate1",
+            "stage_label": "With Counselling",
+            "outcome": "",
+            "outcome_label": "",
+            "rule": "",
+            "effective_on": null,
+            "issued_at": null,
+            "placed_group": null,
+            "from_group": null,
+            "to_group": null,
+            "subject": null,
+            "withdrawn_at": null,
+            "student_status": "With Counselling",
+            "gate1_due": "2026-12-01",
+            "appeal": null,
+            "can_appeal": false
+        },
+        {
+            "id": 31,
+            "student": 10,
+            "student_name": "Zainab Bukhari",
+            "std_id": "2026000010",
+            "offering": 3,
+            "category": "teacher",
+            "category_label": "Teacher change",
+            "what": "Chemistry: change teacher from AS CHE – Dr. Parsa Asif to AS CHE – Saqib Alauddin",
+            "reason": "Sir Saqib's section does the practicals on Thursdays, which fits my debating practice; I also follow his explanations of organic mechanisms better.",
+            "raised_as": "student",
+            "raised_as_label": "The student",
+            "raised_by": "Zainab Bukhari",
+            "submitted_at": "2026-11-28T11:05:00.000235Z",
+            "late": false,
+            "stage": "withdrawn",
+            "stage_label": "Withdrawn",
+            "outcome": "",
+            "outcome_label": "",
+            "rule": "",
+            "effective_on": null,
+            "issued_at": null,
+            "placed_group": null,
+            "from_group": "AS CHE – Dr. Parsa Asif",
+            "to_group": "AS CHE – Saqib Alauddin",
+            "subject": "Chemistry",
+            "withdrawn_at": "2026-11-30T17:37:35.704987Z",
+            "student_status": "Withdrawn on 30 November",
+            "gate1_due": null,
+            "appeal": null,
+            "can_appeal": false
+        },
+        {
+            "id": 30,
+            "student": 10,
+            "student_name": "Zainab Bukhari",
+            "std_id": "2026000010",
+            "offering": 3,
+            "category": "add",
+            "category_label": "Add only",
+            "what": "add Psychology",
+            "reason": "I am aiming for a psychology degree at LUMS and their admissions page asks for it at A Level.",
+            "raised_as": "student",
+            "raised_as_label": "The student",
+            "raised_by": "Zainab Bukhari",
+            "submitted_at": "2026-11-26T12:40:00.000655Z",
+            "late": false,
+            "stage": "withdrawn",
+            "stage_label": "Withdrawn",
+            "outcome": "",
+            "outcome_label": "",
+            "rule": "",
+            "effective_on": null,
+            "issued_at": null,
+            "placed_group": null,
+            "from_group": null,
+            "to_group": null,
+            "subject": null,
+            "withdrawn_at": "2026-11-27T03:15:00.002737Z",
+            "student_status": "Withdrawn on 27 November",
+            "gate1_due": null,
+            "appeal": null,
+            "can_appeal": false
+        }
+    ]
+}

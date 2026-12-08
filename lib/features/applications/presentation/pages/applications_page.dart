@@ -13,8 +13,8 @@ import 'package:heuser_erp_mobile/features/applications/presentation/widgets/sta
 import 'package:heuser_erp_mobile/features/auth/domain/auth_user.dart';
 import 'package:heuser_erp_mobile/features/auth/presentation/bloc/auth_bloc.dart';
 
-/// Applications tab: greeting hero, the list (or empty / closed state) and
-/// the "start" flow. Reads [ApplicationsBloc] from the route.
+/// Applications tab: large title, greeting hero, the list (or empty /
+/// closed state) with long-press menus, and the "start" flow. Reads [ApplicationsBloc] from the route.
 class ApplicationsPage extends StatelessWidget {
   /// Creates the page.
   const ApplicationsPage({
@@ -51,47 +51,51 @@ class ApplicationsPage extends StatelessWidget {
           const ApplicationsEvent.noticeConsumed(),
         );
       },
-      child: HScaffold(
-        appBar: HAppBar(
+      child: BlocBuilder<ApplicationsBloc, ApplicationsState>(
+        builder: (context, state) => HLargeTitleScaffold(
           title: t.applications.title,
-          subtitle: collegeName,
           showBack: false,
-        ),
-        body: BlocBuilder<ApplicationsBloc, ApplicationsState>(
-          builder: (context, state) => HRefreshable(
-            semanticsLabel: t.common.loading,
-            onRefresh: () async {
-              final bloc = context.read<ApplicationsBloc>()
-                ..add(const ApplicationsEvent.refreshed(force: true));
-              await bloc.stream
-                  .firstWhere((s) => !s.loading)
-                  .timeout(
-                    const Duration(seconds: 15),
-                    onTimeout: () => bloc.state,
-                  );
-            },
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: HSpace.page,
-              children: [
-                HHeroCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      HText(
-                        '${_greeting()}, ${user?.greetingName ?? ''}'.trim(),
-                        style: HTextStyle.headlineMd,
-                      ),
-                      HSpace.gap1,
-                      HText(t.app.tagline, tone: HTextTone.secondary),
-                    ],
+          refreshLabel: t.common.loading,
+          actions: [
+            if (state.items.isNotEmpty && !state.closed)
+              HIconButton(
+                icon: HIcons.add,
+                semanticsLabel: t.applications.startAnother,
+                onPressed: state.busy
+                    ? null
+                    : () => unawaited(_start(context, state.items)),
+              ),
+          ],
+          onRefresh: () async {
+            final bloc = context.read<ApplicationsBloc>()
+              ..add(const ApplicationsEvent.refreshed(force: true));
+            await bloc.stream
+                .firstWhere((s) => !s.loading)
+                .timeout(
+                  const Duration(seconds: 15),
+                  onTimeout: () => bloc.state,
+                );
+          },
+          children: [
+            HHeroCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  HText(
+                    '${_greeting()}, ${user?.greetingName ?? ''}'.trim(),
+                    style: HTextStyle.headlineMd,
                   ),
-                ),
-                HSpace.gap4,
-                ..._body(context, state, t),
-              ].hStaggered(context),
+                  HSpace.gap1,
+                  HText(
+                    '${t.app.tagline} · $collegeName',
+                    tone: HTextTone.secondary,
+                  ),
+                ],
+              ),
             ),
-          ),
+            HSpace.gap4,
+            ..._body(context, state, t),
+          ].hStaggered(context),
         ),
       ),
     );
@@ -165,12 +169,31 @@ class ApplicationsPage extends StatelessWidget {
     }
     return [
       for (final a in state.items) ...[
-        ApplicationCard(
-          item: a,
-          onTap: () => onOpen(a.id),
-          onMore: a.status.canWithdraw
-              ? () => unawaited(_more(context, a))
-              : null,
+        // Long-press peeks the card with its actions (iOS context menu).
+        HContextMenu(
+          actions: [
+            HMenuAction(
+              label: t.notifications.open,
+              icon: HIcons.chevronRight,
+              onPressed: () => onOpen(a.id),
+            ),
+            if (a.status.canWithdraw)
+              HMenuAction(
+                label: a.status.isDraft
+                    ? t.applications.deleteDraft
+                    : t.applications.withdraw,
+                icon: HIcons.delete,
+                destructive: true,
+                onPressed: () => unawaited(_more(context, a)),
+              ),
+          ],
+          child: ApplicationCard(
+            item: a,
+            onTap: () => onOpen(a.id),
+            onMore: a.status.canWithdraw
+                ? () => unawaited(_more(context, a))
+                : null,
+          ),
         ),
         HSpace.gap3,
       ],
@@ -202,7 +225,7 @@ class ApplicationsPage extends StatelessWidget {
     final t = Translations.of(context);
     final bloc = context.read<ApplicationsBloc>();
     final draft = a.status.isDraft;
-    final yes = await HDialog.confirm(
+    final yes = await HActionSheet.show<bool>(
       context,
       title: draft
           ? t.applications.deleteDraftTitle
@@ -210,14 +233,17 @@ class ApplicationsPage extends StatelessWidget {
       message: draft
           ? t.applications.deleteDraftBody
           : t.applications.withdrawBody,
-      confirmLabel: draft
-          ? t.applications.deleteDraft
-          : t.applications.withdraw,
       cancelLabel: t.common.cancel,
-      destructive: true,
-      icon: HIcons.delete,
+      actions: [
+        HSheetAction(
+          label: draft ? t.applications.deleteDraft : t.applications.withdraw,
+          value: true,
+          icon: HIcons.delete,
+          destructive: true,
+        ),
+      ],
     );
-    if (yes) bloc.add(ApplicationsEvent.withdrawRequested(a.id));
+    if (yes ?? false) bloc.add(ApplicationsEvent.withdrawRequested(a.id));
   }
 
   static String _greeting() {

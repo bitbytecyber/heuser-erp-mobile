@@ -1,0 +1,36 @@
+{
+ "campus": {
+  "id": 1,
+  "name": "Heuser College"
+ },
+ "kinds": [
+  "adm_offer",
+  "adm_plan",
+  "adm_rejection",
+  "adm_interviewer"
+ ],
+ "counts": {
+  "adm_offer": 0,
+  "adm_plan": 0,
+  "adm_rejection": 0,
+  "adm_interviewer": 2
+ },
+ "items": [
+  {
+   "kind": "adm_interviewer",
+   "id": "15",
+   "name": "Asma Abbas",
+   "code": "asma.abbas@heuser.test",
+   "filed_at": "2026-12-01T13:45:27.233294Z",
+   "reason": "Available most afternoons."
+  },
+  {
+   "kind": "adm_interviewer",
+   "id": "16",
+   "name": "Bilal Zindani",
+   "code": "bilal.zindani@heuser.test",
+   "filed_at": "2026-12-01T13:45:27.234252Z",
+   "reason": "Available most afternoons."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+    "guided_study": [
+        {
+            "subject": "Chemistry",
+            "since": "2026-11-16",
+            "stream": {
+                "name": "Chemistry \u2013 Teacher Associate (Mon 14:00)",
+                "delivery": "ta",
+                "weekday": "Monday",
+                "period": "14:00",
+                "starts_at": "14:00:00",
+                "ends_at": "15:00:00",
+                "room": "R121",
+                "taken_by": "Fahad Iqbal",
+                "since": "2026-11-18"
+            }
+        }
+    ],
+    "distinction": [
+        {
+            "subject": "Computer Science",
+            "since": "2026-11-16",
+            "extension_work": "Build a small Flask app that stores quiz scores in SQLite; show it to Mr Zafar before the December review."
+        }
+    ]
+}

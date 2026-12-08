@@ -1,0 +1,382 @@
+{
+ "count": 291,
+ "next": "http://localhost:8095/api/v1/students/summary/?campus=1&limit=25&offset=25&search=ali",
+ "previous": null,
+ "results": [
+  {
+   "id": 2823,
+   "full_name": "Ali Rizvi",
+   "std_id": "2025000692",
+   "avatar": null,
+   "person": {
+    "id": 5887,
+    "full_name": "Ali Rizvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:32.200441+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2799,
+   "full_name": "Ali Memon",
+   "std_id": "2025000668",
+   "avatar": null,
+   "person": {
+    "id": 5839,
+    "full_name": "Ali Memon",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:31.799061+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2754,
+   "full_name": "Ali Zaidi",
+   "std_id": "2025000623",
+   "avatar": null,
+   "person": {
+    "id": 5749,
+    "full_name": "Ali Zaidi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:31.035306+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2716,
+   "full_name": "Ali Ansari",
+   "std_id": "2025000585",
+   "avatar": null,
+   "person": {
+    "id": 5673,
+    "full_name": "Ali Ansari",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:30.385561+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2704,
+   "full_name": "Ali Kazmi",
+   "std_id": "2025000573",
+   "avatar": null,
+   "person": {
+    "id": 5649,
+    "full_name": "Ali Kazmi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:30.185203+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2688,
+   "full_name": "Ali Zaidi",
+   "std_id": "2025000557",
+   "avatar": null,
+   "person": {
+    "id": 5617,
+    "full_name": "Ali Zaidi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:29.922368+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2686,
+   "full_name": "Ali Kazmi",
+   "std_id": "2025000555",
+   "avatar": null,
+   "person": {
+    "id": 5613,
+    "full_name": "Ali Kazmi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:29.891807+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2678,
+   "full_name": "Ali Mirza",
+   "std_id": "2025000547",
+   "avatar": null,
+   "person": {
+    "id": 5597,
+    "full_name": "Ali Mirza",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:29.761059+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2675,
+   "full_name": "Ali Lodhi",
+   "std_id": "2025000544",
+   "avatar": null,
+   "person": {
+    "id": 5591,
+    "full_name": "Ali Lodhi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:29.711584+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2597,
+   "full_name": "Ali Hashmi",
+   "std_id": "2025000466",
+   "avatar": null,
+   "person": {
+    "id": 5435,
+    "full_name": "Ali Hashmi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:28.383338+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2573,
+   "full_name": "Ali Naqvi",
+   "std_id": "2025000442",
+   "avatar": null,
+   "person": {
+    "id": 5387,
+    "full_name": "Ali Naqvi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:27.987634+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2493,
+   "full_name": "Ali Qureshi",
+   "std_id": "2025000362",
+   "avatar": null,
+   "person": {
+    "id": 5227,
+    "full_name": "Ali Qureshi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:26.665967+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2427,
+   "full_name": "Ali Kazmi",
+   "std_id": "2025000296",
+   "avatar": null,
+   "person": {
+    "id": 5095,
+    "full_name": "Ali Kazmi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:25.561139+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2420,
+   "full_name": "Ali Khan",
+   "std_id": "2025000289",
+   "avatar": null,
+   "person": {
+    "id": 5081,
+    "full_name": "Ali Khan",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:25.446799+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2346,
+   "full_name": "Ali Malik",
+   "std_id": "2025000215",
+   "avatar": null,
+   "person": {
+    "id": 4933,
+    "full_name": "Ali Malik",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:24.146310+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2270,
+   "full_name": "Ali Zaidi",
+   "std_id": "2025000139",
+   "avatar": null,
+   "person": {
+    "id": 4781,
+    "full_name": "Ali Zaidi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:22.880505+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2249,
+   "full_name": "Ali Abbasi",
+   "std_id": "2025000118",
+   "avatar": null,
+   "person": {
+    "id": 4739,
+    "full_name": "Ali Abbasi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:22.513853+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2244,
+   "full_name": "Ali Mirza",
+   "std_id": "2025000113",
+   "avatar": null,
+   "person": {
+    "id": 4729,
+    "full_name": "Ali Mirza",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:22.433205+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2156,
+   "full_name": "Ali Chaudhry",
+   "std_id": "2025000025",
+   "avatar": null,
+   "person": {
+    "id": 4553,
+    "full_name": "Ali Chaudhry",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:21.000072+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2055,
+   "full_name": "Ali Chaudhry",
+   "std_id": "2026000639",
+   "avatar": null,
+   "person": {
+    "id": 4351,
+    "full_name": "Ali Chaudhry",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:19.348322+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 2045,
+   "full_name": "Ali Malik",
+   "std_id": "2026000629",
+   "avatar": null,
+   "person": {
+    "id": 4331,
+    "full_name": "Ali Malik",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:19.190011+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 1966,
+   "full_name": "Ali Ansari",
+   "std_id": "2026000550",
+   "avatar": null,
+   "person": {
+    "id": 4173,
+    "full_name": "Ali Ansari",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:17.909838+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 1961,
+   "full_name": "Ali Lodhi",
+   "std_id": "2026000545",
+   "avatar": null,
+   "person": {
+    "id": 4163,
+    "full_name": "Ali Lodhi",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:17.833019+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 1950,
+   "full_name": "Ali Butt",
+   "std_id": "2026000534",
+   "avatar": null,
+   "person": {
+    "id": 4141,
+    "full_name": "Ali Butt",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:17.658705+05:00",
+   "enrollments": []
+  },
+  {
+   "id": 1901,
+   "full_name": "Ali Farooqui",
+   "std_id": "2026000485",
+   "avatar": null,
+   "person": {
+    "id": 4043,
+    "full_name": "Ali Farooqui",
+    "avatar": null
+   },
+   "database_status": 1,
+   "database_status_display": "Active",
+   "created_at": "2026-08-03T07:00:16.856739+05:00",
+   "enrollments": []
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{
+    "code": "already_open",
+    "detail": "There is already a request in progress. It is decided as one; withdraw it to ask for something else (§19).",
+    "details": {}
+}

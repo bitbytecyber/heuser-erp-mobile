@@ -1,0 +1,37 @@
+{
+    "status": 401,
+    "data": {
+        "flows": [
+            {
+                "id": "login"
+            },
+            {
+                "id": "login_by_code"
+            },
+            {
+                "id": "signup"
+            },
+            {
+                "id": "provider_token",
+                "providers": [
+                    "google"
+                ]
+            },
+            {
+                "id": "mfa_login_webauthn"
+            },
+            {
+                "id": "mfa_authenticate",
+                "is_pending": true,
+                "types": [
+                    "recovery_codes",
+                    "totp"
+                ]
+            }
+        ]
+    },
+    "meta": {
+        "is_authenticated": false,
+        "session_token": "g2ojdfiggmoe8vl08e22w4ifokaml6w7"
+    }
+}

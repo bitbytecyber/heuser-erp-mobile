@@ -38,31 +38,16 @@ class ApplicantShellRoute extends StatefulShellRouteData {
     BuildContext context,
     GoRouterState state,
     StatefulNavigationShell navigationShell,
-  ) => MultiBlocProvider(
-    providers: [
-      // Shell-scoped: the list and the nested application pages share it.
-      BlocProvider(
-        create: (_) =>
-            ApplicationsBloc(getIt<IntakeRepository>())
-              ..add(const ApplicationsEvent.started()),
-      ),
-      // The badge and the live socket live as long as the signed-in shell.
-      BlocProvider(
-        create: (_) => UnreadCubit(
-          getIt<NotificationsRepository>(),
-          getIt<NotificationsSocket>(),
-        ),
-      ),
-    ],
-    child: ApplicantShell(
-      navigationShell: navigationShell,
-      onOpenLink: (link) => switch (link) {
-        ApplicationLink(:final id) => ApplicationRoute(id: id).go(context),
-        ApplicationsLink() => const ApplicationsRoute().go(context),
-      },
-      // Nested pages (the form, the tracker) take the whole height.
-      showNav: RoutePaths.applicantTabs.contains(state.uri.path),
-    ),
+  ) => PortalShell(
+    spec: PortalShellSpec.applicant,
+    navigationShell: navigationShell,
+    onOpenLink: (link) => switch (link) {
+      ApplicationLink(:final id, :final tab) => ApplicationRoute(
+        id: id,
+        tab: tab,
+      ).go(context),
+      ApplicationsLink() => const ApplicationsRoute().go(context),
+    },
   );
 }
 
@@ -97,13 +82,22 @@ class ApplicationsRoute extends GoRouteData with $ApplicationsRoute {
 }
 
 /// One application: the form while a draft, the tracker once sent.
+///
+/// Pushed on the root navigator so it covers the tab bar (iOS
+/// `hidesBottomBarWhenPushed`): swipe-back then reveals the tabs intact.
 class ApplicationRoute extends GoRouteData with $ApplicationRoute {
   /// Creates the route. [$extra] skips the fetch when the caller has the
   /// application already (just created).
-  const ApplicationRoute({required this.id, this.$extra});
+  const ApplicationRoute({required this.id, this.tab, this.$extra});
+
+  /// Covers the shell.
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
 
   /// Application id.
   final int id;
+
+  /// Tracker tab to open (`todo`, `docs`, `form`, `hist`), from a link.
+  final String? tab;
 
   /// Preloaded application.
   final Application? $extra;
@@ -155,6 +149,8 @@ class ApplicationRoute extends GoRouteData with $ApplicationRoute {
               files: getIt<FilePickService>(),
               opener: getIt<DocumentOpener>(),
               collegeName: branding,
+              initialTab: tab,
+              onStudentSignIn: (email) => _signInAsStudent(context, email),
               pushLinks: getIt<NotificationsSocket>().pushes.map((p) => p.link),
               onChanged: (_) => context.read<ApplicationsBloc>().add(
                 const ApplicationsEvent.refreshed(force: true),
@@ -178,7 +174,10 @@ class NotificationsRoute extends GoRouteData with $NotificationsRoute {
           ..add(const NotificationsEvent.started()),
     child: NotificationsPage(
       onOpenLink: (link) => switch (link) {
-        ApplicationLink(:final id) => ApplicationRoute(id: id).go(context),
+        ApplicationLink(:final id, :final tab) => ApplicationRoute(
+          id: id,
+          tab: tab,
+        ).go(context),
         ApplicationsLink() => const ApplicationsRoute().go(context),
       },
     ),
@@ -191,8 +190,8 @@ class ProfileRoute extends GoRouteData with $ProfileRoute {
   const ProfileRoute();
   @override
   Widget build(BuildContext context, GoRouterState state) => ProfilePage(
-    onAppearance: () => const AppearanceRoute().go(context),
-    onPassword: () => const ChangePasswordRoute().go(context),
+    onAppearance: () => const AppearanceRoute().push<void>(context),
+    onPassword: () => const ChangePasswordRoute().push<void>(context),
   );
 }
 
@@ -206,17 +205,34 @@ class AppearanceRoute extends GoRouteData with $AppearanceRoute {
 }
 
 /// Change (or set a first) password.
+///
+/// A page sheet over the whole app (root navigator).
 class ChangePasswordRoute extends GoRouteData with $ChangePasswordRoute {
   /// Const.
   const ChangePasswordRoute();
+
+  /// Covers the shell.
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) {
     final user = context.read<AuthBloc>().state.userOrNull;
-    return _slide(
+    return _sheet(
       state,
       _withAction(
         ChangePasswordPage(hasPassword: user?.hasUsablePassword ?? true),
       ),
     );
   }
+}
+
+/// Registration gave the student their own college login, separate from this
+/// applicant account: sign out here, then open login with that email filled
+/// in (ADR 0001).
+Future<void> _signInAsStudent(BuildContext context, String email) async {
+  final auth = context.read<AuthBloc>();
+  final router = GoRouter.of(context);
+  final signedOut = auth.stream.firstWhere((s) => s is AuthUnauthenticated);
+  auth.add(const AuthEvent.signOutRequested());
+  await signedOut;
+  router.go(LoginRoute(email: email).location);
 }

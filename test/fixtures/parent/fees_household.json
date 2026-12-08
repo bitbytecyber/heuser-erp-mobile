@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "reason": "",
+  "currency": "PKR",
+  "household": {
+    "children": 0,
+    "invoices": 0,
+    "billed": "0.00",
+    "concessions": "0.00",
+    "paid": "0.00",
+    "outstanding": "0.00",
+    "overdue": "0.00",
+    "credit": "0.00"
+  },
+  "children": []
+}

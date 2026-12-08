@@ -1,0 +1,7 @@
+{
+  "code": "reason_required",
+  "detail": "Say why the leave is needed.",
+  "details": {
+    "field": "reason"
+  }
+}

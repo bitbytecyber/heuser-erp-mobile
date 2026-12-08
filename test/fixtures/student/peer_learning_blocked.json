@@ -1,0 +1,496 @@
+{
+    "approvals": [],
+    "can_apply": [
+        {
+            "id": 3,
+            "name": "Business Studies"
+        },
+        {
+            "id": 4,
+            "name": "Chemistry"
+        },
+        {
+            "id": 5,
+            "name": "Computer Science"
+        },
+        {
+            "id": 14,
+            "name": "Physics"
+        }
+    ],
+    "blocks": [
+        "Third HLA reached this year"
+    ],
+    "to_join": [
+        {
+            "id": 1,
+            "title": "Mechanics past papers",
+            "subject": "Physics",
+            "course": 14,
+            "tutor": "Arham Ahmed",
+            "tutor_std_id": "2026000067",
+            "tutor_student": 67,
+            "approval": 1,
+            "room": "R109",
+            "room_id": 9,
+            "period": "15:00",
+            "starts_at": "15:00:00",
+            "ends_at": "16:00:00",
+            "weekday": 0,
+            "starts_on": "2026-11-30",
+            "until": "2026-12-14",
+            "series": true,
+            "capacity": 6,
+            "joined": 1,
+            "cancelled": false,
+            "cancel_reason": "",
+            "next": {
+                "id": 18506,
+                "date": "2026-11-30",
+                "starts_at": "15:00:00",
+                "ends_at": "16:00:00",
+                "room": "R109",
+                "cancelled": false,
+                "cancel_note": "",
+                "no_show": false
+            },
+            "upcoming": [
+                {
+                    "id": 18506,
+                    "date": "2026-11-30",
+                    "starts_at": "15:00:00",
+                    "ends_at": "16:00:00",
+                    "room": "R109",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                },
+                {
+                    "id": 18507,
+                    "date": "2026-12-07",
+                    "starts_at": "15:00:00",
+                    "ends_at": "16:00:00",
+                    "room": "R109",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                }
+            ],
+            "is_joined": false
+        },
+        {
+            "id": 33,
+            "title": "Equilibria drop-in",
+            "subject": "Chemistry",
+            "course": 4,
+            "tutor": "Anaya Farooqui",
+            "tutor_std_id": "2026000013",
+            "tutor_student": 13,
+            "approval": 52,
+            "room": "Exam Hall",
+            "room_id": 29,
+            "period": "08:00",
+            "starts_at": "08:00:00",
+            "ends_at": "09:00:00",
+            "weekday": 1,
+            "starts_on": "2026-12-01",
+            "until": "2026-12-01",
+            "series": false,
+            "capacity": 6,
+            "joined": 0,
+            "cancelled": false,
+            "cancel_reason": "",
+            "next": {
+                "id": 19094,
+                "date": "2026-12-01",
+                "starts_at": "08:00:00",
+                "ends_at": "09:00:00",
+                "room": "Exam Hall",
+                "cancelled": false,
+                "cancel_note": "",
+                "no_show": false
+            },
+            "upcoming": [
+                {
+                    "id": 19094,
+                    "date": "2026-12-01",
+                    "starts_at": "08:00:00",
+                    "ends_at": "09:00:00",
+                    "room": "Exam Hall",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                }
+            ],
+            "is_joined": false
+        },
+        {
+            "id": 32,
+            "title": "Organic mechanisms practice",
+            "subject": "Chemistry",
+            "course": 4,
+            "tutor": "Bilal Qureshi",
+            "tutor_std_id": "2026000020",
+            "tutor_student": 20,
+            "approval": 51,
+            "room": "Lab-Chemistry",
+            "room_id": 26,
+            "period": "15:00",
+            "starts_at": "15:00:00",
+            "ends_at": "16:00:00",
+            "weekday": 2,
+            "starts_on": "2026-12-02",
+            "until": "2026-12-16",
+            "series": true,
+            "capacity": 10,
+            "joined": 0,
+            "cancelled": false,
+            "cancel_reason": "",
+            "next": {
+                "id": 19091,
+                "date": "2026-12-02",
+                "starts_at": "15:00:00",
+                "ends_at": "16:00:00",
+                "room": "Lab-Chemistry",
+                "cancelled": false,
+                "cancel_note": "",
+                "no_show": false
+            },
+            "upcoming": [
+                {
+                    "id": 19091,
+                    "date": "2026-12-02",
+                    "starts_at": "15:00:00",
+                    "ends_at": "16:00:00",
+                    "room": "Lab-Chemistry",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                },
+                {
+                    "id": 19092,
+                    "date": "2026-12-09",
+                    "starts_at": "15:00:00",
+                    "ends_at": "16:00:00",
+                    "room": "Lab-Chemistry",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                },
+                {
+                    "id": 19093,
+                    "date": "2026-12-16",
+                    "starts_at": "15:00:00",
+                    "ends_at": "16:00:00",
+                    "room": "Lab-Chemistry",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                }
+            ],
+            "is_joined": false
+        },
+        {
+            "id": 31,
+            "title": "Python loops clinic",
+            "subject": "Computer Science",
+            "course": 5,
+            "tutor": "Zainab Bukhari",
+            "tutor_std_id": "2026000010",
+            "tutor_student": 10,
+            "approval": 50,
+            "room": "Lab-Computing",
+            "room_id": 28,
+            "period": "14:00",
+            "starts_at": "14:00:00",
+            "ends_at": "15:00:00",
+            "weekday": 3,
+            "starts_on": "2026-12-03",
+            "until": "2026-12-17",
+            "series": true,
+            "capacity": 8,
+            "joined": 2,
+            "cancelled": false,
+            "cancel_reason": "",
+            "next": {
+                "id": 19088,
+                "date": "2026-12-03",
+                "starts_at": "14:00:00",
+                "ends_at": "15:00:00",
+                "room": "Lab-Computing",
+                "cancelled": false,
+                "cancel_note": "",
+                "no_show": false
+            },
+            "upcoming": [
+                {
+                    "id": 19088,
+                    "date": "2026-12-03",
+                    "starts_at": "14:00:00",
+                    "ends_at": "15:00:00",
+                    "room": "Lab-Computing",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                },
+                {
+                    "id": 19090,
+                    "date": "2026-12-17",
+                    "starts_at": "14:00:00",
+                    "ends_at": "15:00:00",
+                    "room": "Lab-Computing",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                }
+            ],
+            "is_joined": false
+        },
+        {
+            "id": 2,
+            "title": "Circular motion clinic",
+            "subject": "Physics",
+            "course": 14,
+            "tutor": "Arham Ahmed",
+            "tutor_std_id": "2026000067",
+            "tutor_student": 67,
+            "approval": 1,
+            "room": "R106",
+            "room_id": 6,
+            "period": "14:00",
+            "starts_at": "14:00:00",
+            "ends_at": "15:00:00",
+            "weekday": 0,
+            "starts_on": "2026-12-07",
+            "until": "2026-12-07",
+            "series": false,
+            "capacity": 1,
+            "joined": 1,
+            "cancelled": false,
+            "cancel_reason": "",
+            "next": {
+                "id": 18509,
+                "date": "2026-12-07",
+                "starts_at": "14:00:00",
+                "ends_at": "15:00:00",
+                "room": "R106",
+                "cancelled": false,
+                "cancel_note": "",
+                "no_show": false
+            },
+            "upcoming": [
+                {
+                    "id": 18509,
+                    "date": "2026-12-07",
+                    "starts_at": "14:00:00",
+                    "ends_at": "15:00:00",
+                    "room": "R106",
+                    "cancelled": false,
+                    "cancel_note": "",
+                    "no_show": false
+                }
+            ],
+            "is_joined": false
+        }
+    ],
+    "teaching": [],
+    "periods": [
+        {
+            "id": 1,
+            "name": "08:00",
+            "starts_at": "08:00:00",
+            "ends_at": "09:00:00",
+            "schedule": "College day"
+        },
+        {
+            "id": 2,
+            "name": "09:00",
+            "starts_at": "09:00:00",
+            "ends_at": "10:00:00",
+            "schedule": "College day"
+        },
+        {
+            "id": 3,
+            "name": "10:00",
+            "starts_at": "10:00:00",
+            "ends_at": "11:00:00",
+            "schedule": "College day"
+        },
+        {
+            "id": 4,
+            "name": "11:00",
+            "starts_at": "11:00:00",
+            "ends_at": "12:00:00",
+            "schedule": "College day"
+        },
+        {
+            "id": 6,
+            "name": "13:00",
+            "starts_at": "13:00:00",
+            "ends_at": "14:00:00",
+            "schedule": "College day"
+        },
+        {
+            "id": 7,
+            "name": "14:00",
+            "starts_at": "14:00:00",
+            "ends_at": "15:00:00",
+            "schedule": "College day"
+        },
+        {
+            "id": 8,
+            "name": "15:00",
+            "starts_at": "15:00:00",
+            "ends_at": "16:00:00",
+            "schedule": "College day"
+        }
+    ],
+    "rooms": [
+        {
+            "id": 29,
+            "name": "Exam Hall",
+            "capacity": 240
+        },
+        {
+            "id": 27,
+            "name": "Lab-Biology",
+            "capacity": 30
+        },
+        {
+            "id": 26,
+            "name": "Lab-Chemistry",
+            "capacity": 30
+        },
+        {
+            "id": 28,
+            "name": "Lab-Computing",
+            "capacity": 30
+        },
+        {
+            "id": 25,
+            "name": "Lab-Physics",
+            "capacity": 30
+        },
+        {
+            "id": 1,
+            "name": "R101",
+            "capacity": 110
+        },
+        {
+            "id": 2,
+            "name": "R102",
+            "capacity": 110
+        },
+        {
+            "id": 3,
+            "name": "R103",
+            "capacity": 110
+        },
+        {
+            "id": 4,
+            "name": "R104",
+            "capacity": 110
+        },
+        {
+            "id": 5,
+            "name": "R105",
+            "capacity": 110
+        },
+        {
+            "id": 6,
+            "name": "R106",
+            "capacity": 110
+        },
+        {
+            "id": 7,
+            "name": "R107",
+            "capacity": 110
+        },
+        {
+            "id": 8,
+            "name": "R108",
+            "capacity": 110
+        },
+        {
+            "id": 9,
+            "name": "R109",
+            "capacity": 110
+        },
+        {
+            "id": 10,
+            "name": "R110",
+            "capacity": 110
+        },
+        {
+            "id": 11,
+            "name": "R111",
+            "capacity": 110
+        },
+        {
+            "id": 12,
+            "name": "R112",
+            "capacity": 110
+        },
+        {
+            "id": 13,
+            "name": "R113",
+            "capacity": 110
+        },
+        {
+            "id": 14,
+            "name": "R114",
+            "capacity": 110
+        },
+        {
+            "id": 15,
+            "name": "R115",
+            "capacity": 110
+        },
+        {
+            "id": 16,
+            "name": "R116",
+            "capacity": 110
+        },
+        {
+            "id": 17,
+            "name": "R117",
+            "capacity": 110
+        },
+        {
+            "id": 18,
+            "name": "R118",
+            "capacity": 110
+        },
+        {
+            "id": 19,
+            "name": "R119",
+            "capacity": 110
+        },
+        {
+            "id": 20,
+            "name": "R120",
+            "capacity": 110
+        },
+        {
+            "id": 21,
+            "name": "R121",
+            "capacity": 110
+        },
+        {
+            "id": 22,
+            "name": "R122",
+            "capacity": 110
+        },
+        {
+            "id": 23,
+            "name": "R123",
+            "capacity": 110
+        },
+        {
+            "id": 24,
+            "name": "R124",
+            "capacity": 110
+        }
+    ],
+    "last_day": "2027-06-30"
+}

@@ -26,7 +26,7 @@ void main() {
       );
       expect(
         AppLink.parse('http://localhost:3000/apply/applications/7?tab=docs'),
-        const ApplicationLink(7),
+        const ApplicationLink(7, tab: 'docs'),
       );
       expect(
         AppLink.parse('https://erp.heuser.edu.pk/apply/applications/42/'),

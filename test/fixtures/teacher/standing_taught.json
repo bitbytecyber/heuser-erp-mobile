@@ -1,0 +1,158 @@
+{
+  "student": {
+    "id": 1825,
+    "name": "Ali Hashmi",
+    "std_id": "2026000409"
+  },
+  "year": "2026-27",
+  "suspensions": [],
+  "probations": [],
+  "requirement": 85,
+  "thresholds": [
+    95,
+    90,
+    85,
+    75,
+    70
+  ],
+  "activation_classes": 15,
+  "recovery": {
+    "percent": 95,
+    "weeks": 8
+  },
+  "subjects": [
+    {
+      "course": 6,
+      "name": "Economics",
+      "percent": 96.6,
+      "activates_in": 0,
+      "delivered": 87,
+      "attended": 84,
+      "excluded": 0,
+      "remaining": 140,
+      "best_possible": 98.7,
+      "below_requirement": false,
+      "next_threshold": 95,
+      "can_miss": 1,
+      "support_attended": 0,
+      "support_delivered": 0,
+      "peer_attended": 0,
+      "peer_delivered": 0,
+      "open_flags": [
+        {
+          "level": 95,
+          "percent": 93.3,
+          "best_possible": null,
+          "raised_on": "2026-08-21",
+          "action": "Early warning email to the student and parents.",
+          "rule": "§8.1",
+          "status": "open",
+          "recovering_since": "2026-08-28",
+          "lifted_on": null,
+          "liftable": true
+        }
+      ],
+      "past_flags": []
+    },
+    {
+      "course": 13,
+      "name": "Media Studies",
+      "percent": 96.6,
+      "activates_in": 0,
+      "delivered": 87,
+      "attended": 84,
+      "excluded": 0,
+      "remaining": 140,
+      "best_possible": 98.7,
+      "below_requirement": false,
+      "next_threshold": 95,
+      "can_miss": 1,
+      "support_attended": 0,
+      "support_delivered": 0,
+      "peer_attended": 0,
+      "peer_delivered": 0,
+      "open_flags": [
+        {
+          "level": 95,
+          "percent": 93.3,
+          "best_possible": null,
+          "raised_on": "2026-08-21",
+          "action": "Early warning email to the student and parents.",
+          "rule": "§8.1",
+          "status": "open",
+          "recovering_since": "2026-08-28",
+          "lifted_on": null,
+          "liftable": true
+        }
+      ],
+      "past_flags": []
+    },
+    {
+      "course": 14,
+      "name": "Physics",
+      "percent": 96.6,
+      "activates_in": 0,
+      "delivered": 87,
+      "attended": 84,
+      "excluded": 0,
+      "remaining": 140,
+      "best_possible": 98.7,
+      "below_requirement": false,
+      "next_threshold": 95,
+      "can_miss": 1,
+      "support_attended": 0,
+      "support_delivered": 0,
+      "peer_attended": 0,
+      "peer_delivered": 0,
+      "open_flags": [
+        {
+          "level": 95,
+          "percent": 93.3,
+          "best_possible": null,
+          "raised_on": "2026-08-21",
+          "action": "Early warning email to the student and parents.",
+          "rule": "§8.1",
+          "status": "open",
+          "recovering_since": "2026-08-28",
+          "lifted_on": null,
+          "liftable": true
+        }
+      ],
+      "past_flags": []
+    }
+  ],
+  "overall": {
+    "course": null,
+    "name": "All subjects",
+    "percent": 96.6,
+    "activates_in": null,
+    "delivered": 261,
+    "attended": 252,
+    "excluded": 0,
+    "remaining": null,
+    "best_possible": null,
+    "below_requirement": false,
+    "next_threshold": 95,
+    "can_miss": 4,
+    "support_attended": 0,
+    "support_delivered": 0,
+    "peer_attended": 0,
+    "peer_delivered": 0,
+    "open_flags": [
+      {
+        "level": 95,
+        "percent": 93.3,
+        "best_possible": null,
+        "raised_on": "2026-08-21",
+        "action": "Early warning email to the student and parents.",
+        "rule": "§8.1",
+        "status": "open",
+        "recovering_since": "2026-08-28",
+        "lifted_on": null,
+        "liftable": true
+      }
+    ],
+    "past_flags": [],
+    "active": true
+  }
+}

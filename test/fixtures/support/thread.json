@@ -1,0 +1,26 @@
+{
+  "ticket": {
+    "id": "0000123",
+    "subject": "Cannot see my October results",
+    "status": "Replied",
+    "priority": "Medium",
+    "opened_at": "2026-11-19T19:00:00Z",
+    "first_responded_at": "2026-11-20T11:40:00Z",
+    "resolved_at": null
+  },
+  "description": "<p>The Results tab says <b>no marks yet</b> for October.</p><p>My friends can see theirs.</p>",
+  "messages": [
+    {
+      "id": "COMM-1",
+      "from_support": true,
+      "content": "<p>Hello Zainab,</p><p>Thanks for writing. The October marks are released on <strong>Monday</strong>:</p><ul><li>Physics</li><li>Chemistry</li></ul><p>See <a href=\"https://heuser.edu.pk/results\" rel=\"noopener noreferrer\" target=\"_blank\">the results page</a>.<br>Regards,<br>Academic office</p>",
+      "created_at": "2026-11-20T11:40:00Z"
+    },
+    {
+      "id": "COMM-2",
+      "from_support": false,
+      "content": "<p>Thank you!</p>",
+      "created_at": "2026-11-20T12:02:00Z"
+    }
+  ]
+}

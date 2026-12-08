@@ -1,0 +1,14 @@
+{
+    "id": 11,
+    "start_date": "2026-12-21",
+    "end_date": "2026-12-21",
+    "days": 1,
+    "reason": "Passport office appointment.",
+    "status": "pending",
+    "received_at": "2026-11-29T15:28:41.876060Z",
+    "via": "student",
+    "after_absence": false,
+    "has_document": false,
+    "covers_assessment": false,
+    "can_withdraw": true
+}

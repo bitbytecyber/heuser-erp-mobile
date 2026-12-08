@@ -1,0 +1,15 @@
+{
+  "appeals": [
+    {
+      "id": 12,
+      "kind_label": "Suspension (§9)",
+      "consequence": "Suspension in Computer Science from 24 Aug 2026: Attendance below 70% (§9.3)",
+      "authority_label": "Dean",
+      "filed_at": "2026-12-01T07:00:00.000012Z",
+      "status": "out_of_time",
+      "status_label": "Filed out of time: not heard",
+      "decision_due": null,
+      "decided_at": null
+    }
+  ]
+}

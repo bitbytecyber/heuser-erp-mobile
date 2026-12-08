@@ -1,0 +1,66 @@
+{
+    "id": 8,
+    "title": "Organic mechanisms practice",
+    "subject": "Chemistry",
+    "course": 4,
+    "tutor": "Bilal Qureshi",
+    "tutor_std_id": "2026000020",
+    "tutor_student": 20,
+    "approval": 20,
+    "room": "Lab-Chemistry",
+    "room_id": 26,
+    "period": "15:00",
+    "starts_at": "15:00:00",
+    "ends_at": "16:00:00",
+    "weekday": 2,
+    "starts_on": "2026-12-02",
+    "until": "2026-12-16",
+    "series": true,
+    "capacity": 10,
+    "joined": 1,
+    "cancelled": false,
+    "cancel_reason": "",
+    "next": {
+        "id": 18741,
+        "date": "2026-12-02",
+        "starts_at": "15:00:00",
+        "ends_at": "16:00:00",
+        "room": "Lab-Chemistry",
+        "cancelled": false,
+        "cancel_note": "",
+        "no_show": false
+    },
+    "upcoming": [
+        {
+            "id": 18741,
+            "date": "2026-12-02",
+            "starts_at": "15:00:00",
+            "ends_at": "16:00:00",
+            "room": "Lab-Chemistry",
+            "cancelled": false,
+            "cancel_note": "",
+            "no_show": false
+        },
+        {
+            "id": 18742,
+            "date": "2026-12-09",
+            "starts_at": "15:00:00",
+            "ends_at": "16:00:00",
+            "room": "Lab-Chemistry",
+            "cancelled": false,
+            "cancel_note": "",
+            "no_show": false
+        },
+        {
+            "id": 18743,
+            "date": "2026-12-16",
+            "starts_at": "15:00:00",
+            "ends_at": "16:00:00",
+            "room": "Lab-Chemistry",
+            "cancelled": false,
+            "cancel_note": "",
+            "no_show": false
+        }
+    ],
+    "is_joined": true
+}

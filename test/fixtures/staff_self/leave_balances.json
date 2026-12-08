@@ -1,0 +1,67 @@
+{
+ "year": 2026,
+ "balances": [
+  {
+   "leave_type": "62d58092-b538-4df6-aaee-255533647ac2",
+   "code": "annual",
+   "name": "Annual Leave",
+   "color": "sky",
+   "counts_as_paid": true,
+   "deducts_balance": true,
+   "accrual_mode": "annual_quota",
+   "days_per_cycle": "1.00",
+   "max_accumulated": "3.00",
+   "accrued_this_cycle": "0",
+   "opening": "14.00",
+   "granted": "14.00",
+   "remaining": "14.00",
+   "used": "0.00"
+  },
+  {
+   "leave_type": "52518827-9b0a-4c5c-8d97-507ac9fb1fb0",
+   "code": "casual",
+   "name": "Casual Leave",
+   "color": "teal",
+   "counts_as_paid": true,
+   "deducts_balance": true,
+   "accrual_mode": "annual_quota",
+   "days_per_cycle": "1.00",
+   "max_accumulated": "3.00",
+   "accrued_this_cycle": "0",
+   "opening": "10.00",
+   "granted": "10.00",
+   "remaining": "10.00",
+   "used": "0.00"
+  },
+  {
+   "leave_type": "bcea6535-7b1a-4f50-a684-01ed7050bacd",
+   "code": "sick",
+   "name": "Sick Leave",
+   "color": "violet",
+   "counts_as_paid": true,
+   "deducts_balance": true,
+   "accrual_mode": "annual_quota",
+   "days_per_cycle": "1.00",
+   "max_accumulated": "3.00",
+   "accrued_this_cycle": "0",
+   "opening": "8.00",
+   "granted": "8.00",
+   "remaining": "8.00",
+   "used": "0.00"
+  }
+ ],
+ "on_roster": true,
+ "cycle": {
+  "start": "2026-12-01",
+  "end": "2026-12-31",
+  "label": "01 Dec \u2013 31 Dec 2026"
+ },
+ "attendance": {
+  "require_checkout": true,
+  "pending_adjustments": {
+   "count": 0,
+   "days_owed": "0",
+   "events_this_cycle": 0
+  }
+ }
+}

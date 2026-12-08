@@ -1,0 +1,24 @@
+{
+    "allowed": false,
+    "code": "clash",
+    "detail": "Engineering pathways \u00b7 Group 2 clashes with your timetable: Mon 30 Nov 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1. Pick another group, or ask for a section change through a subject change request.",
+    "details": {
+        "clashes": [
+            "Mon 30 Nov 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1",
+            "Mon 07 Dec 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1",
+            "Mon 14 Dec 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1",
+            "Mon 04 Jan 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1",
+            "Mon 11 Jan 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1",
+            "Mon 18 Jan 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1",
+            "Mon 25 Jan 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1",
+            "Mon 01 Feb 10:00: AS MED \u2013 Abdullah Shahmeer \u00b7 G1"
+        ],
+        "alternatives": [
+            {
+                "id": 19,
+                "number": 1,
+                "name": "Engineering pathways \u00b7 Group 1"
+            }
+        ]
+    }
+}

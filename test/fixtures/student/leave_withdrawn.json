@@ -1,0 +1,14 @@
+{
+    "id": 10,
+    "start_date": "2026-12-15",
+    "end_date": "2026-12-16",
+    "days": 2,
+    "reason": "Sister's graduation in Karachi.",
+    "status": "withdrawn",
+    "received_at": "2026-11-29T15:28:24.327194Z",
+    "via": "student",
+    "after_absence": false,
+    "has_document": true,
+    "covers_assessment": false,
+    "can_withdraw": false
+}

@@ -1,0 +1,21 @@
+{
+ "can_decide": false,
+ "recommendations": [
+  {
+   "id": 2,
+   "student": 1496,
+   "student_name": "Anaya Kazmi",
+   "std_id": "2026000080",
+   "wants": "probation",
+   "wants_label": "Probation",
+   "reason": "Three sessions this term, no change; homework and attendance keep slipping.",
+   "by": "Sadia Rehman",
+   "at": "2026-12-01T09:00:00.001700Z",
+   "outcome": "open",
+   "outcome_label": "With the Head of Academics",
+   "decline_note": "",
+   "decided_by": null,
+   "decided_at": null
+  }
+ ]
+}

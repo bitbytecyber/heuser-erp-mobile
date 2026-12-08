@@ -1,0 +1,17 @@
+{
+    "type": "student",
+    "id": 735,
+    "full_name": "Rayan Naqvi",
+    "barcode": "HEU-5HTQKW4S",
+    "campus_id": 1,
+    "photo_url": null,
+    "photo_missing": true,
+    "std_id": "2025000020",
+    "gr_no": "",
+    "grade": "",
+    "section": "",
+    "class_label": "",
+    "address": "",
+    "phone": "",
+    "barcode_value": "HEU-5HTQKW4S"
+}

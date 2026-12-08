@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart' show MaterialApp;
+import 'package:flutter/cupertino.dart' show CupertinoApp;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -10,6 +10,7 @@ import 'package:heuser_erp_mobile/app/di/injection.dart';
 import 'package:heuser_erp_mobile/app/router/app_router.dart';
 import 'package:heuser_erp_mobile/app/security/app_lock_cubit.dart';
 import 'package:heuser_erp_mobile/app/security/app_lock_gate.dart';
+import 'package:heuser_erp_mobile/app/session/applicant_session_scope.dart';
 import 'package:heuser_erp_mobile/app/theme/theme_cubit.dart';
 import 'package:heuser_erp_mobile/app/theme/theme_preference_store.dart';
 import 'package:heuser_erp_mobile/core/connectivity/connectivity_banner.dart';
@@ -18,13 +19,14 @@ import 'package:heuser_erp_mobile/core/env/app_env.dart';
 import 'package:heuser_erp_mobile/core/i18n/strings.g.dart';
 import 'package:heuser_erp_mobile/core/security/app_lock_service.dart';
 import 'package:heuser_erp_mobile/features/auth/domain/auth_repository.dart';
+import 'package:heuser_erp_mobile/features/auth/domain/portal_choice_store.dart';
 import 'package:heuser_erp_mobile/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:heuser_erp_mobile/features/branding/data/branding_repository.dart';
 import 'package:heuser_erp_mobile/features/branding/domain/site_branding.dart';
 
 /// Root widget: session (AuthBloc) + theme (ThemeCubit fed by branding) +
-/// router. `MaterialApp.router` is only the engine; every visible style comes
-/// from the H theme through the bridge.
+/// router. `CupertinoApp.router` is only the engine (no Material anywhere);
+/// every visible style comes from the H theme through the Cupertino bridge.
 class HeuserApp extends StatefulWidget {
   /// Creates the app. Dependencies come from the locator (see `bootstrap`).
   const HeuserApp({required this.env, super.key});
@@ -63,7 +65,10 @@ class _HeuserAppState extends State<HeuserApp> with WidgetsBindingObserver {
       platform: dispatcher.platformBrightness,
       reduceMotion: dispatcher.accessibilityFeatures.disableAnimations,
     );
-    _auth = AuthBloc(getIt<AuthRepository>())..add(const AuthEvent.started());
+    _auth = AuthBloc(
+      getIt<AuthRepository>(),
+      choices: getIt<PortalChoiceStore>(),
+    )..add(const AuthEvent.started());
     _router = buildAppRouter(_auth);
     _brandingSub = _branding.stream.listen(
       (b) => unawaited(_theme.remoteUpdated(b.mobileTheme)),
@@ -83,9 +88,10 @@ class _HeuserAppState extends State<HeuserApp> with WidgetsBindingObserver {
   void _removeSplashOnce() {
     if (_splashRemoved) return;
     setState(() => _splashRemoved = true);
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => FlutterNativeSplash.remove(),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FlutterNativeSplash.remove();
+      unawaited(HSystemChrome.reveal());
+    });
   }
 
   @override
@@ -136,10 +142,11 @@ class _HeuserAppState extends State<HeuserApp> with WidgetsBindingObserver {
           if (s is AuthUnauthenticated) unawaited(_lock.signedOut());
         },
         child: BlocBuilder<ThemeCubit, ThemeState>(
-          builder: (context, state) => MaterialApp.router(
+          builder: (context, state) => CupertinoApp.router(
             title: widget.env.appName,
             debugShowCheckedModeBanner: false,
-            theme: materialThemeFrom(state.data),
+            theme: cupertinoThemeFrom(state.data),
+            color: state.data.colors.brand,
             routerConfig: _router,
             locale: TranslationProvider.of(context).flutterLocale,
             supportedLocales: AppLocaleUtils.supportedLocales,
@@ -147,11 +154,19 @@ class _HeuserAppState extends State<HeuserApp> with WidgetsBindingObserver {
               service: _connectivity,
               child: HThemeScope(
                 data: state.data,
-                child: HSplashReveal(
-                  ready: _splashRemoved,
-                  play: _playReveal,
-                  onDone: () => _revealPlayed = true,
-                  child: AppLockGate(child: child ?? const SizedBox.shrink()),
+                child: HSystemChrome(
+                  child: HSplashReveal(
+                    ready: _splashRemoved,
+                    play: _playReveal,
+                    onDone: () => _revealPlayed = true,
+                    child: AppLockGate(
+                      child: ApplicantSessionScope(
+                        child: HSheetBackdrop(
+                          child: child ?? const SizedBox.shrink(),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

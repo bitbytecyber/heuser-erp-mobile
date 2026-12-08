@@ -3,13 +3,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:heuser_ds/heuser_ds.dart';
 import 'package:heuser_erp_mobile/app/di/injection.dart';
-import 'package:heuser_erp_mobile/app/router/auth_redirect.dart';
-import 'package:heuser_erp_mobile/app/router/shells/applicant_shell.dart';
+import 'package:heuser_erp_mobile/app/router/app_router.dart';
+import 'package:heuser_erp_mobile/app/router/shells/portal_shell_spec.dart';
 import 'package:heuser_erp_mobile/core/connectivity/connectivity_service.dart';
 import 'package:heuser_erp_mobile/core/files/document_opener.dart';
 import 'package:heuser_erp_mobile/core/files/file_pick_service.dart';
+import 'package:heuser_erp_mobile/core/i18n/failure_messages.dart';
+import 'package:heuser_erp_mobile/core/i18n/strings.g.dart';
+import 'package:heuser_erp_mobile/core/network/failure.dart';
+import 'package:heuser_erp_mobile/core/network/result.dart';
 import 'package:heuser_erp_mobile/core/realtime/notifications_socket.dart';
 import 'package:heuser_erp_mobile/core/storage/json_file_cache.dart';
+import 'package:heuser_erp_mobile/features/account/domain/account_security_repository.dart';
+import 'package:heuser_erp_mobile/features/account/presentation/security/security_bloc.dart';
+import 'package:heuser_erp_mobile/features/account/presentation/security/security_page.dart';
+import 'package:heuser_erp_mobile/features/account/presentation/two_step/recovery_codes_cubit.dart';
+import 'package:heuser_erp_mobile/features/account/presentation/two_step/recovery_codes_page.dart';
+import 'package:heuser_erp_mobile/features/account/presentation/two_step/totp_setup_cubit.dart';
+import 'package:heuser_erp_mobile/features/account/presentation/two_step/totp_setup_page.dart';
+import 'package:heuser_erp_mobile/features/admissions_office/admissions_office.dart';
+import 'package:heuser_erp_mobile/features/announcements/announcements.dart';
 import 'package:heuser_erp_mobile/features/application_form/data/file_draft_store.dart';
 import 'package:heuser_erp_mobile/features/application_form/presentation/pages/application_form_page.dart';
 import 'package:heuser_erp_mobile/features/applications/data/models/application.dart';
@@ -29,47 +42,241 @@ import 'package:heuser_erp_mobile/features/auth/presentation/pages/signup_page.d
 import 'package:heuser_erp_mobile/features/auth/presentation/pages/social_choice_page.dart';
 import 'package:heuser_erp_mobile/features/auth/presentation/pages/welcome_page.dart';
 import 'package:heuser_erp_mobile/features/branding/data/branding_repository.dart';
+import 'package:heuser_erp_mobile/features/counselling/counselling.dart';
+import 'package:heuser_erp_mobile/features/gallery/data/models/gallery_album.dart';
+import 'package:heuser_erp_mobile/features/gallery/domain/gallery_repository.dart';
+import 'package:heuser_erp_mobile/features/gallery/presentation/album_bloc.dart';
+import 'package:heuser_erp_mobile/features/gallery/presentation/album_page.dart';
+import 'package:heuser_erp_mobile/features/gallery/presentation/albums_bloc.dart';
+import 'package:heuser_erp_mobile/features/gallery/presentation/gallery_page.dart';
+import 'package:heuser_erp_mobile/features/gallery/presentation/photo_download_cubit.dart';
+import 'package:heuser_erp_mobile/features/gallery/presentation/photo_viewer_page.dart';
+import 'package:heuser_erp_mobile/features/me/domain/abilities.dart';
+import 'package:heuser_erp_mobile/features/me/domain/feature_flags_repository.dart';
+import 'package:heuser_erp_mobile/features/me/presentation/cubit/feature_flags_cubit.dart';
 import 'package:heuser_erp_mobile/features/me/presentation/pages/appearance_page.dart';
 import 'package:heuser_erp_mobile/features/me/presentation/pages/change_password_page.dart';
 import 'package:heuser_erp_mobile/features/me/presentation/pages/profile_page.dart';
 import 'package:heuser_erp_mobile/features/notifications/domain/notification_link.dart';
+import 'package:heuser_erp_mobile/features/notifications/domain/notification_prefs_repository.dart';
 import 'package:heuser_erp_mobile/features/notifications/domain/notifications_repository.dart';
+import 'package:heuser_erp_mobile/features/notifications/domain/pref_audience.dart';
 import 'package:heuser_erp_mobile/features/notifications/presentation/bloc/notifications_bloc.dart';
-import 'package:heuser_erp_mobile/features/notifications/presentation/cubit/unread_cubit.dart';
 import 'package:heuser_erp_mobile/features/notifications/presentation/pages/notifications_page.dart';
-import 'package:heuser_erp_mobile/features/student/presentation/pages/student_home_page.dart';
+import 'package:heuser_erp_mobile/features/notifications/presentation/prefs/notification_prefs_bloc.dart';
+import 'package:heuser_erp_mobile/features/notifications/presentation/prefs/notification_prefs_page.dart';
+import 'package:heuser_erp_mobile/features/parent/data/models/ward.dart';
+import 'package:heuser_erp_mobile/features/parent/domain/printed_challans.dart';
+import 'package:heuser_erp_mobile/features/parent/domain/ward_repository.dart';
+import 'package:heuser_erp_mobile/features/parent/domain/wards_repository.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/academics/exams_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/academics/homework_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/academics/studies_links.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/attendance/parent_attendance_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/attendance/parent_band_lines.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/college/child_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/college/contact_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/college/crp_appeal_cubit.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/college/parent_crp_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/leave/absence_documents_cubit.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/leave/parent_leave_view.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/money/challans_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/money/parent_me_sections.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/records/appeals_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/records/changes_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/records/meetings_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/records/steps_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/today/parent_today_page.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/ward/ward_cubit.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/ward/ward_scope.dart';
+import 'package:heuser_erp_mobile/features/parent/presentation/ward/ward_switch.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/data/models/approval_item.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/data/models/staff_home.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/domain/board_bucket.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/domain/staff_portal_repository.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/approvals/approvals_page.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/approvals/decide_cubit.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/approvals/decide_sheet.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/board/board_args.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/board/board_list_page.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/find/find_page.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/find/student_profile_page.dart';
+import 'package:heuser_erp_mobile/features/staff_portal/presentation/today/staff_today_page.dart';
+import 'package:heuser_erp_mobile/features/staff_self/staff_self.dart';
+import 'package:heuser_erp_mobile/features/student/data/models/student_discipline.dart';
+import 'package:heuser_erp_mobile/features/student/data/models/student_homework.dart';
+import 'package:heuser_erp_mobile/features/student/data/models/student_overview.dart';
+import 'package:heuser_erp_mobile/features/student/data/models/student_peer.dart';
+import 'package:heuser_erp_mobile/features/student/data/models/subject_changes.dart';
+import 'package:heuser_erp_mobile/features/student/domain/campus_life_repositories.dart';
+import 'package:heuser_erp_mobile/features/student/domain/crp_repository.dart';
+import 'package:heuser_erp_mobile/features/student/domain/homework_repository.dart';
+import 'package:heuser_erp_mobile/features/student/domain/peer_repository.dart';
+import 'package:heuser_erp_mobile/features/student/domain/peer_rules.dart';
+import 'package:heuser_erp_mobile/features/student/domain/records_repositories.dart';
+import 'package:heuser_erp_mobile/features/student/domain/restriction_check.dart';
+import 'package:heuser_erp_mobile/features/student/domain/student_repository.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/attendance/attendance_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/attendance/attendance_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/attendance/subject_attendance_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/attendance/subject_attendance_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/bloc/student_home_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/counselling/counselling_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/counselling/counselling_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/crp/crp_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/crp/crp_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/discipline/discipline_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/discipline/discipline_detail_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/discipline/discipline_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/fees/fees_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/fees/fees_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/fees/fees_row.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/ask_question_cubit.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/ask_question_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/guided_study_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/guided_study_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/hand_in_cubit.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/homework_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/homework_detail_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/homework_detail_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/homework_file_cubit.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/homework_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/question_thread_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/question_thread_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/homework/today_homework_card.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/id_card/id_card_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/id_card/id_card_gate_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/id_card/me_id_card.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/leave/leave_form_cubit.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/leave/leave_form_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/library/catalog_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/library/library_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/library/loans_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/pages/student_today_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/peer/class_form_cubit.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/peer/class_form_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/peer/peer_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/peer/peer_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/appeal_reminder_card.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/appeals_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/appeals_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/change_form_cubit.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/change_form_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/changes_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/changes_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/overview_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/overview_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/profile_edit_cubit.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/profile_edit_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/records/record_links.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/results/results_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/results/results_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/timetable/timetable_bloc.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/timetable/timetable_page.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/widgets/campus_links.dart';
+import 'package:heuser_erp_mobile/features/student/presentation/widgets/me_links.dart';
+import 'package:heuser_erp_mobile/features/support/data/models/ticket.dart';
+import 'package:heuser_erp_mobile/features/support/domain/support_repository.dart';
+import 'package:heuser_erp_mobile/features/support/domain/ticket_rules.dart';
+import 'package:heuser_erp_mobile/features/support/presentation/helpdesk_bloc.dart';
+import 'package:heuser_erp_mobile/features/support/presentation/helpdesk_page.dart';
+import 'package:heuser_erp_mobile/features/support/presentation/helpdesk_queue_page.dart';
+import 'package:heuser_erp_mobile/features/support/presentation/new_ticket_cubit.dart';
+import 'package:heuser_erp_mobile/features/support/presentation/new_ticket_page.dart';
+import 'package:heuser_erp_mobile/features/support/presentation/ticket_thread_bloc.dart';
+import 'package:heuser_erp_mobile/features/support/presentation/ticket_thread_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/data/models/homework_detail.dart';
+import 'package:heuser_erp_mobile/features/teacher/data/models/student_lookup.dart';
+import 'package:heuser_erp_mobile/features/teacher/data/models/teacher_home.dart';
+import 'package:heuser_erp_mobile/features/teacher/data/models/teacher_homework.dart';
+import 'package:heuser_erp_mobile/features/teacher/domain/register_repository.dart';
+import 'package:heuser_erp_mobile/features/teacher/domain/teacher_homework_repository.dart';
+import 'package:heuser_erp_mobile/features/teacher/domain/teacher_students_repository.dart';
+import 'package:heuser_erp_mobile/features/teacher/domain/teaching_repository.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/homework/grade_cubit.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/homework/homework_form_cubit.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/homework/homework_form_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/homework/homework_list_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/homework/teacher_homework_detail_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/me/teacher_me_links.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/queries/queries_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/queries/query_thread_cubit.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/queries/query_thread_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/register/register_bloc.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/register/register_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/students/student_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/students/student_search_bloc.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/students/students_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/presentation/today/teacher_today_page.dart';
+import 'package:heuser_erp_mobile/features/teacher/teacher_work.dart';
 import 'package:heuser_erp_mobile/features/tracker/presentation/pages/tracker_page.dart';
+import 'package:heuser_erp_mobile/shared/campus/campus_source.dart';
+import 'package:heuser_erp_mobile/shared/forms/draft_form_cubit.dart';
+import 'package:heuser_erp_mobile/shared/forms/lookup_cubit.dart';
+import 'package:heuser_erp_mobile/shared/homework_questions/data/homework_question.dart';
+import 'package:heuser_erp_mobile/shared/notices/data/notice.dart';
+import 'package:heuser_erp_mobile/shared/notices/domain/notices_repository.dart';
+import 'package:heuser_erp_mobile/shared/notices/presentation/notices_page.dart';
+import 'package:heuser_erp_mobile/shared/read/read_cubit.dart';
+import 'package:heuser_erp_mobile/shared/student_record/data/models/attendance_counters.dart';
+import 'package:heuser_erp_mobile/shared/student_record/data/models/student_brief.dart';
+import 'package:heuser_erp_mobile/shared/student_record/data/models/student_leave.dart';
+import 'package:heuser_erp_mobile/shared/student_record/domain/attendance_repository.dart';
+import 'package:heuser_erp_mobile/shared/student_record/presentation/attendance/attendance_skeleton.dart';
+import 'package:heuser_erp_mobile/shared/student_record/presentation/attendance/calendar_bloc.dart';
+import 'package:heuser_erp_mobile/shared/student_record/presentation/leave/leave_bloc.dart';
+import 'package:heuser_erp_mobile/shared/student_record/presentation/leave/leave_page.dart';
+import 'package:heuser_erp_mobile/shared/student_record/presentation/results/student_pdf_cubit.dart';
+import 'package:heuser_erp_mobile/shared/student_record/presentation/widgets/today_skeleton.dart';
+import 'package:heuser_erp_mobile/shared/widgets/band_back_row.dart';
 
 part 'routes.g.dart';
 part 'routes_applicant.dart';
+part 'routes_parent.dart';
+part 'routes_parent_account.dart';
+part 'routes_parent_me.dart';
+part 'routes_parent_records.dart';
+part 'routes_parent_tabs.dart';
+part 'routes_public.dart';
+part 'routes_staff.dart';
+part 'routes_staff_admissions.dart';
+part 'routes_staff_me.dart';
+part 'routes_staff_office.dart';
+part 'routes_staff_pages.dart';
+part 'routes_student.dart';
+part 'routes_student_account.dart';
+part 'routes_student_attendance.dart';
+part 'routes_student_campus.dart';
+part 'routes_student_homework.dart';
+part 'routes_student_homework_me.dart';
+part 'routes_student_me.dart';
+part 'routes_student_me_tab.dart';
+part 'routes_student_records.dart';
+part 'routes_student_tabs.dart';
+part 'routes_teacher.dart';
+part 'routes_teacher_cases.dart';
+part 'routes_teacher_marks.dart';
+part 'routes_teacher_me.dart';
+part 'routes_teacher_people.dart';
+part 'routes_teacher_tabs.dart';
+part 'routes_teacher_work.dart';
+part 'routes_work_complaints.dart';
+part 'routes_work_counselling.dart';
+part 'routes_work_counselling_forms.dart';
+part 'routes_work_counselling_lists.dart';
+part 'routes_work_staff.dart';
 
-// Transitions: shared-axis X for pushes, fade-through for root swaps.
-// The duration mirrors HMotion.slow; route builders have no theme context.
-const _transition = Duration(milliseconds: 360);
+// Pushes are native (HPage: iOS parallax + edge swipe-back); root swaps
+// fade through (HFadePage); self-contained tasks are page sheets
+// (HSheetPage). All three honour "reduce motion" themselves.
+HPage<void> _slide(GoRouterState state, Widget child, {String? title}) =>
+    HPage(key: state.pageKey, name: state.uri.path, title: title, child: child);
 
-/// With "remove animations" on, pages swap without moving.
-RouteTransitionsBuilder _respectingMotion(RouteTransitionsBuilder builder) =>
-    (context, animation, secondary, child) =>
-        MediaQuery.disableAnimationsOf(context)
-        ? child
-        : builder(context, animation, secondary, child);
+HFadePage<void> _fade(GoRouterState state, Widget child) =>
+    HFadePage(key: state.pageKey, name: state.uri.path, child: child);
 
-CustomTransitionPage<void> _slide(GoRouterState state, Widget child) =>
-    CustomTransitionPage(
-      key: state.pageKey,
-      transitionDuration: _transition,
-      reverseTransitionDuration: _transition,
-      transitionsBuilder: _respectingMotion(HPageTransitions.sharedAxisX),
-      child: child,
-    );
-
-CustomTransitionPage<void> _fade(GoRouterState state, Widget child) =>
-    CustomTransitionPage(
-      key: state.pageKey,
-      transitionDuration: _transition,
-      transitionsBuilder: _respectingMotion(HPageTransitions.fadeThrough),
-      child: child,
-    );
+HSheetPage<void> _sheet(GoRouterState state, Widget child) =>
+    HSheetPage(key: state.pageKey, name: state.uri.path, child: child);
 
 /// Each auth page gets its own action cubit; successful sign-ins reach the
 /// root bloc through the repository's event stream.
@@ -77,160 +284,3 @@ Widget _withAction(Widget page) => BlocProvider(
   create: (_) => AuthActionCubit(getIt<AuthRepository>()),
   child: page,
 );
-
-// --- public ------------------------------------------------------------------
-
-/// Blank frame while the session is checked.
-@TypedGoRoute<SplashRoute>(path: '/')
-class SplashRoute extends GoRouteData with $SplashRoute {
-  /// Const.
-  const SplashRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _fade(state, const SplashPage());
-}
-
-/// Welcome.
-@TypedGoRoute<WelcomeRoute>(path: '/welcome')
-class WelcomeRoute extends GoRouteData with $WelcomeRoute {
-  /// Const.
-  const WelcomeRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) => _fade(
-    state,
-    _withAction(WelcomePage(branding: getIt<BrandingRepository>())),
-  );
-}
-
-/// Login.
-@TypedGoRoute<LoginRoute>(path: '/login')
-class LoginRoute extends GoRouteData with $LoginRoute {
-  /// Const.
-  const LoginRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _slide(state, _withAction(const LoginPage()));
-}
-
-/// Signup.
-@TypedGoRoute<SignupRoute>(path: '/signup')
-class SignupRoute extends GoRouteData with $SignupRoute {
-  /// Const.
-  const SignupRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _slide(state, _withAction(const SignupPage()));
-}
-
-/// Verify email code.
-@TypedGoRoute<VerifyEmailRoute>(path: '/verify-email')
-class VerifyEmailRoute extends GoRouteData with $VerifyEmailRoute {
-  /// Const.
-  const VerifyEmailRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _fade(state, _withAction(const VerifyEmailPage()));
-}
-
-/// Second factor.
-@TypedGoRoute<MfaRoute>(path: '/mfa')
-class MfaRoute extends GoRouteData with $MfaRoute {
-  /// Const.
-  const MfaRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _fade(state, _withAction(const MfaPage()));
-}
-
-/// Login by code: request, then confirm.
-@TypedGoRoute<LoginCodeRoute>(
-  path: '/login-code',
-  routes: [TypedGoRoute<LoginCodeConfirmRoute>(path: 'confirm')],
-)
-class LoginCodeRoute extends GoRouteData with $LoginCodeRoute {
-  /// Const.
-  const LoginCodeRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _slide(state, _withAction(const LoginCodeRequestPage()));
-}
-
-/// Confirm the emailed code.
-class LoginCodeConfirmRoute extends GoRouteData with $LoginCodeConfirmRoute {
-  /// Const.
-  const LoginCodeConfirmRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _fade(state, _withAction(const LoginCodeConfirmPage()));
-}
-
-/// Forgot password.
-@TypedGoRoute<ForgotPasswordRoute>(path: '/forgot-password')
-class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
-  /// Const.
-  const ForgotPasswordRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _slide(state, _withAction(const ForgotPasswordPage()));
-}
-
-/// Reset password from an emailed key (`/reset-password?key=…`).
-@TypedGoRoute<ResetPasswordRoute>(path: '/reset-password')
-class ResetPasswordRoute extends GoRouteData with $ResetPasswordRoute {
-  /// Creates the route.
-  const ResetPasswordRoute({this.key = ''});
-
-  /// The reset key.
-  final String key;
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      _slide(state, _withAction(ResetPasswordPage(resetKey: key)));
-}
-
-/// Unknown social identity: apply or back out.
-@TypedGoRoute<SocialChoiceRoute>(path: '/social-choice')
-class SocialChoiceRoute extends GoRouteData with $SocialChoiceRoute {
-  /// Creates the route with the precheck as extra.
-  const SocialChoiceRoute({required this.$extra});
-
-  /// The precheck result.
-  final SocialPrecheck $extra;
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) => _slide(
-    state,
-    _withAction(
-      SocialChoicePage(precheck: $extra, branding: getIt<BrandingRepository>()),
-    ),
-  );
-}
-
-/// Signed in without a mobile portal.
-@TypedGoRoute<NoPortalRoute>(path: '/no-portal')
-class NoPortalRoute extends GoRouteData with $NoPortalRoute {
-  /// Const.
-  const NoPortalRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) => _fade(
-    state,
-    NoPortalPage(
-      onSignOut: () =>
-          context.read<AuthBloc>().add(const AuthEvent.signOutRequested()),
-    ),
-  );
-}
-
-/// Phase-2 placeholder for the enrolled-student portal.
-@TypedGoRoute<StudentRoute>(path: '/student')
-class StudentRoute extends GoRouteData with $StudentRoute {
-  /// Const.
-  const StudentRoute();
-  @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) => _fade(
-    state,
-    StudentHomePage(
-      name: context.read<AuthBloc>().state.userOrNull?.greetingName ?? '',
-      onSignOut: () =>
-          context.read<AuthBloc>().add(const AuthEvent.signOutRequested()),
-    ),
-  );
-}

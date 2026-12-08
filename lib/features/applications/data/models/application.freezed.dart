@@ -1148,9 +1148,290 @@ as String,
 
 
 /// @nodoc
+mixin _$ApplicantRegistration {
+
+/// `pending`, `registered` or `deferred`.
+ String get status;@JsonKey(name: 'college_email') String get collegeEmail;@JsonKey(name: 'personal_email') String get personalEmail;@JsonKey(name: 'deferred_to') String get deferredTo;
+/// Create a copy of ApplicantRegistration
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ApplicantRegistrationCopyWith<ApplicantRegistration> get copyWith => _$ApplicantRegistrationCopyWithImpl<ApplicantRegistration>(this as ApplicantRegistration, _$identity);
+
+  /// Serializes this ApplicantRegistration to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ApplicantRegistration;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicantRegistration&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.collegeEmail, _this.collegeEmail) || other.collegeEmail == _this.collegeEmail)&&(identical(other.personalEmail, _this.personalEmail) || other.personalEmail == _this.personalEmail)&&(identical(other.deferredTo, _this.deferredTo) || other.deferredTo == _this.deferredTo));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as ApplicantRegistration;
+  return Object.hash(runtimeType,_this.status,_this.collegeEmail,_this.personalEmail,_this.deferredTo);
+}
+
+@override
+String toString() {
+  final _this = this as ApplicantRegistration;
+  return 'ApplicantRegistration(status: ${_this.status}, collegeEmail: ${_this.collegeEmail}, personalEmail: ${_this.personalEmail}, deferredTo: ${_this.deferredTo})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ApplicantRegistrationCopyWith<$Res>  {
+  factory $ApplicantRegistrationCopyWith(ApplicantRegistration value, $Res Function(ApplicantRegistration) _then) = _$ApplicantRegistrationCopyWithImpl;
+@useResult
+$Res call({
+ String status,@JsonKey(name: 'college_email') String collegeEmail,@JsonKey(name: 'personal_email') String personalEmail,@JsonKey(name: 'deferred_to') String deferredTo
+});
+
+
+
+
+}
+/// @nodoc
+class _$ApplicantRegistrationCopyWithImpl<$Res>
+    implements $ApplicantRegistrationCopyWith<$Res> {
+  _$ApplicantRegistrationCopyWithImpl(this._self, this._then);
+
+  final ApplicantRegistration _self;
+  final $Res Function(ApplicantRegistration) _then;
+
+/// Create a copy of ApplicantRegistration
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? collegeEmail = null,Object? personalEmail = null,Object? deferredTo = null,}) {
+  return _then(ApplicantRegistration(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,collegeEmail: null == collegeEmail ? _self.collegeEmail : collegeEmail // ignore: cast_nullable_to_non_nullable
+as String,personalEmail: null == personalEmail ? _self.personalEmail : personalEmail // ignore: cast_nullable_to_non_nullable
+as String,deferredTo: null == deferredTo ? _self.deferredTo : deferredTo // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [ApplicantRegistration].
+extension ApplicantRegistrationPatterns on ApplicantRegistration {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ApplicantRegistration value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _ApplicantRegistration() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ApplicantRegistration value)  $default,){
+final _that = this;
+switch (_that) {
+case _ApplicantRegistration():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ApplicantRegistration value)?  $default,){
+final _that = this;
+switch (_that) {
+case _ApplicantRegistration() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String status, @JsonKey(name: 'college_email')  String collegeEmail, @JsonKey(name: 'personal_email')  String personalEmail, @JsonKey(name: 'deferred_to')  String deferredTo)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _ApplicantRegistration() when $default != null:
+return $default(_that.status,_that.collegeEmail,_that.personalEmail,_that.deferredTo);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String status, @JsonKey(name: 'college_email')  String collegeEmail, @JsonKey(name: 'personal_email')  String personalEmail, @JsonKey(name: 'deferred_to')  String deferredTo)  $default,) {final _that = this;
+switch (_that) {
+case _ApplicantRegistration():
+return $default(_that.status,_that.collegeEmail,_that.personalEmail,_that.deferredTo);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String status, @JsonKey(name: 'college_email')  String collegeEmail, @JsonKey(name: 'personal_email')  String personalEmail, @JsonKey(name: 'deferred_to')  String deferredTo)?  $default,) {final _that = this;
+switch (_that) {
+case _ApplicantRegistration() when $default != null:
+return $default(_that.status,_that.collegeEmail,_that.personalEmail,_that.deferredTo);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _ApplicantRegistration extends ApplicantRegistration {
+  const _ApplicantRegistration({this.status = 'pending', @JsonKey(name: 'college_email') this.collegeEmail = '', @JsonKey(name: 'personal_email') this.personalEmail = '', @JsonKey(name: 'deferred_to') this.deferredTo = ''}): super._();
+  factory _ApplicantRegistration.fromJson(Map<String, dynamic> json) => _$ApplicantRegistrationFromJson(json);
+
+/// `pending`, `registered` or `deferred`.
+@override@JsonKey() final  String status;
+@override@JsonKey(name: 'college_email') final  String collegeEmail;
+@override@JsonKey(name: 'personal_email') final  String personalEmail;
+@override@JsonKey(name: 'deferred_to') final  String deferredTo;
+
+/// Create a copy of ApplicantRegistration
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ApplicantRegistrationCopyWith<_ApplicantRegistration> get copyWith => __$ApplicantRegistrationCopyWithImpl<_ApplicantRegistration>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ApplicantRegistrationToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ApplicantRegistration&&(identical(other.status, status) || other.status == status)&&(identical(other.collegeEmail, collegeEmail) || other.collegeEmail == collegeEmail)&&(identical(other.personalEmail, personalEmail) || other.personalEmail == personalEmail)&&(identical(other.deferredTo, deferredTo) || other.deferredTo == deferredTo));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,status,collegeEmail,personalEmail,deferredTo);
+}
+
+@override
+String toString() {
+    return 'ApplicantRegistration(status: $status, collegeEmail: $collegeEmail, personalEmail: $personalEmail, deferredTo: $deferredTo)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ApplicantRegistrationCopyWith<$Res> implements $ApplicantRegistrationCopyWith<$Res> {
+  factory _$ApplicantRegistrationCopyWith(_ApplicantRegistration value, $Res Function(_ApplicantRegistration) _then) = __$ApplicantRegistrationCopyWithImpl;
+@override @useResult
+$Res call({
+ String status,@JsonKey(name: 'college_email') String collegeEmail,@JsonKey(name: 'personal_email') String personalEmail,@JsonKey(name: 'deferred_to') String deferredTo
+});
+
+
+
+
+}
+/// @nodoc
+class __$ApplicantRegistrationCopyWithImpl<$Res>
+    implements _$ApplicantRegistrationCopyWith<$Res> {
+  __$ApplicantRegistrationCopyWithImpl(this._self, this._then);
+
+  final _ApplicantRegistration _self;
+  final $Res Function(_ApplicantRegistration) _then;
+
+/// Create a copy of ApplicantRegistration
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? collegeEmail = null,Object? personalEmail = null,Object? deferredTo = null,}) {
+  return _then(_ApplicantRegistration(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as String,collegeEmail: null == collegeEmail ? _self.collegeEmail : collegeEmail // ignore: cast_nullable_to_non_nullable
+as String,personalEmail: null == personalEmail ? _self.personalEmail : personalEmail // ignore: cast_nullable_to_non_nullable
+as String,deferredTo: null == deferredTo ? _self.deferredTo : deferredTo // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$Application {
 
- int get id; String? get reference; String get cycle; String? get round;@JsonKey(unknownEnumValue: Level.as_) Level get level;@JsonKey(unknownEnumValue: AppStatus.unknown) AppStatus get status;@JsonKey(name: 'status_label') String get statusLabel; Tracker get tracker;@JsonKey(name: 'form_step') int get formStep;@JsonKey(name: 'submitted_at') String? get submittedAt;@JsonKey(name: 'updated_at') String get updatedAt;@JsonKey(name: 'documents_cleared') bool get documentsCleared;@JsonKey(name: 'interview_released') bool get interviewReleased;@JsonKey(name: 'trial_released') bool get trialReleased;@JsonKey(name: 'interview_rebook') bool get interviewRebook; ApplicantProfile get profile;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'city_name') String get cityName;@JsonKey(name: 'school_name') String get schoolName; List<Guardian> get guardians; List<Sibling> get siblings; List<ResultRow> get results; List<SubjectPick> get subjects; List<ActivityRow> get activities; List<DocSlot> get documents; Interview? get interview; List<Trial> get trials; Offer? get offer;@JsonKey(name: 'financial_aid') FinancialAid? get financialAid; List<HistoryEntry> get history;
+ int get id; String? get reference; String get cycle; String? get round;@JsonKey(unknownEnumValue: Level.as_) Level get level;@JsonKey(unknownEnumValue: AppStatus.unknown) AppStatus get status;@JsonKey(name: 'status_label') String get statusLabel; Tracker get tracker; ApplicantRegistration? get registration;@JsonKey(name: 'form_step') int get formStep;@JsonKey(name: 'submitted_at') String? get submittedAt;@JsonKey(name: 'updated_at') String get updatedAt;@JsonKey(name: 'documents_cleared') bool get documentsCleared;@JsonKey(name: 'interview_released') bool get interviewReleased;@JsonKey(name: 'trial_released') bool get trialReleased;@JsonKey(name: 'interview_rebook') bool get interviewRebook; ApplicantProfile get profile;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'city_name') String get cityName;@JsonKey(name: 'school_name') String get schoolName; List<Guardian> get guardians; List<Sibling> get siblings; List<ResultRow> get results; List<SubjectPick> get subjects; List<ActivityRow> get activities; List<DocSlot> get documents; Interview? get interview; List<Trial> get trials; Offer? get offer;@JsonKey(name: 'financial_aid') FinancialAid? get financialAid; List<HistoryEntry> get history;
 /// Create a copy of Application
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1164,20 +1445,20 @@ $ApplicationCopyWith<Application> get copyWith => _$ApplicationCopyWithImpl<Appl
 @override
 bool operator ==(Object other) {
   final _this = this as Application;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Application&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.reference, _this.reference) || other.reference == _this.reference)&&(identical(other.cycle, _this.cycle) || other.cycle == _this.cycle)&&(identical(other.round, _this.round) || other.round == _this.round)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.statusLabel, _this.statusLabel) || other.statusLabel == _this.statusLabel)&&(identical(other.tracker, _this.tracker) || other.tracker == _this.tracker)&&(identical(other.formStep, _this.formStep) || other.formStep == _this.formStep)&&(identical(other.submittedAt, _this.submittedAt) || other.submittedAt == _this.submittedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.documentsCleared, _this.documentsCleared) || other.documentsCleared == _this.documentsCleared)&&(identical(other.interviewReleased, _this.interviewReleased) || other.interviewReleased == _this.interviewReleased)&&(identical(other.trialReleased, _this.trialReleased) || other.trialReleased == _this.trialReleased)&&(identical(other.interviewRebook, _this.interviewRebook) || other.interviewRebook == _this.interviewRebook)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.cityName, _this.cityName) || other.cityName == _this.cityName)&&(identical(other.schoolName, _this.schoolName) || other.schoolName == _this.schoolName)&&const DeepCollectionEquality().equals(other.guardians, _this.guardians)&&const DeepCollectionEquality().equals(other.siblings, _this.siblings)&&const DeepCollectionEquality().equals(other.results, _this.results)&&const DeepCollectionEquality().equals(other.subjects, _this.subjects)&&const DeepCollectionEquality().equals(other.activities, _this.activities)&&const DeepCollectionEquality().equals(other.documents, _this.documents)&&(identical(other.interview, _this.interview) || other.interview == _this.interview)&&const DeepCollectionEquality().equals(other.trials, _this.trials)&&(identical(other.offer, _this.offer) || other.offer == _this.offer)&&(identical(other.financialAid, _this.financialAid) || other.financialAid == _this.financialAid)&&const DeepCollectionEquality().equals(other.history, _this.history));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Application&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.reference, _this.reference) || other.reference == _this.reference)&&(identical(other.cycle, _this.cycle) || other.cycle == _this.cycle)&&(identical(other.round, _this.round) || other.round == _this.round)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.statusLabel, _this.statusLabel) || other.statusLabel == _this.statusLabel)&&(identical(other.tracker, _this.tracker) || other.tracker == _this.tracker)&&(identical(other.registration, _this.registration) || other.registration == _this.registration)&&(identical(other.formStep, _this.formStep) || other.formStep == _this.formStep)&&(identical(other.submittedAt, _this.submittedAt) || other.submittedAt == _this.submittedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.documentsCleared, _this.documentsCleared) || other.documentsCleared == _this.documentsCleared)&&(identical(other.interviewReleased, _this.interviewReleased) || other.interviewReleased == _this.interviewReleased)&&(identical(other.trialReleased, _this.trialReleased) || other.trialReleased == _this.trialReleased)&&(identical(other.interviewRebook, _this.interviewRebook) || other.interviewRebook == _this.interviewRebook)&&(identical(other.profile, _this.profile) || other.profile == _this.profile)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.cityName, _this.cityName) || other.cityName == _this.cityName)&&(identical(other.schoolName, _this.schoolName) || other.schoolName == _this.schoolName)&&const DeepCollectionEquality().equals(other.guardians, _this.guardians)&&const DeepCollectionEquality().equals(other.siblings, _this.siblings)&&const DeepCollectionEquality().equals(other.results, _this.results)&&const DeepCollectionEquality().equals(other.subjects, _this.subjects)&&const DeepCollectionEquality().equals(other.activities, _this.activities)&&const DeepCollectionEquality().equals(other.documents, _this.documents)&&(identical(other.interview, _this.interview) || other.interview == _this.interview)&&const DeepCollectionEquality().equals(other.trials, _this.trials)&&(identical(other.offer, _this.offer) || other.offer == _this.offer)&&(identical(other.financialAid, _this.financialAid) || other.financialAid == _this.financialAid)&&const DeepCollectionEquality().equals(other.history, _this.history));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Application;
-  return Object.hashAll([runtimeType,_this.id,_this.reference,_this.cycle,_this.round,_this.level,_this.status,_this.statusLabel,_this.tracker,_this.formStep,_this.submittedAt,_this.updatedAt,_this.documentsCleared,_this.interviewReleased,_this.trialReleased,_this.interviewRebook,_this.profile,_this.fullName,_this.cityName,_this.schoolName,const DeepCollectionEquality().hash(_this.guardians),const DeepCollectionEquality().hash(_this.siblings),const DeepCollectionEquality().hash(_this.results),const DeepCollectionEquality().hash(_this.subjects),const DeepCollectionEquality().hash(_this.activities),const DeepCollectionEquality().hash(_this.documents),_this.interview,const DeepCollectionEquality().hash(_this.trials),_this.offer,_this.financialAid,const DeepCollectionEquality().hash(_this.history)]);
+  return Object.hashAll([runtimeType,_this.id,_this.reference,_this.cycle,_this.round,_this.level,_this.status,_this.statusLabel,_this.tracker,_this.registration,_this.formStep,_this.submittedAt,_this.updatedAt,_this.documentsCleared,_this.interviewReleased,_this.trialReleased,_this.interviewRebook,_this.profile,_this.fullName,_this.cityName,_this.schoolName,const DeepCollectionEquality().hash(_this.guardians),const DeepCollectionEquality().hash(_this.siblings),const DeepCollectionEquality().hash(_this.results),const DeepCollectionEquality().hash(_this.subjects),const DeepCollectionEquality().hash(_this.activities),const DeepCollectionEquality().hash(_this.documents),_this.interview,const DeepCollectionEquality().hash(_this.trials),_this.offer,_this.financialAid,const DeepCollectionEquality().hash(_this.history)]);
 }
 
 @override
 String toString() {
   final _this = this as Application;
-  return 'Application(id: ${_this.id}, reference: ${_this.reference}, cycle: ${_this.cycle}, round: ${_this.round}, level: ${_this.level}, status: ${_this.status}, statusLabel: ${_this.statusLabel}, tracker: ${_this.tracker}, formStep: ${_this.formStep}, submittedAt: ${_this.submittedAt}, updatedAt: ${_this.updatedAt}, documentsCleared: ${_this.documentsCleared}, interviewReleased: ${_this.interviewReleased}, trialReleased: ${_this.trialReleased}, interviewRebook: ${_this.interviewRebook}, profile: ${_this.profile}, fullName: ${_this.fullName}, cityName: ${_this.cityName}, schoolName: ${_this.schoolName}, guardians: ${_this.guardians}, siblings: ${_this.siblings}, results: ${_this.results}, subjects: ${_this.subjects}, activities: ${_this.activities}, documents: ${_this.documents}, interview: ${_this.interview}, trials: ${_this.trials}, offer: ${_this.offer}, financialAid: ${_this.financialAid}, history: ${_this.history})';
+  return 'Application(id: ${_this.id}, reference: ${_this.reference}, cycle: ${_this.cycle}, round: ${_this.round}, level: ${_this.level}, status: ${_this.status}, statusLabel: ${_this.statusLabel}, tracker: ${_this.tracker}, registration: ${_this.registration}, formStep: ${_this.formStep}, submittedAt: ${_this.submittedAt}, updatedAt: ${_this.updatedAt}, documentsCleared: ${_this.documentsCleared}, interviewReleased: ${_this.interviewReleased}, trialReleased: ${_this.trialReleased}, interviewRebook: ${_this.interviewRebook}, profile: ${_this.profile}, fullName: ${_this.fullName}, cityName: ${_this.cityName}, schoolName: ${_this.schoolName}, guardians: ${_this.guardians}, siblings: ${_this.siblings}, results: ${_this.results}, subjects: ${_this.subjects}, activities: ${_this.activities}, documents: ${_this.documents}, interview: ${_this.interview}, trials: ${_this.trials}, offer: ${_this.offer}, financialAid: ${_this.financialAid}, history: ${_this.history})';
 }
 
 
@@ -1188,11 +1469,11 @@ abstract mixin class $ApplicationCopyWith<$Res>  {
   factory $ApplicationCopyWith(Application value, $Res Function(Application) _then) = _$ApplicationCopyWithImpl;
 @useResult
 $Res call({
- int id, String? reference, String cycle, String? round,@JsonKey(unknownEnumValue: Level.as_) Level level,@JsonKey(unknownEnumValue: AppStatus.unknown) AppStatus status,@JsonKey(name: 'status_label') String statusLabel, Tracker tracker,@JsonKey(name: 'form_step') int formStep,@JsonKey(name: 'submitted_at') String? submittedAt,@JsonKey(name: 'updated_at') String updatedAt,@JsonKey(name: 'documents_cleared') bool documentsCleared,@JsonKey(name: 'interview_released') bool interviewReleased,@JsonKey(name: 'trial_released') bool trialReleased,@JsonKey(name: 'interview_rebook') bool interviewRebook, ApplicantProfile profile,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'city_name') String cityName,@JsonKey(name: 'school_name') String schoolName, List<Guardian> guardians, List<Sibling> siblings, List<ResultRow> results, List<SubjectPick> subjects, List<ActivityRow> activities, List<DocSlot> documents, Interview? interview, List<Trial> trials, Offer? offer,@JsonKey(name: 'financial_aid') FinancialAid? financialAid, List<HistoryEntry> history
+ int id, String? reference, String cycle, String? round,@JsonKey(unknownEnumValue: Level.as_) Level level,@JsonKey(unknownEnumValue: AppStatus.unknown) AppStatus status,@JsonKey(name: 'status_label') String statusLabel, Tracker tracker, ApplicantRegistration? registration,@JsonKey(name: 'form_step') int formStep,@JsonKey(name: 'submitted_at') String? submittedAt,@JsonKey(name: 'updated_at') String updatedAt,@JsonKey(name: 'documents_cleared') bool documentsCleared,@JsonKey(name: 'interview_released') bool interviewReleased,@JsonKey(name: 'trial_released') bool trialReleased,@JsonKey(name: 'interview_rebook') bool interviewRebook, ApplicantProfile profile,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'city_name') String cityName,@JsonKey(name: 'school_name') String schoolName, List<Guardian> guardians, List<Sibling> siblings, List<ResultRow> results, List<SubjectPick> subjects, List<ActivityRow> activities, List<DocSlot> documents, Interview? interview, List<Trial> trials, Offer? offer,@JsonKey(name: 'financial_aid') FinancialAid? financialAid, List<HistoryEntry> history
 });
 
 
-$TrackerCopyWith<$Res> get tracker;$ApplicantProfileCopyWith<$Res> get profile;$InterviewCopyWith<$Res>? get interview;$OfferCopyWith<$Res>? get offer;$FinancialAidCopyWith<$Res>? get financialAid;
+$TrackerCopyWith<$Res> get tracker;$ApplicantRegistrationCopyWith<$Res>? get registration;$ApplicantProfileCopyWith<$Res> get profile;$InterviewCopyWith<$Res>? get interview;$OfferCopyWith<$Res>? get offer;$FinancialAidCopyWith<$Res>? get financialAid;
 
 }
 /// @nodoc
@@ -1205,7 +1486,7 @@ class _$ApplicationCopyWithImpl<$Res>
 
 /// Create a copy of Application
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? reference = freezed,Object? cycle = null,Object? round = freezed,Object? level = null,Object? status = null,Object? statusLabel = null,Object? tracker = null,Object? formStep = null,Object? submittedAt = freezed,Object? updatedAt = null,Object? documentsCleared = null,Object? interviewReleased = null,Object? trialReleased = null,Object? interviewRebook = null,Object? profile = null,Object? fullName = null,Object? cityName = null,Object? schoolName = null,Object? guardians = null,Object? siblings = null,Object? results = null,Object? subjects = null,Object? activities = null,Object? documents = null,Object? interview = freezed,Object? trials = null,Object? offer = freezed,Object? financialAid = freezed,Object? history = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? reference = freezed,Object? cycle = null,Object? round = freezed,Object? level = null,Object? status = null,Object? statusLabel = null,Object? tracker = null,Object? registration = freezed,Object? formStep = null,Object? submittedAt = freezed,Object? updatedAt = null,Object? documentsCleared = null,Object? interviewReleased = null,Object? trialReleased = null,Object? interviewRebook = null,Object? profile = null,Object? fullName = null,Object? cityName = null,Object? schoolName = null,Object? guardians = null,Object? siblings = null,Object? results = null,Object? subjects = null,Object? activities = null,Object? documents = null,Object? interview = freezed,Object? trials = null,Object? offer = freezed,Object? financialAid = freezed,Object? history = null,}) {
   return _then(Application(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,reference: freezed == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
@@ -1215,7 +1496,8 @@ as String?,level: null == level ? _self.level : level // ignore: cast_nullable_t
 as Level,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AppStatus,statusLabel: null == statusLabel ? _self.statusLabel : statusLabel // ignore: cast_nullable_to_non_nullable
 as String,tracker: null == tracker ? _self.tracker : tracker // ignore: cast_nullable_to_non_nullable
-as Tracker,formStep: null == formStep ? _self.formStep : formStep // ignore: cast_nullable_to_non_nullable
+as Tracker,registration: freezed == registration ? _self.registration : registration // ignore: cast_nullable_to_non_nullable
+as ApplicantRegistration?,formStep: null == formStep ? _self.formStep : formStep // ignore: cast_nullable_to_non_nullable
 as int,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String,documentsCleared: null == documentsCleared ? _self.documentsCleared : documentsCleared // ignore: cast_nullable_to_non_nullable
@@ -1248,6 +1530,18 @@ $TrackerCopyWith<$Res> get tracker {
   
   return $TrackerCopyWith<$Res>(_self.tracker, (value) {
     return _then(_self.copyWith(tracker: value));
+  });
+}/// Create a copy of Application
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ApplicantRegistrationCopyWith<$Res>? get registration {
+    if (_self.registration == null) {
+    return null;
+  }
+
+  return $ApplicantRegistrationCopyWith<$Res>(_self.registration!, (value) {
+    return _then(_self.copyWith(registration: value));
   });
 }/// Create a copy of Application
 /// with the given fields replaced by the non-null parameter values.
@@ -1376,10 +1670,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? reference,  String cycle,  String? round, @JsonKey(unknownEnumValue: Level.as_)  Level level, @JsonKey(unknownEnumValue: AppStatus.unknown)  AppStatus status, @JsonKey(name: 'status_label')  String statusLabel,  Tracker tracker, @JsonKey(name: 'form_step')  int formStep, @JsonKey(name: 'submitted_at')  String? submittedAt, @JsonKey(name: 'updated_at')  String updatedAt, @JsonKey(name: 'documents_cleared')  bool documentsCleared, @JsonKey(name: 'interview_released')  bool interviewReleased, @JsonKey(name: 'trial_released')  bool trialReleased, @JsonKey(name: 'interview_rebook')  bool interviewRebook,  ApplicantProfile profile, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'city_name')  String cityName, @JsonKey(name: 'school_name')  String schoolName,  List<Guardian> guardians,  List<Sibling> siblings,  List<ResultRow> results,  List<SubjectPick> subjects,  List<ActivityRow> activities,  List<DocSlot> documents,  Interview? interview,  List<Trial> trials,  Offer? offer, @JsonKey(name: 'financial_aid')  FinancialAid? financialAid,  List<HistoryEntry> history)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? reference,  String cycle,  String? round, @JsonKey(unknownEnumValue: Level.as_)  Level level, @JsonKey(unknownEnumValue: AppStatus.unknown)  AppStatus status, @JsonKey(name: 'status_label')  String statusLabel,  Tracker tracker,  ApplicantRegistration? registration, @JsonKey(name: 'form_step')  int formStep, @JsonKey(name: 'submitted_at')  String? submittedAt, @JsonKey(name: 'updated_at')  String updatedAt, @JsonKey(name: 'documents_cleared')  bool documentsCleared, @JsonKey(name: 'interview_released')  bool interviewReleased, @JsonKey(name: 'trial_released')  bool trialReleased, @JsonKey(name: 'interview_rebook')  bool interviewRebook,  ApplicantProfile profile, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'city_name')  String cityName, @JsonKey(name: 'school_name')  String schoolName,  List<Guardian> guardians,  List<Sibling> siblings,  List<ResultRow> results,  List<SubjectPick> subjects,  List<ActivityRow> activities,  List<DocSlot> documents,  Interview? interview,  List<Trial> trials,  Offer? offer, @JsonKey(name: 'financial_aid')  FinancialAid? financialAid,  List<HistoryEntry> history)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Application() when $default != null:
-return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_that.status,_that.statusLabel,_that.tracker,_that.formStep,_that.submittedAt,_that.updatedAt,_that.documentsCleared,_that.interviewReleased,_that.trialReleased,_that.interviewRebook,_that.profile,_that.fullName,_that.cityName,_that.schoolName,_that.guardians,_that.siblings,_that.results,_that.subjects,_that.activities,_that.documents,_that.interview,_that.trials,_that.offer,_that.financialAid,_that.history);case _:
+return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_that.status,_that.statusLabel,_that.tracker,_that.registration,_that.formStep,_that.submittedAt,_that.updatedAt,_that.documentsCleared,_that.interviewReleased,_that.trialReleased,_that.interviewRebook,_that.profile,_that.fullName,_that.cityName,_that.schoolName,_that.guardians,_that.siblings,_that.results,_that.subjects,_that.activities,_that.documents,_that.interview,_that.trials,_that.offer,_that.financialAid,_that.history);case _:
   return orElse();
 
 }
@@ -1397,10 +1691,10 @@ return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? reference,  String cycle,  String? round, @JsonKey(unknownEnumValue: Level.as_)  Level level, @JsonKey(unknownEnumValue: AppStatus.unknown)  AppStatus status, @JsonKey(name: 'status_label')  String statusLabel,  Tracker tracker, @JsonKey(name: 'form_step')  int formStep, @JsonKey(name: 'submitted_at')  String? submittedAt, @JsonKey(name: 'updated_at')  String updatedAt, @JsonKey(name: 'documents_cleared')  bool documentsCleared, @JsonKey(name: 'interview_released')  bool interviewReleased, @JsonKey(name: 'trial_released')  bool trialReleased, @JsonKey(name: 'interview_rebook')  bool interviewRebook,  ApplicantProfile profile, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'city_name')  String cityName, @JsonKey(name: 'school_name')  String schoolName,  List<Guardian> guardians,  List<Sibling> siblings,  List<ResultRow> results,  List<SubjectPick> subjects,  List<ActivityRow> activities,  List<DocSlot> documents,  Interview? interview,  List<Trial> trials,  Offer? offer, @JsonKey(name: 'financial_aid')  FinancialAid? financialAid,  List<HistoryEntry> history)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? reference,  String cycle,  String? round, @JsonKey(unknownEnumValue: Level.as_)  Level level, @JsonKey(unknownEnumValue: AppStatus.unknown)  AppStatus status, @JsonKey(name: 'status_label')  String statusLabel,  Tracker tracker,  ApplicantRegistration? registration, @JsonKey(name: 'form_step')  int formStep, @JsonKey(name: 'submitted_at')  String? submittedAt, @JsonKey(name: 'updated_at')  String updatedAt, @JsonKey(name: 'documents_cleared')  bool documentsCleared, @JsonKey(name: 'interview_released')  bool interviewReleased, @JsonKey(name: 'trial_released')  bool trialReleased, @JsonKey(name: 'interview_rebook')  bool interviewRebook,  ApplicantProfile profile, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'city_name')  String cityName, @JsonKey(name: 'school_name')  String schoolName,  List<Guardian> guardians,  List<Sibling> siblings,  List<ResultRow> results,  List<SubjectPick> subjects,  List<ActivityRow> activities,  List<DocSlot> documents,  Interview? interview,  List<Trial> trials,  Offer? offer, @JsonKey(name: 'financial_aid')  FinancialAid? financialAid,  List<HistoryEntry> history)  $default,) {final _that = this;
 switch (_that) {
 case _Application():
-return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_that.status,_that.statusLabel,_that.tracker,_that.formStep,_that.submittedAt,_that.updatedAt,_that.documentsCleared,_that.interviewReleased,_that.trialReleased,_that.interviewRebook,_that.profile,_that.fullName,_that.cityName,_that.schoolName,_that.guardians,_that.siblings,_that.results,_that.subjects,_that.activities,_that.documents,_that.interview,_that.trials,_that.offer,_that.financialAid,_that.history);case _:
+return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_that.status,_that.statusLabel,_that.tracker,_that.registration,_that.formStep,_that.submittedAt,_that.updatedAt,_that.documentsCleared,_that.interviewReleased,_that.trialReleased,_that.interviewRebook,_that.profile,_that.fullName,_that.cityName,_that.schoolName,_that.guardians,_that.siblings,_that.results,_that.subjects,_that.activities,_that.documents,_that.interview,_that.trials,_that.offer,_that.financialAid,_that.history);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1417,10 +1711,10 @@ return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? reference,  String cycle,  String? round, @JsonKey(unknownEnumValue: Level.as_)  Level level, @JsonKey(unknownEnumValue: AppStatus.unknown)  AppStatus status, @JsonKey(name: 'status_label')  String statusLabel,  Tracker tracker, @JsonKey(name: 'form_step')  int formStep, @JsonKey(name: 'submitted_at')  String? submittedAt, @JsonKey(name: 'updated_at')  String updatedAt, @JsonKey(name: 'documents_cleared')  bool documentsCleared, @JsonKey(name: 'interview_released')  bool interviewReleased, @JsonKey(name: 'trial_released')  bool trialReleased, @JsonKey(name: 'interview_rebook')  bool interviewRebook,  ApplicantProfile profile, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'city_name')  String cityName, @JsonKey(name: 'school_name')  String schoolName,  List<Guardian> guardians,  List<Sibling> siblings,  List<ResultRow> results,  List<SubjectPick> subjects,  List<ActivityRow> activities,  List<DocSlot> documents,  Interview? interview,  List<Trial> trials,  Offer? offer, @JsonKey(name: 'financial_aid')  FinancialAid? financialAid,  List<HistoryEntry> history)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? reference,  String cycle,  String? round, @JsonKey(unknownEnumValue: Level.as_)  Level level, @JsonKey(unknownEnumValue: AppStatus.unknown)  AppStatus status, @JsonKey(name: 'status_label')  String statusLabel,  Tracker tracker,  ApplicantRegistration? registration, @JsonKey(name: 'form_step')  int formStep, @JsonKey(name: 'submitted_at')  String? submittedAt, @JsonKey(name: 'updated_at')  String updatedAt, @JsonKey(name: 'documents_cleared')  bool documentsCleared, @JsonKey(name: 'interview_released')  bool interviewReleased, @JsonKey(name: 'trial_released')  bool trialReleased, @JsonKey(name: 'interview_rebook')  bool interviewRebook,  ApplicantProfile profile, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'city_name')  String cityName, @JsonKey(name: 'school_name')  String schoolName,  List<Guardian> guardians,  List<Sibling> siblings,  List<ResultRow> results,  List<SubjectPick> subjects,  List<ActivityRow> activities,  List<DocSlot> documents,  Interview? interview,  List<Trial> trials,  Offer? offer, @JsonKey(name: 'financial_aid')  FinancialAid? financialAid,  List<HistoryEntry> history)?  $default,) {final _that = this;
 switch (_that) {
 case _Application() when $default != null:
-return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_that.status,_that.statusLabel,_that.tracker,_that.formStep,_that.submittedAt,_that.updatedAt,_that.documentsCleared,_that.interviewReleased,_that.trialReleased,_that.interviewRebook,_that.profile,_that.fullName,_that.cityName,_that.schoolName,_that.guardians,_that.siblings,_that.results,_that.subjects,_that.activities,_that.documents,_that.interview,_that.trials,_that.offer,_that.financialAid,_that.history);case _:
+return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_that.status,_that.statusLabel,_that.tracker,_that.registration,_that.formStep,_that.submittedAt,_that.updatedAt,_that.documentsCleared,_that.interviewReleased,_that.trialReleased,_that.interviewRebook,_that.profile,_that.fullName,_that.cityName,_that.schoolName,_that.guardians,_that.siblings,_that.results,_that.subjects,_that.activities,_that.documents,_that.interview,_that.trials,_that.offer,_that.financialAid,_that.history);case _:
   return null;
 
 }
@@ -1432,7 +1726,7 @@ return $default(_that.id,_that.reference,_that.cycle,_that.round,_that.level,_th
 @JsonSerializable()
 
 class _Application extends Application {
-  const _Application({required this.id, this.reference, this.cycle = '', this.round, @JsonKey(unknownEnumValue: Level.as_) this.level = Level.as_, @JsonKey(unknownEnumValue: AppStatus.unknown) this.status = AppStatus.draft, @JsonKey(name: 'status_label') this.statusLabel = '', this.tracker = const Tracker(), @JsonKey(name: 'form_step') this.formStep = 1, @JsonKey(name: 'submitted_at') this.submittedAt, @JsonKey(name: 'updated_at') this.updatedAt = '', @JsonKey(name: 'documents_cleared') this.documentsCleared = false, @JsonKey(name: 'interview_released') this.interviewReleased = false, @JsonKey(name: 'trial_released') this.trialReleased = false, @JsonKey(name: 'interview_rebook') this.interviewRebook = false, this.profile = const ApplicantProfile(), @JsonKey(name: 'full_name') this.fullName = '', @JsonKey(name: 'city_name') this.cityName = '', @JsonKey(name: 'school_name') this.schoolName = '',  List<Guardian> guardians = const <Guardian>[],  List<Sibling> siblings = const <Sibling>[],  List<ResultRow> results = const <ResultRow>[],  List<SubjectPick> subjects = const <SubjectPick>[],  List<ActivityRow> activities = const <ActivityRow>[],  List<DocSlot> documents = const <DocSlot>[], this.interview,  List<Trial> trials = const <Trial>[], this.offer, @JsonKey(name: 'financial_aid') this.financialAid,  List<HistoryEntry> history = const <HistoryEntry>[]}): _guardians = guardians,_siblings = siblings,_results = results,_subjects = subjects,_activities = activities,_documents = documents,_trials = trials,_history = history,super._();
+  const _Application({required this.id, this.reference, this.cycle = '', this.round, @JsonKey(unknownEnumValue: Level.as_) this.level = Level.as_, @JsonKey(unknownEnumValue: AppStatus.unknown) this.status = AppStatus.draft, @JsonKey(name: 'status_label') this.statusLabel = '', this.tracker = const Tracker(), this.registration, @JsonKey(name: 'form_step') this.formStep = 1, @JsonKey(name: 'submitted_at') this.submittedAt, @JsonKey(name: 'updated_at') this.updatedAt = '', @JsonKey(name: 'documents_cleared') this.documentsCleared = false, @JsonKey(name: 'interview_released') this.interviewReleased = false, @JsonKey(name: 'trial_released') this.trialReleased = false, @JsonKey(name: 'interview_rebook') this.interviewRebook = false, this.profile = const ApplicantProfile(), @JsonKey(name: 'full_name') this.fullName = '', @JsonKey(name: 'city_name') this.cityName = '', @JsonKey(name: 'school_name') this.schoolName = '',  List<Guardian> guardians = const <Guardian>[],  List<Sibling> siblings = const <Sibling>[],  List<ResultRow> results = const <ResultRow>[],  List<SubjectPick> subjects = const <SubjectPick>[],  List<ActivityRow> activities = const <ActivityRow>[],  List<DocSlot> documents = const <DocSlot>[], this.interview,  List<Trial> trials = const <Trial>[], this.offer, @JsonKey(name: 'financial_aid') this.financialAid,  List<HistoryEntry> history = const <HistoryEntry>[]}): _guardians = guardians,_siblings = siblings,_results = results,_subjects = subjects,_activities = activities,_documents = documents,_trials = trials,_history = history,super._();
   factory _Application.fromJson(Map<String, dynamic> json) => _$ApplicationFromJson(json);
 
 @override final  int id;
@@ -1443,6 +1737,7 @@ class _Application extends Application {
 @override@JsonKey(unknownEnumValue: AppStatus.unknown) final  AppStatus status;
 @override@JsonKey(name: 'status_label') final  String statusLabel;
 @override@JsonKey() final  Tracker tracker;
+@override final  ApplicantRegistration? registration;
 @override@JsonKey(name: 'form_step') final  int formStep;
 @override@JsonKey(name: 'submitted_at') final  String? submittedAt;
 @override@JsonKey(name: 'updated_at') final  String updatedAt;
@@ -1527,18 +1822,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Application&&(identical(other.id, id) || other.id == id)&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.cycle, cycle) || other.cycle == cycle)&&(identical(other.round, round) || other.round == round)&&(identical(other.level, level) || other.level == level)&&(identical(other.status, status) || other.status == status)&&(identical(other.statusLabel, statusLabel) || other.statusLabel == statusLabel)&&(identical(other.tracker, tracker) || other.tracker == tracker)&&(identical(other.formStep, formStep) || other.formStep == formStep)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.documentsCleared, documentsCleared) || other.documentsCleared == documentsCleared)&&(identical(other.interviewReleased, interviewReleased) || other.interviewReleased == interviewReleased)&&(identical(other.trialReleased, trialReleased) || other.trialReleased == trialReleased)&&(identical(other.interviewRebook, interviewRebook) || other.interviewRebook == interviewRebook)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.cityName, cityName) || other.cityName == cityName)&&(identical(other.schoolName, schoolName) || other.schoolName == schoolName)&&const DeepCollectionEquality().equals(other.guardians, _guardians)&&const DeepCollectionEquality().equals(other.siblings, _siblings)&&const DeepCollectionEquality().equals(other.results, _results)&&const DeepCollectionEquality().equals(other.subjects, _subjects)&&const DeepCollectionEquality().equals(other.activities, _activities)&&const DeepCollectionEquality().equals(other.documents, _documents)&&(identical(other.interview, interview) || other.interview == interview)&&const DeepCollectionEquality().equals(other.trials, _trials)&&(identical(other.offer, offer) || other.offer == offer)&&(identical(other.financialAid, financialAid) || other.financialAid == financialAid)&&const DeepCollectionEquality().equals(other.history, _history));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Application&&(identical(other.id, id) || other.id == id)&&(identical(other.reference, reference) || other.reference == reference)&&(identical(other.cycle, cycle) || other.cycle == cycle)&&(identical(other.round, round) || other.round == round)&&(identical(other.level, level) || other.level == level)&&(identical(other.status, status) || other.status == status)&&(identical(other.statusLabel, statusLabel) || other.statusLabel == statusLabel)&&(identical(other.tracker, tracker) || other.tracker == tracker)&&(identical(other.registration, registration) || other.registration == registration)&&(identical(other.formStep, formStep) || other.formStep == formStep)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.documentsCleared, documentsCleared) || other.documentsCleared == documentsCleared)&&(identical(other.interviewReleased, interviewReleased) || other.interviewReleased == interviewReleased)&&(identical(other.trialReleased, trialReleased) || other.trialReleased == trialReleased)&&(identical(other.interviewRebook, interviewRebook) || other.interviewRebook == interviewRebook)&&(identical(other.profile, profile) || other.profile == profile)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.cityName, cityName) || other.cityName == cityName)&&(identical(other.schoolName, schoolName) || other.schoolName == schoolName)&&const DeepCollectionEquality().equals(other.guardians, _guardians)&&const DeepCollectionEquality().equals(other.siblings, _siblings)&&const DeepCollectionEquality().equals(other.results, _results)&&const DeepCollectionEquality().equals(other.subjects, _subjects)&&const DeepCollectionEquality().equals(other.activities, _activities)&&const DeepCollectionEquality().equals(other.documents, _documents)&&(identical(other.interview, interview) || other.interview == interview)&&const DeepCollectionEquality().equals(other.trials, _trials)&&(identical(other.offer, offer) || other.offer == offer)&&(identical(other.financialAid, financialAid) || other.financialAid == financialAid)&&const DeepCollectionEquality().equals(other.history, _history));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,reference,cycle,round,level,status,statusLabel,tracker,formStep,submittedAt,updatedAt,documentsCleared,interviewReleased,trialReleased,interviewRebook,profile,fullName,cityName,schoolName,const DeepCollectionEquality().hash(_guardians),const DeepCollectionEquality().hash(_siblings),const DeepCollectionEquality().hash(_results),const DeepCollectionEquality().hash(_subjects),const DeepCollectionEquality().hash(_activities),const DeepCollectionEquality().hash(_documents),interview,const DeepCollectionEquality().hash(_trials),offer,financialAid,const DeepCollectionEquality().hash(_history)]);
+    return Object.hashAll([runtimeType,id,reference,cycle,round,level,status,statusLabel,tracker,registration,formStep,submittedAt,updatedAt,documentsCleared,interviewReleased,trialReleased,interviewRebook,profile,fullName,cityName,schoolName,const DeepCollectionEquality().hash(_guardians),const DeepCollectionEquality().hash(_siblings),const DeepCollectionEquality().hash(_results),const DeepCollectionEquality().hash(_subjects),const DeepCollectionEquality().hash(_activities),const DeepCollectionEquality().hash(_documents),interview,const DeepCollectionEquality().hash(_trials),offer,financialAid,const DeepCollectionEquality().hash(_history)]);
 }
 
 @override
 String toString() {
-    return 'Application(id: $id, reference: $reference, cycle: $cycle, round: $round, level: $level, status: $status, statusLabel: $statusLabel, tracker: $tracker, formStep: $formStep, submittedAt: $submittedAt, updatedAt: $updatedAt, documentsCleared: $documentsCleared, interviewReleased: $interviewReleased, trialReleased: $trialReleased, interviewRebook: $interviewRebook, profile: $profile, fullName: $fullName, cityName: $cityName, schoolName: $schoolName, guardians: $guardians, siblings: $siblings, results: $results, subjects: $subjects, activities: $activities, documents: $documents, interview: $interview, trials: $trials, offer: $offer, financialAid: $financialAid, history: $history)';
+    return 'Application(id: $id, reference: $reference, cycle: $cycle, round: $round, level: $level, status: $status, statusLabel: $statusLabel, tracker: $tracker, registration: $registration, formStep: $formStep, submittedAt: $submittedAt, updatedAt: $updatedAt, documentsCleared: $documentsCleared, interviewReleased: $interviewReleased, trialReleased: $trialReleased, interviewRebook: $interviewRebook, profile: $profile, fullName: $fullName, cityName: $cityName, schoolName: $schoolName, guardians: $guardians, siblings: $siblings, results: $results, subjects: $subjects, activities: $activities, documents: $documents, interview: $interview, trials: $trials, offer: $offer, financialAid: $financialAid, history: $history)';
 }
 
 
@@ -1549,11 +1844,11 @@ abstract mixin class _$ApplicationCopyWith<$Res> implements $ApplicationCopyWith
   factory _$ApplicationCopyWith(_Application value, $Res Function(_Application) _then) = __$ApplicationCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String? reference, String cycle, String? round,@JsonKey(unknownEnumValue: Level.as_) Level level,@JsonKey(unknownEnumValue: AppStatus.unknown) AppStatus status,@JsonKey(name: 'status_label') String statusLabel, Tracker tracker,@JsonKey(name: 'form_step') int formStep,@JsonKey(name: 'submitted_at') String? submittedAt,@JsonKey(name: 'updated_at') String updatedAt,@JsonKey(name: 'documents_cleared') bool documentsCleared,@JsonKey(name: 'interview_released') bool interviewReleased,@JsonKey(name: 'trial_released') bool trialReleased,@JsonKey(name: 'interview_rebook') bool interviewRebook, ApplicantProfile profile,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'city_name') String cityName,@JsonKey(name: 'school_name') String schoolName, List<Guardian> guardians, List<Sibling> siblings, List<ResultRow> results, List<SubjectPick> subjects, List<ActivityRow> activities, List<DocSlot> documents, Interview? interview, List<Trial> trials, Offer? offer,@JsonKey(name: 'financial_aid') FinancialAid? financialAid, List<HistoryEntry> history
+ int id, String? reference, String cycle, String? round,@JsonKey(unknownEnumValue: Level.as_) Level level,@JsonKey(unknownEnumValue: AppStatus.unknown) AppStatus status,@JsonKey(name: 'status_label') String statusLabel, Tracker tracker, ApplicantRegistration? registration,@JsonKey(name: 'form_step') int formStep,@JsonKey(name: 'submitted_at') String? submittedAt,@JsonKey(name: 'updated_at') String updatedAt,@JsonKey(name: 'documents_cleared') bool documentsCleared,@JsonKey(name: 'interview_released') bool interviewReleased,@JsonKey(name: 'trial_released') bool trialReleased,@JsonKey(name: 'interview_rebook') bool interviewRebook, ApplicantProfile profile,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'city_name') String cityName,@JsonKey(name: 'school_name') String schoolName, List<Guardian> guardians, List<Sibling> siblings, List<ResultRow> results, List<SubjectPick> subjects, List<ActivityRow> activities, List<DocSlot> documents, Interview? interview, List<Trial> trials, Offer? offer,@JsonKey(name: 'financial_aid') FinancialAid? financialAid, List<HistoryEntry> history
 });
 
 
-@override $TrackerCopyWith<$Res> get tracker;@override $ApplicantProfileCopyWith<$Res> get profile;@override $InterviewCopyWith<$Res>? get interview;@override $OfferCopyWith<$Res>? get offer;@override $FinancialAidCopyWith<$Res>? get financialAid;
+@override $TrackerCopyWith<$Res> get tracker;@override $ApplicantRegistrationCopyWith<$Res>? get registration;@override $ApplicantProfileCopyWith<$Res> get profile;@override $InterviewCopyWith<$Res>? get interview;@override $OfferCopyWith<$Res>? get offer;@override $FinancialAidCopyWith<$Res>? get financialAid;
 
 }
 /// @nodoc
@@ -1566,7 +1861,7 @@ class __$ApplicationCopyWithImpl<$Res>
 
 /// Create a copy of Application
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? reference = freezed,Object? cycle = null,Object? round = freezed,Object? level = null,Object? status = null,Object? statusLabel = null,Object? tracker = null,Object? formStep = null,Object? submittedAt = freezed,Object? updatedAt = null,Object? documentsCleared = null,Object? interviewReleased = null,Object? trialReleased = null,Object? interviewRebook = null,Object? profile = null,Object? fullName = null,Object? cityName = null,Object? schoolName = null,Object? guardians = null,Object? siblings = null,Object? results = null,Object? subjects = null,Object? activities = null,Object? documents = null,Object? interview = freezed,Object? trials = null,Object? offer = freezed,Object? financialAid = freezed,Object? history = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? reference = freezed,Object? cycle = null,Object? round = freezed,Object? level = null,Object? status = null,Object? statusLabel = null,Object? tracker = null,Object? registration = freezed,Object? formStep = null,Object? submittedAt = freezed,Object? updatedAt = null,Object? documentsCleared = null,Object? interviewReleased = null,Object? trialReleased = null,Object? interviewRebook = null,Object? profile = null,Object? fullName = null,Object? cityName = null,Object? schoolName = null,Object? guardians = null,Object? siblings = null,Object? results = null,Object? subjects = null,Object? activities = null,Object? documents = null,Object? interview = freezed,Object? trials = null,Object? offer = freezed,Object? financialAid = freezed,Object? history = null,}) {
   return _then(_Application(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,reference: freezed == reference ? _self.reference : reference // ignore: cast_nullable_to_non_nullable
@@ -1576,7 +1871,8 @@ as String?,level: null == level ? _self.level : level // ignore: cast_nullable_t
 as Level,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as AppStatus,statusLabel: null == statusLabel ? _self.statusLabel : statusLabel // ignore: cast_nullable_to_non_nullable
 as String,tracker: null == tracker ? _self.tracker : tracker // ignore: cast_nullable_to_non_nullable
-as Tracker,formStep: null == formStep ? _self.formStep : formStep // ignore: cast_nullable_to_non_nullable
+as Tracker,registration: freezed == registration ? _self.registration : registration // ignore: cast_nullable_to_non_nullable
+as ApplicantRegistration?,formStep: null == formStep ? _self.formStep : formStep // ignore: cast_nullable_to_non_nullable
 as int,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as String,documentsCleared: null == documentsCleared ? _self.documentsCleared : documentsCleared // ignore: cast_nullable_to_non_nullable
@@ -1610,6 +1906,18 @@ $TrackerCopyWith<$Res> get tracker {
   
   return $TrackerCopyWith<$Res>(_self.tracker, (value) {
     return _then(_self.copyWith(tracker: value));
+  });
+}/// Create a copy of Application
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ApplicantRegistrationCopyWith<$Res>? get registration {
+    if (_self.registration == null) {
+    return null;
+  }
+
+  return $ApplicantRegistrationCopyWith<$Res>(_self.registration!, (value) {
+    return _then(_self.copyWith(registration: value));
   });
 }/// Create a copy of Application
 /// with the given fields replaced by the non-null parameter values.

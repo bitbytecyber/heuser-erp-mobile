@@ -1,0 +1,452 @@
+{
+ "version": "0:ad70a1d724581c87445b73a8c72e0ea1bd9d5dc6",
+ "is_superuser": false,
+ "roles": [
+  {
+   "slug": "admission_manager",
+   "name": "Admission Manager (AM)",
+   "campus_id": 1,
+   "portal": "admin"
+  }
+ ],
+ "portals": {
+  "default_portal_code": "admin",
+  "routes": [
+   {
+    "portal_code": "admin",
+    "portal_label": "Staff & Admin",
+    "default_route": "/dashboard",
+    "role_slug": "admission_manager"
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "key": "academic_department.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_application.enroll",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_application.reject_propose",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_application.review",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_application.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_interview.conduct",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_interview.reopen",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_interview.view_all",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_offer.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_offer.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_payment.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_setup.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_setup.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_slot.book",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "adm_slot.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_hold.place",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "campus.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "exemption.issue",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "notification.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "notification_preference.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_type.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "reg_student.view",
+   "campus_ids": [
+    1
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "action": "read",
+   "subject": "AcademicDepartment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "enroll",
+   "subject": "AdmApplication",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "reject_propose",
+   "subject": "AdmApplication",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "review",
+   "subject": "AdmApplication",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AdmApplication",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "conduct",
+   "subject": "AdmInterview",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "reopen",
+   "subject": "AdmInterview",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "view_all",
+   "subject": "AdmInterview",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AdmOffer",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AdmOffer",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AdmPayment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AdmSetup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AdmSetup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "book",
+   "subject": "AdmSlot",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AdmSlot",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "place",
+   "subject": "AttHold",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Campus",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Course",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "issue",
+   "subject": "Exemption",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Notification",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "NotificationPreference",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Program",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "ProgramType",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "RegStudent",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

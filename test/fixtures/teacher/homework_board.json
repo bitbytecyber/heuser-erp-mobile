@@ -1,0 +1,132 @@
+{
+ "groups": [
+  {
+   "id": 319,
+   "name": "A2 PHY \u2013 Abdul Ghani Noor",
+   "subject": "Physics",
+   "code": "PHY",
+   "level": "A2 Level",
+   "kind": "course",
+   "teacher": "Abdul Ghani Noor",
+   "students": 71,
+   "can_set": true
+  },
+  {
+   "id": 359,
+   "name": "A2 PHY \u2013 Abdul Ghani Noor \u00b7 G1",
+   "subject": "Physics",
+   "code": "PHY",
+   "level": "A2 Level",
+   "kind": "teaching",
+   "teacher": "Abdul Ghani Noor",
+   "students": 71,
+   "can_set": true
+  },
+  {
+   "id": 318,
+   "name": "AS PHY \u2013 Abdul Ghani Noor",
+   "subject": "Physics",
+   "code": "PHY",
+   "level": "AS Level",
+   "kind": "course",
+   "teacher": "Abdul Ghani Noor",
+   "students": 61,
+   "can_set": true
+  },
+  {
+   "id": 398,
+   "name": "AS PHY \u2013 Abdul Ghani Noor \u00b7 G1",
+   "subject": "Physics",
+   "code": "PHY",
+   "level": "AS Level",
+   "kind": "teaching",
+   "teacher": "Abdul Ghani Noor",
+   "students": 61,
+   "can_set": true
+  }
+ ],
+ "homework": [
+  {
+   "id": "f051b9b9-eeae-4d81-b651-af903d35baec",
+   "group": 318,
+   "group_name": "AS PHY \u2013 Abdul Ghani Noor",
+   "subject": "Physics",
+   "code": "PHY",
+   "title": "Physics: chapter review",
+   "description": "Answer the end-of-chapter questions 1\u201310. Show your working.",
+   "assignment_type": "homework",
+   "assigned_date": "2026-12-01",
+   "due_date": "2026-12-04T18:59:00+00:00",
+   "max_marks": 20,
+   "set_by": "Abdul Ghani Noor",
+   "attachments": [],
+   "students": 61,
+   "handed_in": 0,
+   "graded": 0
+  },
+  {
+   "id": "879e17a8-aacd-4a0d-b0f3-cb29a3accde7",
+   "group": 319,
+   "group_name": "A2 PHY \u2013 Abdul Ghani Noor",
+   "subject": "Physics",
+   "code": "PHY",
+   "title": "Physics: chapter review",
+   "description": "Answer the end-of-chapter questions 1\u201310. Show your working.",
+   "assignment_type": "homework",
+   "assigned_date": "2026-12-01",
+   "due_date": "2026-12-04T18:59:00+00:00",
+   "max_marks": 20,
+   "set_by": "Abdul Ghani Noor",
+   "attachments": [],
+   "students": 71,
+   "handed_in": 0,
+   "graded": 0
+  },
+  {
+   "id": "9439ac69-bb03-4dde-a4f9-7ee3c1a100b8",
+   "group": 318,
+   "group_name": "AS PHY \u2013 Abdul Ghani Noor",
+   "subject": "Physics",
+   "code": "PHY",
+   "title": "Physics: worksheet 3",
+   "description": "Questions 1\u20138 from the worksheet handed out in class.",
+   "assignment_type": "homework",
+   "assigned_date": "2026-11-20",
+   "due_date": "2026-11-26T18:59:00+00:00",
+   "max_marks": 20,
+   "set_by": "Abdul Ghani Noor",
+   "attachments": [],
+   "students": 61,
+   "handed_in": 42,
+   "graded": 14
+  },
+  {
+   "id": "6b6fdb0a-0fe0-431b-9654-64638dea33a6",
+   "group": 319,
+   "group_name": "A2 PHY \u2013 Abdul Ghani Noor",
+   "subject": "Physics",
+   "code": "PHY",
+   "title": "Physics: worksheet 3",
+   "description": "Questions 1\u20138 from the worksheet handed out in class.",
+   "assignment_type": "homework",
+   "assigned_date": "2026-11-20",
+   "due_date": "2026-11-26T18:59:00+00:00",
+   "max_marks": 20,
+   "set_by": "Abdul Ghani Noor",
+   "attachments": [],
+   "students": 71,
+   "handed_in": 56,
+   "graded": 18
+  }
+ ],
+ "types": [
+  {
+   "value": "assignment",
+   "label": "Assignment"
+  },
+  {
+   "value": "homework",
+   "label": "Homework/Classwork"
+  }
+ ]
+}
