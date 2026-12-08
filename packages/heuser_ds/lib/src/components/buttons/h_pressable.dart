@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:heuser_ds/src/foundation/h_haptics.dart';
-import 'package:heuser_ds/src/theme/h_theme.dart';
+import 'package:heuser_ds/src/foundation/h_spring.dart';
 import 'package:heuser_ds/src/tokens/h_motion.dart';
 
 /// Interaction state exposed to [HPressable.builder].
@@ -102,7 +102,6 @@ class _HPressableState extends State<HPressable> {
 
   @override
   Widget build(BuildContext context) {
-    final motion = context.h.motion;
     final state = HPressState(
       pressed: _pressed && _enabled,
       hovered: _hovered && _enabled,
@@ -135,10 +134,21 @@ class _HPressableState extends State<HPressable> {
           onTapCancel: _enabled ? () => _set(() => _pressed = false) : null,
           onTap: _enabled ? _activate : null,
           onLongPress: _enabled ? widget.onLongPress : null,
-          child: AnimatedScale(
-            scale: state.pressed ? widget.pressedScale : 1,
-            duration: motion.of(motion.fast),
-            curve: HMotion.easeOut,
+          // Interruptible spring: a quick tap dips and springs back with a
+          // hint of overshoot; a held press settles; releasing mid-dip keeps
+          // the current velocity.
+          child: HSpringBuilder(
+            value: state.pressed ? 1 : 0,
+            spring: state.pressed ? HSprings.snappy : HSprings.bouncy,
+            builder: (context, t, child) => widget.pressedScale == 1
+                ? child!
+                : Transform.scale(
+                    scale: 1 - (1 - widget.pressedScale) * t,
+                    child: Opacity(
+                      opacity: (1 - 0.12 * t).clamp(0.0, 1.0),
+                      child: child,
+                    ),
+                  ),
             child: widget.excludeChildSemantics
                 ? ExcludeSemantics(child: widget.builder(context, state))
                 : widget.builder(context, state),

@@ -77,6 +77,14 @@ class _NavDemoState extends State<_NavDemo> {
   );
 }
 
+@wb.UseCase(
+  name: 'Large content (long-press, capped labels)',
+  type: HNavLargeContent,
+)
+Widget navLargeContent(BuildContext context) => const Center(
+  child: HNavLargeContent(icon: HIcons.calendar, label: 'Timetable'),
+);
+
 @wb.UseCase(name: 'App bar', type: HAppBar)
 Widget appBar(BuildContext context) => Column(
   children: [
@@ -89,3 +97,36 @@ Widget appBar(BuildContext context) => Column(
     ),
   ],
 );
+
+@wb.UseCase(name: 'Context switch', type: HContextSwitch)
+Widget contextSwitch(BuildContext context) {
+  final title = context.knobs.string(
+    label: 'Title',
+    initialValue: 'Minahil Rizvi',
+  );
+  final caption = context.knobs.string(
+    label: 'Caption',
+    initialValue: 'AS Level · 2026-27',
+  );
+  final switchable = context.knobs.boolean(
+    label: 'Can switch',
+    initialValue: true,
+  );
+  final band = context.knobs.boolean(label: 'On the band');
+  final sw = HContextSwitch(
+    title: title,
+    caption: caption,
+    avatarName: title,
+    tone: band ? HContextSwitchTone.band : HContextSwitchTone.surface,
+    semanticsHint: 'Switch child',
+    onPressed: switchable ? () {} : null,
+  );
+  return _page(
+    band
+        ? ColoredBox(
+            color: context.h.colors.brandFill,
+            child: Padding(padding: HSpace.page, child: sw),
+          )
+        : sw,
+  );
+}

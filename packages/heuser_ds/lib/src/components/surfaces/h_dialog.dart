@@ -1,10 +1,9 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:heuser_ds/src/components/buttons/h_button.dart';
 import 'package:heuser_ds/src/foundation/h_icon.dart';
 import 'package:heuser_ds/src/foundation/h_text.dart';
 import 'package:heuser_ds/src/theme/h_theme.dart';
 import 'package:heuser_ds/src/theme/h_theme_data.dart';
-import 'package:heuser_ds/src/tokens/h_motion.dart';
 import 'package:heuser_ds/src/tokens/h_radius.dart';
 import 'package:heuser_ds/src/tokens/h_spacing.dart';
 
@@ -40,35 +39,27 @@ class HDialog extends StatelessWidget {
   /// Buttons, stacked vertically (primary first).
   final List<Widget> actions;
 
-  /// Presents [builder] with a scale-fade transition over the overlay barrier.
+  /// Presents [builder] with the iOS alert motion (scales down from 1.1 while
+  /// fading in) over the theme's overlay barrier.
   static Future<T?> show<T>(
     BuildContext context, {
     required WidgetBuilder builder,
     bool barrierDismissible = true,
   }) {
     final h = context.h;
-    return showGeneralDialog<T>(
-      context: context,
-      barrierDismissible: barrierDismissible,
-      barrierLabel: 'Dismiss',
-      barrierColor: h.colors.overlay,
-      transitionDuration: h.motion.of(h.motion.standard),
-      transitionBuilder: (ctx, anim, _, child) {
-        final curved = CurvedAnimation(parent: anim, curve: HMotion.enter);
-        return FadeTransition(
-          opacity: curved,
-          child: ScaleTransition(
-            scale: Tween<double>(begin: 0.94, end: 1).animate(curved),
-            child: child,
-          ),
-        );
-      },
-      pageBuilder: (ctx, _, _) => _Scoped(
-        h: h,
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(HSpace.x6),
-            child: Builder(builder: builder),
+    return Navigator.of(context, rootNavigator: true).push<T>(
+      _HDialogRoute<T>(
+        context: context,
+        barrierDismissible: barrierDismissible,
+        barrierColor: h.colors.overlay,
+        reduceMotion: !h.motion.enabled,
+        builder: (ctx) => _Scoped(
+          h: h,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(HSpace.x6),
+              child: Builder(builder: builder),
+            ),
           ),
         ),
       ),
@@ -179,6 +170,22 @@ class HDialog extends StatelessWidget {
       ),
     );
   }
+}
+
+class _HDialogRoute<T> extends CupertinoDialogRoute<T> {
+  _HDialogRoute({
+    required super.builder,
+    required super.context,
+    required super.barrierDismissible,
+    required super.barrierColor,
+    required this.reduceMotion,
+  }) : super(barrierLabel: 'Dismiss');
+
+  final bool reduceMotion;
+
+  @override
+  Duration get transitionDuration =>
+      reduceMotion ? Duration.zero : super.transitionDuration;
 }
 
 class _Scoped extends StatelessWidget {

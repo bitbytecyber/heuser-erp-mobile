@@ -100,6 +100,9 @@ class HSelect<T> extends StatelessWidget {
   }
 
   Future<void> _open(BuildContext context) async {
+    // A picker closes the keyboard, as on iOS: otherwise the sheet opens
+    // over a keyboard that then slides away under the finger.
+    FocusManager.instance.primaryFocus?.unfocus();
     final picked = await HBottomSheet.show<T>(
       context,
       builder: (ctx) => _OptionsSheet<T>(
@@ -142,7 +145,6 @@ class HSelect<T> extends StatelessWidget {
           tone: selected == null || !active
               ? HTextTone.tertiary
               : HTextTone.primary,
-          maxLines: 1,
         ),
       ),
     );

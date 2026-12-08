@@ -100,7 +100,16 @@ class HStatusPill extends StatelessWidget {
               HIcon(icon!, size: HIconSize.sm, color: fg),
               HSpace.hgap1,
             ],
-            HText(label, style: HTextStyle.labelMd, color: fg, maxLines: 1),
+            // Flexible: a label longer than the space ellipsises instead of
+            // overflowing the row.
+            Flexible(
+              child: HText(
+                label,
+                style: HTextStyle.labelMd,
+                color: fg,
+                maxLines: 1,
+              ),
+            ),
           ],
         ),
       ),

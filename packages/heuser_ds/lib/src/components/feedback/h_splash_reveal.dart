@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:heuser_ds/src/theme/h_theme.dart';
 import 'package:heuser_ds/src/tokens/h_motion.dart';
 
 /// The hand-off from the native launch screen: the white mark on the
-/// launch navy covers [child] until [ready], then the logo lifts and fades
-/// and the navy dissolves into the app (under 1 s).
+/// launch maroon covers [child] until [ready], then the logo lifts and fades
+/// and the maroon dissolves into the app (under 1 s).
 ///
-/// The launch navy is fixed brand identity, not a theme role: it must match
-/// the native splash (`flutter_native_splash.yaml`) whatever preset is on.
+/// The launch colour is fixed brand identity, not a theme role: it must
+/// match the native splash (`flutter_native_splash.yaml`) whatever preset is
+/// on, so it follows the device's brightness (as the native splash does),
+/// not the app's. Navy is not a brand surface and never shows here.
 /// With [play] false (warm start) or reduced motion it gets out of the way
 /// at once. Decorative: excluded from semantics.
 class HSplashReveal extends StatefulWidget {
@@ -20,8 +22,15 @@ class HSplashReveal extends StatefulWidget {
     super.key,
   });
 
-  /// The native launch-screen colour.
-  static const Color launchColor = Color(0xFF000F1D);
+  /// The native launch-screen colour (Heuser maroon, `kHeuserPrimary`).
+  static const Color launchColor = Color(0xFF881A21);
+
+  /// The native launch-screen colour at night (the dark band fill).
+  static const Color launchColorDark = Color(0xFF74161C);
+
+  /// The launch colour for the device's [brightness].
+  static Color launchColorFor(Brightness brightness) =>
+      brightness == Brightness.dark ? launchColorDark : launchColor;
 
   /// Size of the mark, matching the native splash (320 x 530 px at 4x, and
   /// the same mark inside Android 12's 288 dp icon).
@@ -123,7 +132,10 @@ class _HSplashRevealState extends State<HSplashReveal>
             child: FadeTransition(
               opacity: _backdrop,
               child: ColoredBox(
-                color: HSplashReveal.launchColor,
+                color: HSplashReveal.launchColorFor(
+                  MediaQuery.maybePlatformBrightnessOf(context) ??
+                      Brightness.light,
+                ),
                 child: Center(
                   child: FadeTransition(
                     opacity: _logoOpacity,

@@ -54,4 +54,38 @@ void main() {
     await t.pump();
     expect(_covered(t), isFalse);
   });
+
+  test('launch colour is Heuser maroon, never navy', () {
+    expect(HSplashReveal.launchColor, kHeuserPrimary);
+    expect(HSplashReveal.launchColorFor(Brightness.light), kHeuserPrimary);
+    expect(
+      HSplashReveal.launchColorFor(Brightness.dark),
+      const Color(0xFF74161C),
+    );
+    for (final c in [
+      HSplashReveal.launchColor,
+      HSplashReveal.launchColorDark,
+    ]) {
+      expect(c, isNot(const Color(0xFF000F1D)));
+      // Maroon: red dominates.
+      expect(c.r > c.b && c.r > c.g, isTrue);
+    }
+  });
+
+  testWidgets('follows the device brightness, like the native splash', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(platformBrightness: Brightness.dark),
+        child: _app(ready: false),
+      ),
+    );
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is ColoredBox && w.color == HSplashReveal.launchColorDark,
+      ),
+      findsOneWidget,
+    );
+  });
 }

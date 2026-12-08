@@ -13,6 +13,8 @@
 
 import 'package:heuser_widgetbook/use_cases/buttons_use_cases.dart'
     as _heuser_widgetbook_use_cases_buttons_use_cases;
+import 'package:heuser_widgetbook/use_cases/cupertino_use_cases.dart'
+    as _heuser_widgetbook_use_cases_cupertino_use_cases;
 import 'package:heuser_widgetbook/use_cases/data_use_cases.dart'
     as _heuser_widgetbook_use_cases_data_use_cases;
 import 'package:heuser_widgetbook/use_cases/feedback_use_cases.dart'
@@ -77,6 +79,15 @@ final directories = <_widgetbook.WidgetbookNode>[
             ],
           ),
           _widgetbook.WidgetbookComponent(
+            name: 'HBarcode',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Barcode (ID card)',
+                builder: _heuser_widgetbook_use_cases_data_use_cases.barcode,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
             name: 'HKeyValue',
             useCases: [
               _widgetbook.WidgetbookUseCase(
@@ -86,11 +97,40 @@ final directories = <_widgetbook.WidgetbookNode>[
             ],
           ),
           _widgetbook.WidgetbookComponent(
+            name: 'HListSection',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Grouped sections',
+                builder: _heuser_widgetbook_use_cases_cupertino_use_cases
+                    .groupedSections,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
             name: 'HListTile',
             useCases: [
               _widgetbook.WidgetbookUseCase(
                 name: 'List tiles',
                 builder: _heuser_widgetbook_use_cases_data_use_cases.listTiles,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'HPhotoViewer',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Photo viewer',
+                builder:
+                    _heuser_widgetbook_use_cases_data_use_cases.photoViewer,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'HSplitBar',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Split bar',
+                builder: _heuser_widgetbook_use_cases_data_use_cases.splitBar,
               ),
             ],
           ),
@@ -128,22 +168,22 @@ final directories = <_widgetbook.WidgetbookNode>[
             ],
           ),
           _widgetbook.WidgetbookComponent(
+            name: 'HPrivacyCover',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Leak check (all engines)',
+                builder:
+                    _heuser_widgetbook_use_cases_cupertino_use_cases.leakCheck,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
             name: 'HProgressBar',
             useCases: [
               _widgetbook.WidgetbookUseCase(
                 name: 'Progress and countdown',
                 builder:
                     _heuser_widgetbook_use_cases_feedback_use_cases.progress,
-              ),
-            ],
-          ),
-          _widgetbook.WidgetbookComponent(
-            name: 'HRefreshable',
-            useCases: [
-              _widgetbook.WidgetbookUseCase(
-                name: 'Pull to refresh',
-                builder:
-                    _heuser_widgetbook_use_cases_feedback_use_cases.refreshable,
               ),
             ],
           ),
@@ -220,6 +260,15 @@ final directories = <_widgetbook.WidgetbookNode>[
             ],
           ),
           _widgetbook.WidgetbookComponent(
+            name: 'HKeypad',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Keypad',
+                builder: _heuser_widgetbook_use_cases_inputs_use_cases.keypad,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
             name: 'HOtpField',
             useCases: [
               _widgetbook.WidgetbookUseCase(
@@ -257,6 +306,16 @@ final directories = <_widgetbook.WidgetbookNode>[
               ),
             ],
           ),
+          _widgetbook.WidgetbookComponent(
+            name: 'HTimePicker',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Time picker',
+                builder:
+                    _heuser_widgetbook_use_cases_inputs_use_cases.timePicker,
+              ),
+            ],
+          ),
         ],
       ),
       _widgetbook.WidgetbookFolder(
@@ -273,12 +332,32 @@ final directories = <_widgetbook.WidgetbookNode>[
             ],
           ),
           _widgetbook.WidgetbookComponent(
+            name: 'HContextSwitch',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Context switch',
+                builder: _heuser_widgetbook_use_cases_navigation_use_cases
+                    .contextSwitch,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
             name: 'HNavBar',
             useCases: [
               _widgetbook.WidgetbookUseCase(
                 name: 'Nav bar',
                 builder:
                     _heuser_widgetbook_use_cases_navigation_use_cases.navBar,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'HNavLargeContent',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Large content (long-press, capped labels)',
+                builder: _heuser_widgetbook_use_cases_navigation_use_cases
+                    .navLargeContent,
               ),
             ],
           ),
@@ -307,6 +386,16 @@ final directories = <_widgetbook.WidgetbookNode>[
         name: 'surfaces',
         children: [
           _widgetbook.WidgetbookComponent(
+            name: 'HActionSheet',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Action sheet and context menu',
+                builder: _heuser_widgetbook_use_cases_cupertino_use_cases
+                    .actionSheet,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
             name: 'HBottomSheet',
             useCases: [
               _widgetbook.WidgetbookUseCase(
@@ -322,6 +411,16 @@ final directories = <_widgetbook.WidgetbookNode>[
               _widgetbook.WidgetbookUseCase(
                 name: 'Cards',
                 builder: _heuser_widgetbook_use_cases_surfaces_use_cases.cards,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'HLargeTitleScaffold',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Large title page',
+                builder:
+                    _heuser_widgetbook_use_cases_cupertino_use_cases.largeTitle,
               ),
             ],
           ),

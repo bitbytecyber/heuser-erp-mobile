@@ -17,6 +17,10 @@ class HColorScheme {
     required this.onBrand,
     required this.brandSoft,
     required this.brandStrong,
+    required this.brandFill,
+    required this.onBrandFill,
+    required this.brandFillStrong,
+    required this.onBrandAccent,
     required this.accent,
     required this.onAccent,
     required this.accentSoft,
@@ -66,6 +70,22 @@ class HColorScheme {
 
   /// Darker brand for text on [brandSoft] and pressed states.
   final Color brandStrong;
+
+  /// A large brand-coloured surface such as a header band; stays saturated
+  /// in both modes (in dark, a deep tone of the primary rather than the pale
+  /// [brand] used for controls).
+  final Color brandFill;
+
+  /// Text/icon on [brandFill].
+  final Color onBrandFill;
+
+  /// A deeper step of [brandFill] for what sits inside a band (the "now"
+  /// strip, a bar's track); [onBrandFill] stays readable on it.
+  final Color brandFillStrong;
+
+  /// A warm accent (apricot by default) that reads on [brandFill] and
+  /// [brandFillStrong]: threshold ticks and small highlighted text.
+  final Color onBrandAccent;
 
   /// Secondary accent (apricot in the default preset).
   final Color accent;
@@ -176,6 +196,10 @@ class HColorScheme {
     Color? onBrand,
     Color? brandSoft,
     Color? brandStrong,
+    Color? brandFill,
+    Color? onBrandFill,
+    Color? brandFillStrong,
+    Color? onBrandAccent,
     Color? accent,
     Color? onAccent,
     Color? accentSoft,
@@ -216,6 +240,10 @@ class HColorScheme {
       onBrand: onBrand ?? this.onBrand,
       brandSoft: brandSoft ?? this.brandSoft,
       brandStrong: brandStrong ?? this.brandStrong,
+      brandFill: brandFill ?? this.brandFill,
+      onBrandFill: onBrandFill ?? this.onBrandFill,
+      brandFillStrong: brandFillStrong ?? this.brandFillStrong,
+      onBrandAccent: onBrandAccent ?? this.onBrandAccent,
       accent: accent ?? this.accent,
       onAccent: onAccent ?? this.onAccent,
       accentSoft: accentSoft ?? this.accentSoft,

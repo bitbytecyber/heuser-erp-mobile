@@ -29,6 +29,26 @@ Widget stageBar(BuildContext context) {
   return _page(HStageBar(stages: _stages, currentIndex: i));
 }
 
+@wb.UseCase(name: 'Split bar', type: HSplitBar)
+Widget splitBar(BuildContext context) {
+  final left = context.knobs.int.slider(
+    label: 'Left',
+    initialValue: 173,
+    max: 1400,
+  );
+  return _page(
+    HSplitBar(
+      semanticsLabel: 'Where students stand',
+      total: 1415,
+      parts: [
+        const HSplitPart(value: 1204, tone: HTone.success),
+        HSplitPart(value: left, tone: HTone.info),
+        const HSplitPart(value: 38, tone: HTone.danger),
+      ],
+    ),
+  );
+}
+
 @wb.UseCase(name: 'Timeline', type: HTimeline)
 Widget timeline(BuildContext context) => _page(
   const HTimeline(
@@ -178,6 +198,58 @@ Widget colours(BuildContext context) {
               ],
             ),
           ),
+      ],
+    ),
+  );
+}
+
+@wb.UseCase(name: 'Barcode (ID card)', type: HBarcode)
+Widget barcode(BuildContext context) => _page(
+  HBarcode(
+    svg: [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40mm" height="17mm">',
+      '<rect width="100%" height="100%" style="fill:white"/>',
+      '<rect x="2mm" y="1mm" width="0.4mm" height="15mm" style="fill:black"/>',
+      '<rect x="4mm" y="1mm" width="0.6mm" height="15mm" style="fill:black"/>',
+      '<rect x="37mm" y="1mm" width="0.6mm" height="15mm" style="fill:black"/>',
+      '</svg>',
+    ].join(),
+    value: 'HEU-5HTQKW4S',
+  ),
+);
+
+@wb.UseCase(name: 'Photo viewer', type: HPhotoViewer)
+Widget photoViewer(BuildContext context) {
+  final count = context.knobs.int.slider(
+    label: 'Photos',
+    initialValue: 5,
+    min: 1,
+    max: 12,
+  );
+  final captions = context.knobs.boolean(label: 'Captions', initialValue: true);
+  return SizedBox(
+    height: 560,
+    child: HPhotoViewer(
+      count: count,
+      itemBuilder: (context, i) => AspectRatio(
+        aspectRatio: i.isEven ? 3 / 2 : 2 / 3,
+        child: ColoredBox(
+          color: i.isEven
+              ? context.h.colors.brandSoft
+              : context.h.colors.accentSoft,
+        ),
+      ),
+      closeLabel: 'Close',
+      counterLabel: (p, n) => '$p of $n',
+      captionOf: (i) => captions
+          ? 'Photo ${i + 1}: the college team at the debating final'
+          : null,
+      actions: [
+        HPhotoAction(
+          icon: HIcons.download,
+          label: 'Download',
+          onPressed: (_) {},
+        ),
       ],
     ),
   );

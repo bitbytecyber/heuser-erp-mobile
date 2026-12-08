@@ -1,12 +1,17 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:heuser_ds/src/components/buttons/h_icon_button.dart';
-import 'package:heuser_ds/src/foundation/h_icons.dart';
 import 'package:heuser_ds/src/foundation/h_text.dart';
+import 'package:heuser_ds/src/theme/bridge/cupertino_bridge.dart';
 import 'package:heuser_ds/src/theme/h_theme.dart';
 import 'package:heuser_ds/src/tokens/h_spacing.dart';
 
-/// Top bar: optional back button, title (+ subtitle), trailing actions.
-/// Transparent over the page surface; no elevation. Height 56 + status bar.
+/// Top bar: back button, centred title (+ subtitle), trailing actions.
+///
+/// Built on `CupertinoNavigationBar` for native behaviour: a translucent,
+/// blurred bar that gains its hairline only once content scrolls under it,
+/// and (between `HPage` routes) the title and back label fly into each other
+/// on push and follow the finger on swipe-back. Every colour and text style
+/// comes from the H theme.
 class HAppBar extends StatelessWidget {
   /// Creates an app bar.
   const HAppBar({
@@ -17,8 +22,9 @@ class HAppBar extends StatelessWidget {
     this.showBack,
     this.onBack,
     this.actions = const [],
-    this.centerTitle = false,
+    this.centerTitle = true,
     this.backLabel = 'Back',
+    this.previousTitle,
     super.key,
   });
 
@@ -43,77 +49,77 @@ class HAppBar extends StatelessWidget {
   /// Trailing widgets (usually [HIconButton]s).
   final List<Widget> actions;
 
-  /// Centre the title.
+  /// Kept for API compatibility: titles are always centred, as on iOS.
   final bool centerTitle;
 
   /// Accessible label of the back button.
   final String backLabel;
 
+  /// Title of the page behind, shown next to the back chevron (iOS style).
+  /// Without it only the chevron shows.
+  final String? previousTitle;
+
   /// Bar height excluding the status bar.
-  static const double height = 56;
+  static const double height = 44;
 
   @override
   Widget build(BuildContext context) {
     final h = context.h;
+    final c = h.colors;
     final canPop = showBack ?? Navigator.of(context).canPop();
     final lead =
         leading ??
         (canPop
-            ? HIconButton(
-                icon: HIcons.back,
-                semanticsLabel: backLabel,
-                onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+            ? Semantics(
+                label: backLabel,
+                button: true,
+                excludeSemantics: true,
+                child: CupertinoNavigationBarBackButton(
+                  color: c.brand,
+                  previousPageTitle: previousTitle,
+                  onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+                ),
               )
             : null);
-    final titleColumn =
+    final middle =
         titleWidget ??
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: centerTitle
-              ? CrossAxisAlignment.center
-              : CrossAxisAlignment.start,
-          children: [
-            if (title != null)
-              HText(title!, style: HTextStyle.titleLg, maxLines: 1),
-            if (subtitle != null)
-              HText(
-                subtitle!,
-                style: HTextStyle.bodySm,
-                tone: HTextTone.secondary,
-                maxLines: 1,
-              ),
-          ],
-        );
-    return ColoredBox(
-      color: h.colors.surface,
-      child: SafeArea(
-        bottom: false,
-        child: SizedBox(
-          height: height,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: HSpace.x2),
-            child: Row(
-              children: [
-                if (lead != null) lead else const SizedBox(width: HSpace.x2),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: lead == null ? HSpace.x1 : HSpace.x2,
+        (title == null && subtitle == null
+            ? null
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (title != null)
+                    HText(
+                      title!,
+                      style: HTextStyle.titleLg,
+                      maxLines: 1,
+                      align: TextAlign.center,
                     ),
-                    child: Align(
-                      alignment: centerTitle
-                          ? Alignment.center
-                          : Alignment.centerLeft,
-                      child: titleColumn,
+                  if (subtitle != null)
+                    HText(
+                      subtitle!,
+                      style: HTextStyle.bodySm,
+                      tone: HTextTone.secondary,
+                      maxLines: 1,
+                      align: TextAlign.center,
                     ),
-                  ),
-                ),
-                ...actions,
-              ],
-            ),
-          ),
-        ),
-      ),
+                ],
+              ));
+    return CupertinoNavigationBar(
+      automaticallyImplyLeading: false,
+      automaticallyImplyMiddle: false,
+      leading: lead,
+      middle: middle,
+      trailing: actions.isEmpty
+          ? null
+          : Row(mainAxisSize: MainAxisSize.min, children: actions),
+      backgroundColor: c.surface.withValues(alpha: kHBarOpacity),
+      border: Border(bottom: BorderSide(color: c.divider, width: 0)),
+      brightness: c.brightness,
+      padding: const EdgeInsetsDirectional.symmetric(horizontal: HSpace.x2),
+      // Our pages may host several bars (nested navigators); explicit hero
+      // flights are opted into per route by HPage.
+      transitionBetweenRoutes: false,
     );
   }
 }

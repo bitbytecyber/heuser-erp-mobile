@@ -51,6 +51,23 @@ void main() {
             reason: 'onBrand',
           );
           expect(
+            contrast(scheme.onBrandFill, scheme.brandFill),
+            greaterThanOrEqualTo(4.5),
+            reason: 'onBrandFill',
+          );
+          expect(
+            contrast(scheme.onBrandFill, scheme.brandFillStrong),
+            greaterThanOrEqualTo(4.5),
+            reason: 'onBrandFill/brandFillStrong',
+          );
+          for (final fill in [scheme.brandFill, scheme.brandFillStrong]) {
+            expect(
+              contrast(scheme.onBrandAccent, fill),
+              greaterThanOrEqualTo(4.5),
+              reason: 'onBrandAccent (small text; ticks need 3)',
+            );
+          }
+          expect(
             contrast(scheme.onAccent, scheme.accent),
             greaterThanOrEqualTo(4.5),
             reason: 'onAccent',

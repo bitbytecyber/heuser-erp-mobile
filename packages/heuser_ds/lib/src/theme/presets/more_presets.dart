@@ -1,5 +1,6 @@
 import 'dart:ui' show Color;
 
+import 'package:heuser_ds/src/theme/presets/brand_scheme.dart';
 import 'package:heuser_ds/src/theme/presets/h_preset.dart';
 import 'package:heuser_ds/src/theme/presets/heuser_classic.dart';
 
@@ -13,6 +14,17 @@ final HPreset kNavyNight = HPreset(
     brand: const Color(0xFF00172E),
     brandSoft: const Color(0xFFDCDDE8),
     brandStrong: const Color(0xFF000F1D),
+    brandFill: const Color(0xFF00172E),
+    onBrandFill: const Color(0xFFFFFFFF),
+    brandFillStrong: HBrandScheme.fillStrong(
+      const Color(0xFF00172E),
+      const Color(0xFFFFFFFF),
+    ),
+    onBrandAccent: HBrandScheme.bandAccent(
+      const Color(0xFFA85A1E),
+      const Color(0xFF00172E),
+      const Color(0xFFFFFFFF),
+    ),
     surface: const Color(0xFFF5F5F7),
     surfaceAlt: const Color(0xFFECEDF2),
     heroGradientStart: const Color(0xFFDCDDE8),
@@ -25,6 +37,18 @@ final HPreset kNavyNight = HPreset(
     onBrand: const Color(0xFF000F1D),
     brandSoft: const Color(0xFF223246),
     brandStrong: const Color(0xFFDCDDE8),
+    // Navy Night keeps its navy band in dark.
+    brandFill: const Color(0xFF00172E),
+    onBrandFill: const Color(0xFFFFFFFF),
+    brandFillStrong: HBrandScheme.fillStrong(
+      const Color(0xFF00172E),
+      const Color(0xFFFFFFFF),
+    ),
+    onBrandAccent: HBrandScheme.bandAccent(
+      const Color(0xFFA85A1E),
+      const Color(0xFF00172E),
+      const Color(0xFFFFFFFF),
+    ),
     heroGradientStart: const Color(0xFF0B1A2B),
     heroGradientEnd: const Color(0xFF2A3A50),
     navIndicator: const Color(0xFF9FB3D9),
@@ -41,6 +65,17 @@ final HPreset kApricotDawn = HPreset(
     brand: const Color(0xFFA8541A),
     brandSoft: const Color(0xFFFFEBD8),
     brandStrong: const Color(0xFF6A3610),
+    brandFill: const Color(0xFFA8541A),
+    onBrandFill: const Color(0xFFFFFFFF),
+    brandFillStrong: HBrandScheme.fillStrong(
+      const Color(0xFFA8541A),
+      const Color(0xFFFFFFFF),
+    ),
+    onBrandAccent: HBrandScheme.bandAccent(
+      const Color(0xFFA85A1E),
+      const Color(0xFFA8541A),
+      const Color(0xFFFFFFFF),
+    ),
     accent: const Color(0xFF881A21),
     accentSoft: const Color(0xFFF8D4D7),
     surface: const Color(0xFFFFFBF7),
@@ -57,6 +92,18 @@ final HPreset kApricotDawn = HPreset(
     onBrand: const Color(0xFF4A2A10),
     brandSoft: const Color(0xFF5A3A20),
     brandStrong: const Color(0xFFFFE3C8),
+    // Deep clay band (the pale brand would glare in dark).
+    brandFill: const Color(0xFF7A3D13),
+    onBrandFill: const Color(0xFFFFFFFF),
+    brandFillStrong: HBrandScheme.fillStrong(
+      const Color(0xFF7A3D13),
+      const Color(0xFFFFFFFF),
+    ),
+    onBrandAccent: HBrandScheme.bandAccent(
+      const Color(0xFFA85A1E),
+      const Color(0xFF7A3D13),
+      const Color(0xFFFFFFFF),
+    ),
     accent: const Color(0xFFF6AEB3),
     onAccent: const Color(0xFF5A0E14),
     accentSoft: const Color(0xFF4A1418),
@@ -84,6 +131,17 @@ final HPreset kMintCalm = HPreset(
     brand: const Color(0xFF2E7D5B),
     brandSoft: const Color(0xFFD7F0E4),
     brandStrong: const Color(0xFF174633),
+    brandFill: const Color(0xFF2E7D5B),
+    onBrandFill: const Color(0xFFFFFFFF),
+    brandFillStrong: HBrandScheme.fillStrong(
+      const Color(0xFF2E7D5B),
+      const Color(0xFFFFFFFF),
+    ),
+    onBrandAccent: HBrandScheme.bandAccent(
+      const Color(0xFFA85A1E),
+      const Color(0xFF2E7D5B),
+      const Color(0xFFFFFFFF),
+    ),
     accent: const Color(0xFF2A5C9A),
     accentSoft: const Color(0xFFDCE8F7),
     surface: const Color(0xFFF7FBF9),
@@ -100,6 +158,18 @@ final HPreset kMintCalm = HPreset(
     onBrand: const Color(0xFF0F2E21),
     brandSoft: const Color(0xFF1F4D3A),
     brandStrong: const Color(0xFFC9EEDC),
+    // Deep green band (the pale brand would glare in dark).
+    brandFill: const Color(0xFF1F5A40),
+    onBrandFill: const Color(0xFFFFFFFF),
+    brandFillStrong: HBrandScheme.fillStrong(
+      const Color(0xFF1F5A40),
+      const Color(0xFFFFFFFF),
+    ),
+    onBrandAccent: HBrandScheme.bandAccent(
+      const Color(0xFFA85A1E),
+      const Color(0xFF1F5A40),
+      const Color(0xFFFFFFFF),
+    ),
     accent: const Color(0xFF9EC2F0),
     onAccent: const Color(0xFF0C2240),
     accentSoft: const Color(0xFF1E3A5F),

@@ -228,9 +228,14 @@ class HButton extends StatelessWidget {
         return AnimatedContainer(
           duration: h.motion.of(h.motion.fast),
           curve: HMotion.easeOut,
-          height: size.height,
+          // A floor, not a fixed height: at the accessibility text sizes
+          // the label grows the button instead of being cut in half.
+          constraints: BoxConstraints(minHeight: size.height),
           width: expand ? double.infinity : null,
-          padding: EdgeInsets.symmetric(horizontal: size.hPad),
+          padding: EdgeInsets.symmetric(
+            horizontal: size.hPad,
+            vertical: HSpace.x1,
+          ),
           decoration: BoxDecoration(
             color: look.bg,
             borderRadius: HRadius.mdAll,

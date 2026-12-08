@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heuser_ds/heuser_ds.dart';
 
@@ -10,8 +10,7 @@ void main() {
       reduceMotion: true,
     );
     await tester.pumpWidget(
-      MaterialApp(
-        theme: materialThemeFrom(data),
+      CupertinoApp(
         home: HThemeScope(
           animate: false,
           data: data,
@@ -72,7 +71,7 @@ void main() {
         onCompleted: (v) => completed = v,
       ),
     );
-    await tester.enterText(find.byType(TextField), text);
+    await tester.enterText(find.byType(CupertinoTextField), text);
     await tester.pump();
     return completed;
   }
@@ -125,7 +124,7 @@ void main() {
       tester,
       HOtpField(length: 6, autofocus: false, onCompleted: (v) => done = v),
     );
-    await tester.enterText(find.byType(TextField), '654321');
+    await tester.enterText(find.byType(CupertinoTextField), '654321');
     await tester.pump();
     expect(done, '654321');
   });

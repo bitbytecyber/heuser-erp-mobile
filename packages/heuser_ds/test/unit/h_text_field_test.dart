@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heuser_ds/heuser_ds.dart';
 
@@ -14,8 +14,7 @@ void main() {
       reduceMotion: true,
     );
     await tester.pumpWidget(
-      MaterialApp(
-        theme: materialThemeFrom(data),
+      CupertinoApp(
         home: HThemeScope(
           animate: false,
           data: data,
@@ -34,7 +33,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byType(TextField).first);
+    await tester.tap(find.byType(CupertinoTextField).first);
     await tester.pump();
     await tester.testTextInput.receiveAction(TextInputAction.next);
     await tester.pump();
@@ -48,8 +47,7 @@ void main() {
       reduceMotion: true,
     );
     await tester.pumpWidget(
-      MaterialApp(
-        theme: materialThemeFrom(data),
+      CupertinoApp(
         home: HThemeScope(
           animate: false,
           data: data,
@@ -77,7 +75,7 @@ void main() {
     expect(() => focus.addListener(() {}), returnsNormally);
     // The internal controller starts from the text that was showing.
     expect(find.text('kept'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'typed');
+    await tester.enterText(find.byType(CupertinoTextField), 'typed');
     expect(find.text('typed'), findsOneWidget);
   });
 
@@ -95,10 +93,10 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.text('from parent'), findsOneWidget);
-    await tester.tap(find.byType(TextField));
+    await tester.tap(find.byType(CupertinoTextField));
     await tester.pump();
     expect(focus.hasFocus, isTrue);
-    await tester.enterText(find.byType(TextField), 'edited');
+    await tester.enterText(find.byType(CupertinoTextField), 'edited');
     expect(controller.text, 'edited');
   });
 }

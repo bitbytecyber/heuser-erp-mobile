@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart'
-    show InputBorder, InputDecoration, TextField;
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart'
     show TextCapitalization, TextInputAction, TextInputFormatter, TextInputType;
-import 'package:flutter/widgets.dart';
 import 'package:heuser_ds/src/components/buttons/h_icon_button.dart';
 import 'package:heuser_ds/src/components/inputs/h_field_frame.dart';
 import 'package:heuser_ds/src/components/inputs/text_field_focus.dart';
@@ -13,8 +11,9 @@ import 'package:heuser_ds/src/theme/h_theme.dart';
 
 /// Single- or multi-line text input in the shared [HFieldFrame].
 ///
-/// Material's [TextField] is the editing engine (selection, IME, autofill);
-/// its decoration is removed and the frame draws everything visible.
+/// `CupertinoTextField.borderless` is the editing engine (selection, caret,
+/// magnifier, toolbar, IME, autofill) on every platform; the frame draws
+/// everything visible.
 class HTextField extends StatefulWidget {
   /// Creates a text field.
   const HTextField({
@@ -248,7 +247,7 @@ class _HTextFieldState extends State<HTextField> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [?trailing, ?counter],
             ),
-      child: TextField(
+      child: CupertinoTextField.borderless(
         controller: _controller,
         focusNode: _focus,
         enabled: widget.enabled,
@@ -273,22 +272,15 @@ class _HTextFieldState extends State<HTextField> {
         enableSuggestions: widget.enableSuggestions,
         autocorrect: widget.autocorrect,
         cursorColor: c.brand,
-        cursorRadius: const Radius.circular(2),
+        padding: EdgeInsets.zero,
         style: h.type.bodyLg.copyWith(
           color: widget.enabled ? c.textPrimary : c.textTertiary,
         ),
+        placeholder: widget.hint,
+        placeholderStyle: h.type.bodyLg.copyWith(color: c.textTertiary),
         textAlignVertical: multiline
             ? TextAlignVertical.top
             : TextAlignVertical.center,
-        decoration: InputDecoration(
-          isCollapsed: true,
-          isDense: true,
-          border: InputBorder.none,
-          counterText: '',
-          hintText: widget.hint,
-          hintStyle: h.type.bodyLg.copyWith(color: c.textTertiary),
-          contentPadding: EdgeInsets.zero,
-        ),
       ),
     );
   }

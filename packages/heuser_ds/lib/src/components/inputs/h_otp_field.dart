@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart'
-    show InputBorder, InputDecoration, TextField;
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:heuser_ds/src/foundation/h_animate.dart';
 import 'package:heuser_ds/src/foundation/h_haptics.dart';
 import 'package:heuser_ds/src/foundation/h_text.dart';
@@ -204,7 +202,7 @@ class _HOtpFieldState extends State<HOtpField> {
                 child: Opacity(
                   opacity: 0,
                   alwaysIncludeSemantics: true,
-                  child: TextField(
+                  child: CupertinoTextField.borderless(
                     controller: _c,
                     focusNode: _focus,
                     enabled: widget.enabled,
@@ -227,10 +225,7 @@ class _HOtpFieldState extends State<HOtpField> {
                         alphanumeric: widget.alphanumeric,
                       ),
                     ],
-                    decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      counterText: '',
-                    ),
+                    padding: EdgeInsets.zero,
                   ),
                 ),
               ),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heuser_ds/heuser_ds.dart';
 
@@ -10,8 +10,7 @@ void main() {
       reduceMotion: true,
     );
     await tester.pumpWidget(
-      MaterialApp(
-        theme: materialThemeFrom(data),
+      CupertinoApp(
         home: HThemeScope(
           animate: false,
           data: data,
