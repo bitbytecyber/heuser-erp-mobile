@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-02",
+ "campus": {
+  "id": 1,
+  "name": "Heuser College"
+ },
+ "bucket": "absent",
+ "group": "p16",
+ "students": [
+  {
+   "id": 2266,
+   "name": "Ahmed Abbasi",
+   "std_id": "2025000135",
+   "group": "A2 Level",
+   "at": null
+  },
+  {
+   "id": 2529,
+   "name": "Ahmed Baig",
+   "std_id": "2025000398",
+   "group": "A2 Level",
+   "at": null
+  },
+  {
+   "id": 2654,
+   "name": "Ahmed Baig",
+   "std_id": "2025000523",
+   "group": "A2 Level",
+   "at": null
+  },
+  {
+   "id": 2404,
+   "name": "Ahmed Butt",
+   "std_id": "2025000273",
+   "group": "A2 Level",
+   "at": null
+  },
+  {
+   "id": 2460,
+   "name": "Ahmed Chaudhry",
+   "std_id": "2025000329",
+   "group": "A2 Level",
+   "at": null
+  }
+ ]
+}

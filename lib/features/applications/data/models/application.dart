@@ -76,6 +76,31 @@ abstract class HistoryEntry with _$HistoryEntry {
       _$HistoryEntryFromJson(json);
 }
 
+/// Where an enrolled application stands with Registration
+/// (`registration/services.py` `state`, family view). `null` before enrolled.
+@freezed
+abstract class ApplicantRegistration with _$ApplicantRegistration {
+  /// Creates the record.
+  const factory ApplicantRegistration({
+    /// `pending`, `registered` or `deferred`.
+    @Default('pending') String status,
+    @JsonKey(name: 'college_email') @Default('') String collegeEmail,
+    @JsonKey(name: 'personal_email') @Default('') String personalEmail,
+    @JsonKey(name: 'deferred_to') @Default('') String deferredTo,
+  }) = _ApplicantRegistration;
+  const ApplicantRegistration._();
+
+  /// From JSON.
+  factory ApplicantRegistration.fromJson(Map<String, dynamic> json) =>
+      _$ApplicantRegistrationFromJson(json);
+
+  /// The student login exists.
+  bool get isRegistered => status == 'registered' && collegeEmail.isNotEmpty;
+
+  /// Start postponed to a later intake.
+  bool get isDeferred => status == 'deferred';
+}
+
 /// A full application (`GET me/applications/{id}/`).
 @freezed
 abstract class Application with _$Application {
@@ -91,6 +116,7 @@ abstract class Application with _$Application {
     AppStatus status,
     @JsonKey(name: 'status_label') @Default('') String statusLabel,
     @Default(Tracker()) Tracker tracker,
+    ApplicantRegistration? registration,
     @JsonKey(name: 'form_step') @Default(1) int formStep,
     @JsonKey(name: 'submitted_at') String? submittedAt,
     @JsonKey(name: 'updated_at') @Default('') String updatedAt,

@@ -1,0 +1,22 @@
+{
+  "children": [
+    {
+      "id": 1447,
+      "name": "Minahil Rizvi",
+      "std_id": "2026000031",
+      "access": "full",
+      "year": "2026-27",
+      "program": "AS Level",
+      "campus_id": 1
+    },
+    {
+      "id": 1427,
+      "name": "Zain Chaudhry",
+      "std_id": "2026000011",
+      "access": "full",
+      "year": "2026-27",
+      "program": "AS Level",
+      "campus_id": 1
+    }
+  ]
+}

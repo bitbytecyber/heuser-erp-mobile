@@ -19,12 +19,18 @@ abstract final class RoutePaths {
   static const applyNotifications = '/apply/notifications';
   static const applyProfile = '/apply/profile';
   static const student = '/student';
+  static const parent = '/parent';
+  static const teacher = '/teacher';
+  static const staff = '/staff';
 
-  /// Branch roots of the applicant shell (the tab bar shows only here).
-  static const Set<String> applicantTabs = {
-    apply,
-    applyNotifications,
-    applyProfile,
+  /// Each portal's own tree: a location under another portal's root sends
+  /// the person home (after a role switch, or a stale deep link).
+  static const Map<Portal, String> portalRoots = {
+    Portal.apply: apply,
+    Portal.student: student,
+    Portal.parent: parent,
+    Portal.teacher: teacher,
+    Portal.staff: staff,
   };
 
   /// Routes reachable without a session.
@@ -67,6 +73,9 @@ String? authRedirect({required AuthState state, required String location}) {
       final home = switch (portal) {
         Portal.apply => RoutePaths.apply,
         Portal.student => RoutePaths.student,
+        Portal.parent => RoutePaths.parent,
+        Portal.teacher => RoutePaths.teacher,
+        Portal.staff => RoutePaths.staff,
         Portal.none => RoutePaths.noPortal,
       };
       if (path == RoutePaths.splash ||
@@ -76,6 +85,10 @@ String? authRedirect({required AuthState state, required String location}) {
       }
       if (portal == Portal.none && !at(RoutePaths.noPortal)) return home;
       if (portal != Portal.none && at(RoutePaths.noPortal)) return home;
+      final foreign = RoutePaths.portalRoots.entries.any(
+        (e) => e.key != portal && at(e.value),
+      );
+      if (foreign) return home;
       return null;
   }
 }

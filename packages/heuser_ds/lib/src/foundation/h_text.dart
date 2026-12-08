@@ -4,6 +4,9 @@ import 'package:heuser_ds/src/theme/h_theme_data.dart';
 
 /// Which step of the type scale to use.
 enum HTextStyle {
+  /// 84 condensed, tabular (scoreboard figure).
+  displayXl,
+
   /// 44 condensed.
   displayLg,
 
@@ -50,10 +53,14 @@ enum HTextStyle {
   labelSm,
 
   /// 13 tabular.
-  mono;
+  mono,
+
+  /// 18 condensed, tabular (table figures, display-face titles).
+  figure;
 
   /// Resolves against a theme.
   TextStyle resolve(HThemeData h) => switch (this) {
+    HTextStyle.displayXl => h.type.displayXl,
     HTextStyle.displayLg => h.type.displayLg,
     HTextStyle.displayMd => h.type.displayMd,
     HTextStyle.displaySm => h.type.displaySm,
@@ -70,6 +77,7 @@ enum HTextStyle {
     HTextStyle.labelMd => h.type.labelMd,
     HTextStyle.labelSm => h.type.labelSm,
     HTextStyle.mono => h.type.mono,
+    HTextStyle.figure => h.type.figure,
   };
 }
 
@@ -138,6 +146,8 @@ class HText extends StatelessWidget {
     this.overflow,
     this.softWrap,
     this.weight,
+    this.tabular = false,
+    this.strike = false,
     this.semanticsLabel,
     super.key,
   });
@@ -169,14 +179,40 @@ class HText extends StatelessWidget {
   /// Weight override (e.g. `FontWeight.w700` for an emphasised body).
   final FontWeight? weight;
 
+  /// Tabular (fixed-width) figures, so numbers line up in columns.
+  final bool tabular;
+
+  /// Struck through (a cancelled class); say why in text beside it, since
+  /// the line alone is not announced.
+  final bool strike;
+
   /// Semantics label.
   final String? semanticsLabel;
+
+  /// The style's own features (the bundled fonts' ligatures off) plus
+  /// tabular figures.
+  static List<FontFeature> _withTabular(List<FontFeature>? own) => [
+    for (final f in own ?? const <FontFeature>[])
+      if (f.feature != 'tnum') f,
+    const FontFeature.tabularFigures(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final h = context.h;
     var textStyle = style.resolve(h).copyWith(color: color ?? tone.resolve(h));
     if (weight != null) textStyle = textStyle.copyWith(fontWeight: weight);
+    if (strike) {
+      textStyle = textStyle.copyWith(
+        decoration: TextDecoration.lineThrough,
+        decorationColor: textStyle.color,
+      );
+    }
+    if (tabular) {
+      textStyle = textStyle.copyWith(
+        fontFeatures: _withTabular(textStyle.fontFeatures),
+      );
+    }
     return Text(
       data,
       style: textStyle,

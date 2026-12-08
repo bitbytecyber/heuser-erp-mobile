@@ -32,6 +32,7 @@ lib/app/        root widget, bootstrap sequence, router + shells, theme cubit, D
 lib/core/       env, network (dio + interceptors + Failure/Result), auth token store, storage,
                 connectivity, observability, push, realtime, updater, i18n, format, utils
 lib/features/<feature>/{data,domain,presentation}
+lib/shared/      code several portals show (student_record: DTOs, rules, widgets); imports no feature
 packages/heuser_ds/   the design system (tokens, presets, H* components) — the ONLY place that
                       imports Material/Cupertino (as an invisible engine, see theme-rules)
 apps/widgetbook/      catalogue of every DS component × preset × brightness
@@ -41,8 +42,11 @@ env/<flavor>.json     compile-time defines (public values only)
 ## Non-negotiables (details in `.claude/rules/`)
 
 - **Theme:** no hard-coded `Color`, `TextStyle`, `EdgeInsets`, `BorderRadius`, `Duration` in
-  app code. Everything comes from `context.h` tokens and `H*` components. Material imports
-  only inside `packages/heuser_ds` (bridge/components/foundation) and `lib/app/app.dart`.
+  app code. Everything comes from `context.h` tokens and `H*` components. No Material at all
+  (no `material.dart` import anywhere; `CupertinoApp.router` at the root). Cupertino imports only
+  inside `packages/heuser_ds` (bridge/components/foundation) and `lib/app/app.dart`. Cupertino is
+  the behaviour engine (routes, sheets, pickers, lists, text editing), never the style: no
+  `CupertinoColors`, every value from the H theme.
 - **Layers:** widget → bloc → repository (abstract, domain) → api (Dio). Only `*_api.dart`
   touches Dio. Every call returns `Result<T>` (`Either<Failure, T>`); never throw across layers.
 - **Blocs** are created per route in a `BlocProvider`, never registered in GetIt. Events and

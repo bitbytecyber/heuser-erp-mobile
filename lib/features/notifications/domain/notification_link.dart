@@ -23,7 +23,9 @@ sealed class AppLink {
       rest = rest.sublist(1);
     }
     final id = rest.isEmpty ? null : int.tryParse(rest.first);
-    return id != null ? ApplicationLink(id) : const ApplicationsLink();
+    if (id == null) return const ApplicationsLink();
+    final tab = uri.queryParameters['tab'];
+    return ApplicationLink(id, tab: tab == null || tab.isEmpty ? null : tab);
   }
 }
 
@@ -44,14 +46,18 @@ final class ApplicationsLink extends AppLink {
 @immutable
 final class ApplicationLink extends AppLink {
   /// Creates the link.
-  const ApplicationLink(this.id);
+  const ApplicationLink(this.id, {this.tab});
 
   /// Application id.
   final int id;
 
-  @override
-  bool operator ==(Object other) => other is ApplicationLink && other.id == id;
+  /// Tracker tab the web link asks for (`todo`, `docs`, `form`, `hist`).
+  final String? tab;
 
   @override
-  int get hashCode => id.hashCode;
+  bool operator ==(Object other) =>
+      other is ApplicationLink && other.id == id && other.tab == tab;
+
+  @override
+  int get hashCode => Object.hash(id, tab);
 }

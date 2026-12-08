@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "data": {
+    "count": 2,
+    "next": null,
+    "previous": null,
+    "results": [
+      {
+        "id": 2,
+        "title": "Winter uniform reminder",
+        "body": "<p>From Monday, winter uniform is required.</p>",
+        "priority": "normal",
+        "expires_at": null,
+        "scheduled_publish_at": null,
+        "published_at": null,
+        "status": "draft",
+        "is_silent": false,
+        "transports_selected": null,
+        "effective_transports": [
+          "in_app",
+          "websocket",
+          "push",
+          "email"
+        ],
+        "created_by_id": 1571,
+        "created_by": {
+          "id": 1571,
+          "name": "Bilal Zindani",
+          "avatar": null
+        },
+        "campus_id": 1,
+        "audience_filter": {
+          "clauses": [
+            {
+              "type": "user",
+              "user_id": 1571
+            }
+          ],
+          "combinator": "OR"
+        },
+        "audience_summary": {
+          "combinator": "OR",
+          "items": [
+            {
+              "type": "user",
+              "label": "1 person",
+              "entries": []
+            }
+          ]
+        },
+        "template_id": null,
+        "notification_id": null,
+        "attachments": [],
+        "created_at": "2026-12-03T03:01:53.043054+05:00",
+        "updated_at": "2026-12-03T03:01:53.043056+05:00"
+      },
+      {
+        "id": 1,
+        "title": "Staff meeting moved to Thursday",
+        "body": "<p>The staff meeting is now on <strong>Thursday at 2 pm</strong> in the main hall. Please bring your term plans.</p>",
+        "priority": "high",
+        "expires_at": null,
+        "scheduled_publish_at": null,
+        "published_at": "2026-12-03T02:01:53.031016+05:00",
+        "status": "published",
+        "is_silent": false,
+        "transports_selected": null,
+        "effective_transports": [
+          "in_app",
+          "websocket",
+          "push",
+          "email"
+        ],
+        "created_by_id": 1571,
+        "created_by": {
+          "id": 1571,
+          "name": "Bilal Zindani",
+          "avatar": null
+        },
+        "campus_id": 1,
+        "audience_filter": {
+          "clauses": [
+            {
+              "type": "user",
+              "user_id": 1571
+            }
+          ],
+          "combinator": "OR"
+        },
+        "audience_summary": {
+          "combinator": "OR",
+          "items": [
+            {
+              "type": "user",
+              "label": "1 person",
+              "entries": []
+            }
+          ]
+        },
+        "template_id": null,
+        "notification_id": null,
+        "attachments": [
+          {
+            "id": 1,
+            "url": "http://localhost:8095/media/announcements/attachments/2026/12/s4b-term-plan.pdf",
+            "original_filename": "Term plan template.pdf",
+            "created_at": "2026-12-03T03:08:47.002737+05:00",
+            "gallery_asset_id": null,
+            "source": "upload"
+          }
+        ],
+        "created_at": "2026-12-03T03:01:53.041844+05:00",
+        "updated_at": "2026-12-03T03:01:53.041846+05:00"
+      }
+    ]
+  },
+  "meta": {
+    "request_id": "0051ffe229b8462e8aa398e0ebfbe16c"
+  }
+}

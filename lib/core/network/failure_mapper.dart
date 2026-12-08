@@ -52,7 +52,10 @@ abstract final class FailureMapper {
     final message = extractServerMessage(data);
     if (code == null) return Failure.unknown(cause: response);
     if (code == 503 && data is Map && data['code'] == 'module_disabled') {
-      return const Failure.moduleDisabled(code: 'module_disabled');
+      return Failure.moduleDisabled(
+        code: 'module_disabled',
+        module: data['module'] is String ? data['module'] as String : null,
+      );
     }
     if (code >= 500) return Failure.server(status: code);
     return switch (code) {
@@ -79,11 +82,24 @@ abstract final class FailureMapper {
     final code = map['code'];
     final details = map['details'];
     final missing = <String>[];
+    final fieldErrors = <String, String>{};
     if (details is Map) {
       final fields = details['fields'] ?? details['missing'];
       if (fields is List) missing.addAll(fields.map((e) => e.toString()));
+      // Envelope: {ok: false, code, message, details: {field: ["msg"]}}.
+      if (map['ok'] == false) {
+        for (final e in details.entries) {
+          final k = e.key;
+          final v = e.value;
+          if (k is! String || k == 'fields' || k == 'missing') continue;
+          if (v is List && v.isNotEmpty) {
+            fieldErrors.putIfAbsent(k, () => v.first.toString());
+          } else if (v is String) {
+            fieldErrors.putIfAbsent(k, () => v);
+          }
+        }
+      }
     }
-    final fieldErrors = <String, String>{};
     // allauth: {errors: [{code, message, param}]}
     final errors = map['errors'];
     if (errors is List) {
@@ -104,13 +120,25 @@ abstract final class FailureMapper {
           k == 'code' ||
           k == 'detail' ||
           k == 'details' ||
-          k == 'errors') {
+          k == 'errors' ||
+          k == 'ok' ||
+          k == 'error' ||
+          k == 'meta') {
         continue;
       }
       if (v is List && v.isNotEmpty) {
         fieldErrors.putIfAbsent(k, () => v.first.toString());
       }
       if (v is String && k != 'message') fieldErrors.putIfAbsent(k, () => v);
+      // Nested serializers: {user: {last_name: ["msg"]}} → "user.last_name".
+      if (v is Map) {
+        for (final n in v.entries) {
+          final m = n.value;
+          if (m is List && m.isNotEmpty) {
+            fieldErrors.putIfAbsent('$k.${n.key}', () => m.first.toString());
+          }
+        }
+      }
     }
     return Failure.validation(
       code: code is String && code.isNotEmpty ? code : 'invalid',

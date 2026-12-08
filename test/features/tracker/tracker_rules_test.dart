@@ -242,4 +242,39 @@ void main() {
     expect(TrackerRules.canUpload(AppStatus.enrolled), isFalse);
     expect(TrackerRules.canUpload(AppStatus.offered), isTrue);
   });
+
+  test('enrolled card carries Registration, parsed from the family view', () {
+    final a = Application.fromJson(const {
+      'id': 3,
+      'status': 'enrolled',
+      'registration': {
+        'status': 'registered',
+        'college_email': 'student.2029010001@heuser.test',
+        'personal_email': 'sara@gmail.test',
+        'deferred_to': '',
+      },
+    });
+    final card = TrackerRules.statusCard(a, const []);
+    expect(card.kind, StatusKind.enrolled);
+    expect(card.registration?.isRegistered, isTrue);
+    expect(card.registration?.collegeEmail, 'student.2029010001@heuser.test');
+
+    final deferred = Application.fromJson(const {
+      'id': 4,
+      'status': 'enrolled',
+      'registration': {'status': 'deferred', 'deferred_to': '2027 Intake'},
+    });
+    final r = TrackerRules.statusCard(deferred, const []).registration!;
+    expect(
+      (r.isDeferred, r.isRegistered, r.deferredTo),
+      (true, false, '2027 Intake'),
+    );
+    expect(
+      TrackerRules.statusCard(
+        app(status: AppStatus.enrolled),
+        const [],
+      ).registration,
+      isNull,
+    );
+  });
 }

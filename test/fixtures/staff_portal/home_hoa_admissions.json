@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-03",
+ "campus": {
+  "id": 1,
+  "name": "Legacy Campus"
+ },
+ "board": null,
+ "register": null,
+ "approvals": {
+  "kinds": [
+   "adm_offer",
+   "adm_plan",
+   "adm_rejection",
+   "adm_interviewer"
+  ],
+  "counts": {
+   "adm_offer": 2,
+   "adm_plan": 1,
+   "adm_rejection": 1,
+   "adm_interviewer": 1
+  },
+  "total": 5
+ },
+ "admissions": {
+  "pipeline": 4,
+  "interviews_today": 0,
+  "offers_to_approve": 2,
+  "to_enrol": 0
+ },
+ "helpdesk": null
+}

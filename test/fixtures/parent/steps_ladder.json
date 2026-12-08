@@ -1,0 +1,14 @@
+{
+  "steps": [
+    {
+      "type": "ladder",
+      "kind": "bunk",
+      "kind_label": "Bunk",
+      "level": 2,
+      "subject": "Physics",
+      "on": "2026-11-26",
+      "action": "Written warning; parent informed.",
+      "rule": "§5.6"
+    }
+  ]
+}

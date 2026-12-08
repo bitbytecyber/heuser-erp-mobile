@@ -1,0 +1,33 @@
+{
+  "count": 2,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 109,
+      "reference": "S4B-TEST-1",
+      "full_name": "Test Interviewee",
+      "level": "AS",
+      "status": "interview_scheduled",
+      "status_label": "Interview scheduled",
+      "round": null,
+      "school": "",
+      "officer_name": null,
+      "submitted_at": "2026-11-26T22:01:53.031016Z",
+      "updated_at": "2026-12-02T22:01:53.031205Z"
+    },
+    {
+      "id": 110,
+      "reference": "S4B-TEST-2",
+      "full_name": "Test Proposed",
+      "level": "AS",
+      "status": "under_review",
+      "status_label": "Under review",
+      "round": null,
+      "school": "",
+      "officer_name": null,
+      "submitted_at": "2026-11-23T22:01:53.031016Z",
+      "updated_at": "2026-12-02T22:01:53.035496Z"
+    }
+  ]
+}

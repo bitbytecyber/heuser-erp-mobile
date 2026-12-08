@@ -1,0 +1,71 @@
+{
+ "id": 57,
+ "student": 1486,
+ "kind": "academic",
+ "kind_label": "Academic",
+ "session_type": "academic",
+ "status": "held",
+ "status_label": "Held",
+ "topic": "Monthly check-in",
+ "scheduled_at": null,
+ "place": "",
+ "held_on": "2026-11-30",
+ "counsellor": "Sadia Rehman",
+ "counsellor_id": 3109,
+ "student_note": "Hand in the two Chemistry practicals you owe by Friday; ask Ms Noor for the sheets.",
+ "private_note": "Says the bus from Gulshan is late most days; mother works nights.",
+ "private_hidden": false,
+ "notes": "Says the bus from Gulshan is late most days; mother works nights.",
+ "follow_up_on": null,
+ "cancel_reason": "",
+ "repeat_of": null,
+ "change_request": null,
+ "duration_minutes": 30,
+ "excuse_problem": null,
+ "can": {
+  "act": false,
+  "edit_notes": true,
+  "repeat": true,
+  "share": true,
+  "commit": true
+ },
+ "editable_until": "2026-12-07",
+ "excused_classes": [],
+ "log": [
+  {
+   "action": "recorded",
+   "by": "Sadia Rehman",
+   "at": "2026-11-30T10:00:00.002239Z",
+   "detail": {
+    "held_on": "2026-11-30"
+   }
+  }
+ ],
+ "shares": [],
+ "commitments": [
+  {
+   "id": 11,
+   "session": 57,
+   "what": "Hand in both missing Chemistry practicals",
+   "due_on": "2026-12-07",
+   "consequence": "A meeting with the Head of Academics and your parents",
+   "status": "awaiting",
+   "status_label": "Waiting for the student",
+   "answer_by": "2026-12-03",
+   "responded_at": null,
+   "reject_reason": "",
+   "closed_at": null,
+   "close_note": "",
+   "revises": null,
+   "session_info": {
+    "session_type": "academic",
+    "type_label": "Academic",
+    "topic": "Monthly check-in",
+    "held_on": "2026-11-30",
+    "scheduled_at": null
+   }
+  }
+ ],
+ "student_name": "Hira Ansari",
+ "std_id": "2026000070"
+}

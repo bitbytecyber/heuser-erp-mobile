@@ -24,6 +24,13 @@ class AppLockGate extends StatefulWidget {
 class _AppLockGateState extends State<AppLockGate> {
   late final AppLifecycleListener _lifecycle;
 
+  /// Frosted while inactive (app switcher snapshot, control centre).
+  bool _obscured = false;
+
+  void _setObscured(bool v) {
+    if (mounted && v != _obscured) setState(() => _obscured = v);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -31,6 +38,8 @@ class _AppLockGateState extends State<AppLockGate> {
     _lifecycle = AppLifecycleListener(
       onHide: cubit.paused,
       onShow: cubit.resumed,
+      onInactive: () => _setObscured(true),
+      onResume: () => _setObscured(false),
     );
   }
 
@@ -73,7 +82,17 @@ class _AppLockGateState extends State<AppLockGate> {
             children: [
               // Kept mounted (and hidden from assistive tech) so state survives.
               ExcludeSemantics(excluding: show, child: widget.child),
-              if (show) _LockScreen(busy: s.busy, onUnlock: _prompt),
+              Positioned.fill(
+                child: ExcludeSemantics(
+                  excluding: !show,
+                  child: HPrivacyCover(
+                    visible: show || (_obscured && signedIn),
+                    child: show
+                        ? _LockScreen(busy: s.busy, onUnlock: _prompt)
+                        : null,
+                  ),
+                ),
+              ),
             ],
           );
         },
@@ -92,52 +111,49 @@ class _LockScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Translations.of(context);
     final c = context.h.colors;
-    return Positioned.fill(
-      child: ColoredBox(
-        color: c.surface,
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(HSpace.x6),
-            child: Column(
-              children: [
-                const Spacer(),
-                Container(
-                  width: HSpace.x16,
-                  height: HSpace.x16,
-                  decoration: BoxDecoration(
-                    color: c.brandSoft,
-                    shape: BoxShape.circle,
+    return SizedBox.expand(
+      child: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(HSpace.x6),
+          child: Column(
+            children: [
+              const Spacer(),
+              Container(
+                width: HSpace.x16,
+                height: HSpace.x16,
+                decoration: BoxDecoration(
+                  color: c.brandSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: const Center(
+                  child: HIcon(
+                    HIcons.fingerprint,
+                    size: HIconSize.xl,
+                    tone: HTextTone.brand,
                   ),
-                  child: const Center(
-                    child: HIcon(
-                      HIcons.fingerprint,
-                      size: HIconSize.xl,
-                      tone: HTextTone.brand,
-                    ),
-                  ),
-                ).hScaleIn(context),
-                HSpace.gap4,
-                HText(
-                  t.lock.title,
-                  style: HTextStyle.headlineMd,
-                  align: TextAlign.center,
                 ),
-                HSpace.gap2,
-                HText(
-                  t.lock.body,
-                  tone: HTextTone.secondary,
-                  align: TextAlign.center,
-                ),
-                const Spacer(),
-                HButton.filled(
-                  label: t.lock.unlock,
-                  icon: HIcons.fingerprint,
-                  size: HButtonSize.lg,
-                  loading: busy,
-                  onPressed: busy ? null : onUnlock,
-                ),
-              ],
-            ),
+              ).hScaleIn(context),
+              HSpace.gap4,
+              HText(
+                t.lock.title,
+                style: HTextStyle.headlineMd,
+                align: TextAlign.center,
+              ),
+              HSpace.gap2,
+              HText(
+                t.lock.body,
+                tone: HTextTone.secondary,
+                align: TextAlign.center,
+              ),
+              const Spacer(),
+              HButton.filled(
+                label: t.lock.unlock,
+                icon: HIcons.fingerprint,
+                size: HButtonSize.lg,
+                loading: busy,
+                onPressed: busy ? null : onUnlock,
+              ),
+            ],
           ),
         ),
       ),

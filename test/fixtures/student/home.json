@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-29",
+  "student": {
+    "name": "Rida Kazmi",
+    "std_id": "2026000001",
+    "program": "AS Level",
+    "year": "2026-27"
+  },
+  "restriction": null,
+  "standing": {
+    "requirement": 85,
+    "thresholds": [
+      95,
+      90,
+      85,
+      75,
+      70
+    ],
+    "overall": {
+      "course": null,
+      "name": "All subjects",
+      "percent": 100.0,
+      "activates_in": null,
+      "delivered": 340,
+      "attended": 340,
+      "excluded": 0,
+      "remaining": null,
+      "below_requirement": false,
+      "next_threshold": 95,
+      "can_miss": 17,
+      "open_flags": []
+    },
+    "subjects": [
+      {
+        "course": 2,
+        "name": "Biology",
+        "percent": 100.0,
+        "activates_in": 0,
+        "delivered": 85,
+        "attended": 85,
+        "excluded": 0,
+        "remaining": 143,
+        "below_requirement": false,
+        "next_threshold": 95,
+        "can_miss": 4,
+        "open_flags": []
+      },
+      {
+        "course": 7,
+        "name": "English",
+        "percent": 100.0,
+        "activates_in": 0,
+        "delivered": 85,
+        "attended": 85,
+        "excluded": 0,
+        "remaining": 143,
+        "below_requirement": false,
+        "next_threshold": 95,
+        "can_miss": 4,
+        "open_flags": []
+      },
+      {
+        "course": 10,
+        "name": "Islamic Studies",
+        "percent": 100.0,
+        "activates_in": 0,
+        "delivered": 85,
+        "attended": 85,
+        "excluded": 0,
+        "remaining": 143,
+        "below_requirement": false,
+        "next_threshold": 95,
+        "can_miss": 4,
+        "open_flags": []
+      },
+      {
+        "course": 11,
+        "name": "Law",
+        "percent": 100.0,
+        "activates_in": 0,
+        "delivered": 85,
+        "attended": 85,
+        "excluded": 0,
+        "remaining": 143,
+        "below_requirement": false,
+        "next_threshold": 95,
+        "can_miss": 4,
+        "open_flags": []
+      }
+    ]
+  },
+  "gate": {
+    "in": null,
+    "out": null
+  },
+  "classes": []
+}

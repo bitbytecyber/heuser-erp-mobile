@@ -1,0 +1,22 @@
+{
+    "ok": true,
+    "data": {
+        "preferences": [
+            {
+                "category_key": "library.due_soon",
+                "category_id": 56,
+                "transport": "in_app",
+                "enabled": false
+            },
+            {
+                "category_key": "library.due_soon",
+                "category_id": 56,
+                "transport": "websocket",
+                "enabled": false
+            }
+        ]
+    },
+    "meta": {
+        "request_id": "0d3dfda0579943678edcb114b238f46d"
+    }
+}

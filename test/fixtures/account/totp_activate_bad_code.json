@@ -1,0 +1,10 @@
+{
+    "status": 400,
+    "errors": [
+        {
+            "message": "Incorrect code.",
+            "code": "incorrect_code",
+            "param": "code"
+        }
+    ]
+}

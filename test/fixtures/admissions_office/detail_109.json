@@ -1,0 +1,141 @@
+{
+  "id": 109,
+  "reference": "S4B-TEST-1",
+  "cycle": "Class of 2029",
+  "round": null,
+  "level": "AS",
+  "status": "interview_scheduled",
+  "status_label": "Interview scheduled",
+  "tracker": {
+    "stages": [
+      {
+        "key": "received",
+        "label": "Application Received"
+      },
+      {
+        "key": "under_review",
+        "label": "Under Review"
+      },
+      {
+        "key": "interview_scheduled",
+        "label": "Interview Scheduled"
+      },
+      {
+        "key": "interviewed",
+        "label": "Interviewed"
+      },
+      {
+        "key": "offered",
+        "label": "Offered"
+      },
+      {
+        "key": "financial_verification",
+        "label": "Financial Verification"
+      },
+      {
+        "key": "enrolled",
+        "label": "Enrolled"
+      }
+    ],
+    "current": "interview_scheduled",
+    "ended": null
+  },
+  "registration": null,
+  "form_step": 1,
+  "submitted_at": "2026-11-26T22:01:53.031016Z",
+  "updated_at": "2026-12-02T22:01:53.031205Z",
+  "documents_cleared": false,
+  "interview_released": false,
+  "trial_released": false,
+  "interview_rebook": false,
+  "rejection_pending": false,
+  "profile": {
+    "first_name": "Test",
+    "last_name": "Interviewee",
+    "date_of_birth": null,
+    "gender": "",
+    "cnic": "",
+    "religion": "",
+    "mobile": "",
+    "email": "s4b.test1@nomail.com",
+    "other_nationality": "",
+    "address": "",
+    "country": "PK",
+    "city_id": null,
+    "city_other": "",
+    "emergency_contact": {},
+    "is_private_candidate": false,
+    "school_id": null,
+    "school_other": "",
+    "school_campus": "",
+    "studied_from": null,
+    "studied_until": null,
+    "qualification": "o_level",
+    "qualification_other": "",
+    "matric_percentage": null,
+    "future_study": "",
+    "referee": {},
+    "wants_sports_trial": false,
+    "anything_else": "",
+    "statement": ""
+  },
+  "full_name": "Test Interviewee",
+  "city_name": "",
+  "school_name": "",
+  "guardians": [
+    {
+      "id": 109,
+      "relation": "mother",
+      "first_name": "Test",
+      "last_name": "Guardian",
+      "cnic": "",
+      "mobile": "03000000000",
+      "email": "",
+      "marital_status": "",
+      "work": "",
+      "organisation": "",
+      "designation": "",
+      "phone_verified": false,
+      "email_verified": false
+    }
+  ],
+  "siblings": [],
+  "results": [],
+  "subjects": [],
+  "activities": [],
+  "documents": [],
+  "interview": {
+    "id": 13,
+    "state": "upcoming",
+    "starts_at": "2026-12-03T10:30:00Z",
+    "ends_at": "2026-12-03T11:00:00Z",
+    "can_reschedule": true,
+    "interviewer": 1570,
+    "interviewer_name": "Asma Abbas",
+    "outcome": "",
+    "locked": false
+  },
+  "trials": [],
+  "offer": null,
+  "financial_aid": null,
+  "substatus": "",
+  "officer": null,
+  "officer_name": null,
+  "account_email": "asma.abbas@heuser.test",
+  "events": [],
+  "offers": [],
+  "grid": {
+    "table": "other",
+    "a_star": 0,
+    "a": 0,
+    "counted_subjects": 0,
+    "verified_subjects": 0,
+    "unverified": 0,
+    "unverified_results": [],
+    "percent": "0.00",
+    "grid": 2,
+    "note": ""
+  },
+  "recommendations": [],
+  "trial_results": []
+}

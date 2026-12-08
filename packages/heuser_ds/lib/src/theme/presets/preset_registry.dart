@@ -7,7 +7,7 @@ import 'package:heuser_ds/src/theme/presets/more_presets.dart';
 /// document it in DESIGN.md.
 abstract final class HPresets {
   /// The fallback for everything: unknown ids, broken remote payloads.
-  static const HPreset fallback = kHeuserClassic;
+  static final HPreset fallback = kHeuserClassic;
 
   /// All built-in presets in picker order.
   static final List<HPreset> builtIn = List.unmodifiable([

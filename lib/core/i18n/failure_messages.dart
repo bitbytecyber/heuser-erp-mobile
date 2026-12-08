@@ -13,6 +13,10 @@ String failureMessage(Failure f, Translations t) => switch (f) {
   Validation(:final message) => message ?? t.errors.invalid,
   Conflict(:final message) => message ?? t.errors.conflict,
   RateLimited() => t.errors.rateLimited,
+  ReauthenticationRequired() => t.errors.reauthenticate,
+  // The admissions screens keep their own words; any other module is a
+  // neutral "switched off".
+  ModuleDisabled(module: 'admissions') => t.errors.admissionsClosed,
   ModuleDisabled() => t.errors.moduleDisabled,
   Server() => t.errors.server,
   Cancelled() => '',

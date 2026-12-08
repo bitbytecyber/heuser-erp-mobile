@@ -1,0 +1,18 @@
+{
+  "meetings": [
+    {
+      "id": 1101,
+      "kind": "parent",
+      "kind_label": "Parent meeting with the Head of Academics",
+      "purpose": "Laiba Mirza: the 3rd bunk in Physics",
+      "rule": "§5.6",
+      "status": "scheduled",
+      "status_label": "Scheduled",
+      "scheduled_for": "2026-11-27T14:00:00+05:00",
+      "held_at": null,
+      "undertaking_required": false,
+      "undertaking_signed": false,
+      "upcoming": true
+    }
+  ]
+}

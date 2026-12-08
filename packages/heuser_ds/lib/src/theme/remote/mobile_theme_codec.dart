@@ -1,5 +1,6 @@
 import 'dart:ui' show Brightness, Color;
 
+import 'package:heuser_ds/src/theme/presets/brand_scheme.dart';
 import 'package:heuser_ds/src/theme/presets/h_preset.dart';
 import 'package:heuser_ds/src/theme/presets/preset_registry.dart';
 import 'package:heuser_ds/src/theme/remote/mobile_theme.dart';
@@ -13,6 +14,8 @@ import 'package:heuser_ds/src/tokens/h_colors_codec.dart';
 /// - a preset without an `id` (or with an invalid one) is dropped;
 /// - a preset missing `light` or `dark` takes the missing side from the
 ///   built-in preset with the same id, else from the fallback preset;
+/// - a preset with a valid `primary` hex is rebuilt from that one colour
+///   (plus optional `accent`) before any per-role override applies;
 /// - a role with an invalid hex is dropped (falls back the same way);
 /// - an `active_preset` that names nothing known becomes `null`.
 abstract final class MobileThemeCodec {
@@ -55,7 +58,19 @@ abstract final class MobileThemeCodec {
     final m = item.cast<Object?, Object?>();
     final id = m['id'];
     if (id is! String || !_idRe.hasMatch(id)) return null;
-    final base = HPresets.byId(id) ?? HPresets.fallback;
+    final builtIn = HPresets.byId(id) ?? HPresets.fallback;
+    // `primary` (and optional `accent`) rebuild every brand role from one
+    // colour; per-role `light`/`dark` overrides still apply on top.
+    final primary = _hex(m['primary']);
+    final base = primary == null
+        ? builtIn
+        : HBrandScheme.preset(
+            id: id,
+            label: builtIn.label,
+            description: builtIn.description,
+            primary: primary,
+            accent: _hex(m['accent']),
+          );
     final light = _decodeScheme(m['light'], base.light, Brightness.light);
     final dark = _decodeScheme(m['dark'], base.dark, Brightness.dark);
     final label = m['label'];
@@ -71,6 +86,8 @@ abstract final class MobileThemeCodec {
       fonts: base.fonts,
     );
   }
+
+  static Color? _hex(Object? v) => v is String ? HHex.tryDecode(v) : null;
 
   static HColorScheme _decodeScheme(
     Object? raw,

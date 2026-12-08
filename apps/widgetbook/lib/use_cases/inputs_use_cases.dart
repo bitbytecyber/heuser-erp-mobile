@@ -134,6 +134,25 @@ class _DateDemoState extends State<_DateDemo> {
   );
 }
 
+@wb.UseCase(name: 'Time picker', type: HTimePicker)
+Widget timePicker(BuildContext context) => _page(const _TimeDemo());
+
+class _TimeDemo extends StatefulWidget {
+  const _TimeDemo();
+  @override
+  State<_TimeDemo> createState() => _TimeDemoState();
+}
+
+class _TimeDemoState extends State<_TimeDemo> {
+  HTimeOfDay? _value = (hour: 22, minute: 0);
+  @override
+  Widget build(BuildContext context) => HTimePicker(
+    label: 'Quiet from',
+    value: _value,
+    onChanged: (v) => setState(() => _value = v),
+  );
+}
+
 @wb.UseCase(name: 'OTP field', type: HOtpField)
 Widget otpField(BuildContext context) {
   final alphanumeric = context.knobs.boolean(label: 'Alphanumeric (8)');
@@ -235,6 +254,22 @@ Widget fileTile(BuildContext context) {
       onLater: () {},
       onRemove: () {},
       onOpen: () {},
+    ),
+  );
+}
+
+@wb.UseCase(name: 'Keypad', type: HKeypad)
+Widget keypad(BuildContext context) {
+  final decimal = context.knobs.boolean(
+    label: 'Decimal point',
+    initialValue: true,
+  );
+  final enabled = context.knobs.boolean(label: 'Enabled', initialValue: true);
+  return Padding(
+    padding: const EdgeInsets.all(HSpace.x4),
+    child: SizedBox(
+      width: 320,
+      child: HKeypad(onKey: (_) {}, decimal: decimal, enabled: enabled),
     ),
   );
 }

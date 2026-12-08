@@ -1,12 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:heuser_ds/src/components/feedback/h_status_pill.dart';
 import 'package:heuser_ds/src/foundation/h_haptics.dart';
 import 'package:heuser_ds/src/foundation/h_text.dart';
 import 'package:heuser_ds/src/theme/h_theme.dart';
-import 'package:heuser_ds/src/tokens/h_motion.dart';
-import 'package:heuser_ds/src/tokens/h_radius.dart';
 import 'package:heuser_ds/src/tokens/h_spacing.dart';
 
 /// One tab.
@@ -21,8 +19,8 @@ class HTab {
   final int badgeCount;
 }
 
-/// Equal-width tabs with a sliding underline (2–4 tabs). The tracker's
-/// To do / Documents / Application / History bar.
+/// Tabs on the iOS sliding segmented engine (2–4 tabs): the tracker's
+/// To do / Documents / Application / History bar. The thumb follows a drag.
 class HTabs extends StatelessWidget {
   /// Creates tabs.
   const HTabs({
@@ -43,88 +41,52 @@ class HTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final h = context.h;
-    final c = h.colors;
-    final n = tabs.length;
-    final alignX = n == 1 ? 0.0 : -1 + 2 * index / (n - 1);
-    return SizedBox(
-      height: 44,
-      child: Stack(
-        children: [
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: SizedBox(height: 1, child: ColoredBox(color: c.divider)),
-          ),
-          Positioned.fill(
-            child: AnimatedAlign(
-              duration: h.motion.of(h.motion.standard),
-              curve: HMotion.easeOut,
-              alignment: Alignment(alignX, 1),
-              child: FractionallySizedBox(
-                widthFactor: 1 / n,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: HSpace.x2),
-                  child: Container(
-                    height: 3,
-                    decoration: BoxDecoration(
-                      color: c.navIndicator,
-                      borderRadius: HRadius.pillAll,
+    final c = context.h.colors;
+    return CupertinoSlidingSegmentedControl<int>(
+      groupValue: index,
+      backgroundColor: c.surfaceAlt,
+      thumbColor: c.surfaceRaised,
+      padding: const EdgeInsets.all(3),
+      onValueChanged: (i) {
+        if (i == null || i == index) return;
+        unawaited(HHaptics.selection());
+        onChanged(i);
+      },
+      children: {
+        for (var i = 0; i < tabs.length; i++)
+          i: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 34),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: HSpace.x1,
+                vertical: HSpace.x1,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: HText(
+                      tabs[i].label,
+                      style: HTextStyle.labelMd,
+                      tone: i == index
+                          ? HTextTone.primary
+                          : HTextTone.secondary,
+                      maxLines: 1,
                     ),
                   ),
-                ),
+                  if (tabs[i].badgeCount > 0) ...[
+                    HSpace.hgap1,
+                    HBadge(
+                      count: tabs[i].badgeCount,
+                      tone: i == index ? HTone.brand : HTone.neutral,
+                    ),
+                  ],
+                ],
               ),
             ),
           ),
-          Row(
-            children: [
-              for (var i = 0; i < n; i++)
-                Expanded(
-                  child: Semantics(
-                    button: true,
-                    selected: i == index,
-                    label: tabs[i].label,
-                    excludeSemantics: true,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: i == index
-                          ? null
-                          : () {
-                              unawaited(HHaptics.selection());
-                              onChanged(i);
-                            },
-                      child: Center(
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(
-                              child: HText(
-                                tabs[i].label,
-                                style: HTextStyle.labelLg,
-                                tone: i == index
-                                    ? HTextTone.primary
-                                    : HTextTone.secondary,
-                                maxLines: 1,
-                              ),
-                            ),
-                            if (tabs[i].badgeCount > 0) ...[
-                              HSpace.hgap1,
-                              HBadge(
-                                count: tabs[i].badgeCount,
-                                tone: i == index ? HTone.brand : HTone.neutral,
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ],
-      ),
+      },
     );
   }
 }

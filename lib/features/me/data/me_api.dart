@@ -37,7 +37,16 @@ class MeApi {
     final body = json['data'] is Map
         ? Map<String, dynamic>.from(json['data'] as Map)
         : json;
-    return AuthUser.fromJson(body);
+    // `{user: {...}, person: {full_name, ...}, guardian}` (people/views.py).
+    final user = body['user'];
+    if (user is! Map) return AuthUser.fromJson(body);
+    final person = body['person'];
+    final fullName = person is Map ? person['full_name'] : null;
+    return AuthUser.fromJson({
+      ...Map<String, dynamic>.from(user),
+      if (fullName is String && fullName.trim().isNotEmpty)
+        'fullname': fullName,
+    });
   });
 
   /// Waffle flags: `{flags: {name: bool}}`.

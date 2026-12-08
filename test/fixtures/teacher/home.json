@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-02",
+  "classes": [
+    {
+      "id": 20365,
+      "date": "2026-12-02",
+      "starts_at": "08:00:00",
+      "ends_at": "09:00:00",
+      "period": "08:00",
+      "class": "A2 PHY – Abdul Ghani Noor",
+      "group": "A2 PHY – Abdul Ghani Noor · G1",
+      "subject": "Physics",
+      "kind": "Theory",
+      "room": "R106",
+      "online": false,
+      "cancelled": false,
+      "students": 71,
+      "substitute": false
+    },
+    {
+      "id": 26865,
+      "date": "2026-12-02",
+      "starts_at": "13:00:00",
+      "ends_at": "14:00:00",
+      "period": "13:00",
+      "class": "AS PHY – Abdul Ghani Noor",
+      "group": "AS PHY – Abdul Ghani Noor · G1",
+      "subject": "Physics",
+      "kind": "Theory",
+      "room": "R108",
+      "online": false,
+      "cancelled": false,
+      "students": 61,
+      "substitute": false
+    }
+  ],
+  "next_class": {
+    "id": 20385,
+    "date": "2026-12-03",
+    "starts_at": "08:00:00",
+    "ends_at": "09:00:00",
+    "period": "08:00",
+    "class": "A2 PHY – Abdul Ghani Noor",
+    "group": "A2 PHY – Abdul Ghani Noor · G1",
+    "subject": "Physics",
+    "kind": "Theory",
+    "room": "R106",
+    "online": false,
+    "cancelled": false,
+    "students": 71,
+    "substitute": false
+  },
+  "registers": {
+    "date": "2026-12-02",
+    "day_status": "open",
+    "sessions": [
+      {
+        "id": 20365,
+        "group": 359,
+        "group_name": "A2 PHY – Abdul Ghani Noor · G1",
+        "group_type": "teaching",
+        "course_name": "Physics",
+        "kind": "Theory",
+        "pool": "regular",
+        "period": "08:00",
+        "starts_at": "08:00:00",
+        "ends_at": "09:00:00",
+        "room": "R106",
+        "teacher": "Abdul Ghani Noor",
+        "is_online": false,
+        "marker": "Attendance Marker",
+        "your_role": "marker",
+        "state": "unmarked",
+        "roster_size": 71,
+        "tally": {
+          "present": 0,
+          "late": 0,
+          "bunk": 0,
+          "absent": 0,
+          "excused": 0,
+          "suspended": 0,
+          "held": 0
+        },
+        "actual_start": null,
+        "actual_end": null,
+        "cancellation_reason": ""
+      },
+      {
+        "id": 26865,
+        "group": 398,
+        "group_name": "AS PHY – Abdul Ghani Noor · G1",
+        "group_type": "teaching",
+        "course_name": "Physics",
+        "kind": "Theory",
+        "pool": "regular",
+        "period": "13:00",
+        "starts_at": "13:00:00",
+        "ends_at": "14:00:00",
+        "room": "R108",
+        "teacher": "Abdul Ghani Noor",
+        "is_online": false,
+        "marker": "Attendance Marker",
+        "your_role": "marker",
+        "state": "unmarked",
+        "roster_size": 61,
+        "tally": {
+          "present": 0,
+          "late": 0,
+          "bunk": 0,
+          "absent": 0,
+          "excused": 0,
+          "suspended": 0,
+          "held": 0
+        },
+        "actual_start": null,
+        "actual_end": null,
+        "cancellation_reason": ""
+      }
+    ]
+  },
+  "homework": {
+    "to_mark": 66,
+    "homework": [
+      {
+        "id": "6b6fdb0a-0fe0-431b-9654-64638dea33a6",
+        "group": 319,
+        "group_name": "A2 PHY – Abdul Ghani Noor",
+        "subject": "Physics",
+        "code": "PHY",
+        "title": "Physics: worksheet 3",
+        "description": "Questions 1–8 from the worksheet handed out in class.",
+        "assignment_type": "homework",
+        "assigned_date": "2026-11-20",
+        "due_date": "2026-11-26T18:59:00+00:00",
+        "max_marks": 20,
+        "set_by": "Abdul Ghani Noor",
+        "attachments": [],
+        "students": 71,
+        "handed_in": 56,
+        "graded": 18
+      },
+      {
+        "id": "9439ac69-bb03-4dde-a4f9-7ee3c1a100b8",
+        "group": 318,
+        "group_name": "AS PHY – Abdul Ghani Noor",
+        "subject": "Physics",
+        "code": "PHY",
+        "title": "Physics: worksheet 3",
+        "description": "Questions 1–8 from the worksheet handed out in class.",
+        "assignment_type": "homework",
+        "assigned_date": "2026-11-20",
+        "due_date": "2026-11-26T18:59:00+00:00",
+        "max_marks": 20,
+        "set_by": "Abdul Ghani Noor",
+        "attachments": [],
+        "students": 61,
+        "handed_in": 42,
+        "graded": 14
+      }
+    ]
+  },
+  "questions": {
+    "open": 0,
+    "answered": 0,
+    "resolved": 0,
+    "closed": 0,
+    "following": 0,
+    "unread": 0
+  }
+}

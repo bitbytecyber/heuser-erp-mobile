@@ -10,6 +10,7 @@ class StatusCardView extends StatelessWidget {
   const StatusCardView({
     required this.card,
     required this.collegeName,
+    this.onStudentSignIn,
     super.key,
   });
 
@@ -18,6 +19,10 @@ class StatusCardView extends StatelessWidget {
 
   /// College name for the copy.
   final String collegeName;
+
+  /// Hands off to the student's own login (Registration made it), with the
+  /// college email to prefill. Shown only once registered.
+  final ValueChanged<String>? onStudentSignIn;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +45,7 @@ class StatusCardView extends StatelessWidget {
       StatusKind.enrolled => (
         HIcons.school,
         t.enrolledTitle(name: collegeName),
-        t.enrolledBody,
+        _enrolledBody(t),
       ),
       StatusKind.readyToEnroll => (
         HIcons.checkCircle,
@@ -120,11 +125,46 @@ class StatusCardView extends StatelessWidget {
                 HText(title, style: HTextStyle.titleLg),
                 HSpace.gap1,
                 HText(body, tone: HTextTone.secondary),
+                if (_studentEmail case final email?) ...[
+                  HSpace.gap3,
+                  HButton(
+                    label: t.studentSignIn,
+                    onPressed: () => onStudentSignIn!(email),
+                  ),
+                  HSpace.gap1,
+                  HText(
+                    t.studentSignInHint,
+                    style: HTextStyle.bodySm,
+                    tone: HTextTone.secondary,
+                  ),
+                ],
               ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  String? get _studentEmail {
+    final reg = card.registration;
+    final eligible =
+        card.kind == StatusKind.enrolled && onStudentSignIn != null;
+    return eligible && reg != null && reg.isRegistered
+        ? reg.collegeEmail
+        : null;
+  }
+
+  String _enrolledBody(Translations$tracker$status$en t) {
+    final reg = card.registration;
+    if (reg == null) return t.enrolledBody;
+    if (reg.isRegistered) {
+      return t.registeredBody(
+        collegeEmail: reg.collegeEmail,
+        personalEmail: reg.personalEmail,
+      );
+    }
+    if (reg.isDeferred) return t.deferredBody(intake: reg.deferredTo);
+    return t.enrolledBody;
   }
 }

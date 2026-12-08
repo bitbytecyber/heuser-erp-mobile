@@ -16,14 +16,17 @@ import 'package:heuser_erp_mobile/features/auth/presentation/widgets/social_butt
 /// Email + password sign-in.
 class LoginPage extends StatefulWidget {
   /// Creates the page.
-  const LoginPage({super.key});
+  const LoginPage({this.initialEmail, super.key});
+
+  /// Prefilled email, e.g. the college login after Registration.
+  final String? initialEmail;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final _email = TextEditingController();
+  late final _email = TextEditingController(text: widget.initialEmail);
   final _password = TextEditingController();
   String? _emailError;
   String? _passwordError;
@@ -98,8 +101,11 @@ class _LoginPageState extends State<LoginPage> {
             onSubmitted: (_) => _submit(),
           ),
           HSpace.gap2,
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          // Wrap, not Row: at large text the two links don't fit side by
+          // side and the row overflowed; the second goes under the first.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            runSpacing: HSpace.x1,
             children: [
               HButton.ghost(
                 label: t.auth.forgotPassword,
@@ -124,8 +130,11 @@ class _LoginPageState extends State<LoginPage> {
               size: HButtonSize.lg,
             ),
             HSpace.gap2,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            // Wrap, not Row: a long college name would push the link outside
+            // its own hit area.
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 HText(
                   t.auth.noAccount(name: t.app.name),

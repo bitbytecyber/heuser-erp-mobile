@@ -1,0 +1,76 @@
+{
+  "marks": [
+    {
+      "title": "AS Physics — November test",
+      "subject": "Physics",
+      "date": "2026-11-23",
+      "kind": "Monthly Assessment",
+      "cycle": "Cycle 1",
+      "state": "sat",
+      "marks": 43.0,
+      "max_marks": 50.0,
+      "percent": 86.0,
+      "raised": false
+    },
+    {
+      "title": "AS Computer Science — November test",
+      "subject": "Computer Science",
+      "date": "2026-11-23",
+      "kind": "Monthly Assessment",
+      "cycle": "Cycle 1",
+      "state": "sat",
+      "marks": 43.0,
+      "max_marks": 50.0,
+      "percent": 86.0,
+      "raised": false
+    },
+    {
+      "title": "AS Physics — October test",
+      "subject": "Physics",
+      "date": "2026-10-28",
+      "kind": "Monthly Assessment",
+      "cycle": "Cycle 1",
+      "state": "sat",
+      "marks": 42.0,
+      "max_marks": 50.0,
+      "percent": 84.0,
+      "raised": false
+    },
+    {
+      "title": "AS Mathematics — October test",
+      "subject": "Mathematics",
+      "date": "2026-10-28",
+      "kind": "Monthly Assessment",
+      "cycle": "Cycle 1",
+      "state": "sat",
+      "marks": 42.0,
+      "max_marks": 50.0,
+      "percent": 84.0,
+      "raised": false
+    },
+    {
+      "title": "AS Computer Science — October test",
+      "subject": "Computer Science",
+      "date": "2026-10-28",
+      "kind": "Monthly Assessment",
+      "cycle": "Cycle 1",
+      "state": "sat",
+      "marks": 42.0,
+      "max_marks": 50.0,
+      "percent": 84.0,
+      "raised": false
+    }
+  ],
+  "upcoming": [
+    {
+      "title": "AS English — December test",
+      "subject": "English",
+      "date": "2026-12-07",
+      "starts_at": "09:00:00",
+      "ends_at": "10:30:00",
+      "kind": "Monthly Assessment",
+      "seat": null
+    }
+  ],
+  "promotion": null
+}

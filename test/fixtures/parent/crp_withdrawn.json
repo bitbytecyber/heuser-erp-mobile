@@ -1,0 +1,57 @@
+{
+  "places": [
+    {
+      "id": 57,
+      "crp": 59,
+      "crp_name": "Medicine readiness",
+      "group": 73,
+      "group_name": "Medicine readiness · Group 1",
+      "student": 2148,
+      "student_name": "Maryam Farooqui",
+      "std_id": "2025000017",
+      "status": "withdrawn",
+      "status_label": "Withdrawn",
+      "joined_on": "2026-10-22",
+      "counts_from": "2026-10-23",
+      "ended_on": "2026-12-01",
+      "fee_due": "0.00",
+      "hold_expires_on": null,
+      "invoice": null,
+      "figure": {
+        "delivered": 6,
+        "attended": 1,
+        "excused": 0,
+        "percent": 16.7,
+        "running_percent": 16.7,
+        "active": true,
+        "activates_in": 0,
+        "remaining": 0,
+        "best_possible": 16.7
+      },
+      "open_case": null,
+      "meetings": [
+        {
+          "id": 1126,
+          "scheduled_for": "2026-12-01T13:50:34.437637Z",
+          "status": "held",
+          "purpose": "CRP attendance below 75%",
+          "note": "Says Fridays clash with tuition."
+        }
+      ],
+      "withdrawal": {
+        "id": 15,
+        "reason": "Missed four of the first five classes.",
+        "decided_on": "2026-12-01",
+        "appeal_by": "2026-12-04",
+        "reinstated_on": null,
+        "appeal": {
+          "id": 5,
+          "status": "open",
+          "grounds": "Tuition has moved; I can attend from now on.",
+          "decision": ""
+        }
+      }
+    }
+  ],
+  "blocked": false
+}

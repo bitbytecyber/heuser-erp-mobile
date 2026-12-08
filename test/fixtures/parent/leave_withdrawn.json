@@ -1,0 +1,15 @@
+{
+  "id": 19,
+  "start_date": "2026-12-14",
+  "end_date": "2026-12-15",
+  "days": 2,
+  "reason": "Family wedding in Lahore.",
+  "status": "withdrawn",
+  "received_at": "2026-12-01T14:52:13.904170Z",
+  "via": "guardian",
+  "asked_by": "A parent",
+  "covers_assessment": false,
+  "after_absence": false,
+  "has_document": false,
+  "can_withdraw": false
+}

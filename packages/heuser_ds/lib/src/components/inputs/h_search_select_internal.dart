@@ -123,6 +123,18 @@ class _SearchSheetState<T> extends State<_SearchSheet<T>> {
                           actionLabel: widget.labels.retry,
                           onAction: _paging.refresh,
                         ),
+                        // Every indicator is ours, so the package's Material
+                        // defaults never render.
+                        newPageErrorIndicatorBuilder: (_) => HEmptyState(
+                          compact: true,
+                          icon: HIcons.offline,
+                          tone: HTone.warning,
+                          title: widget.labels.error,
+                          actionLabel: widget.labels.retry,
+                          onAction: _paging.fetchNextPage,
+                        ),
+                        noMoreItemsIndicatorBuilder: (_) =>
+                            const SizedBox.shrink(),
                       ),
                     ),
               ),

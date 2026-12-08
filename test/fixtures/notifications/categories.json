@@ -1,0 +1,1034 @@
+{
+    "ok": true,
+    "data": {
+        "count": 74,
+        "next": null,
+        "previous": null,
+        "results": [
+            {
+                "id": 13,
+                "key": "academics.exemptions",
+                "label": "Students pulled from class",
+                "description": "A department has excused students from your class, released them early or cancelled it.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 10,
+                "key": "academics.manual_day",
+                "label": "Manual day",
+                "description": "The ADM declared a manual day: work from the printed register and gate list.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 11,
+                "key": "academics.my_access",
+                "label": "My access",
+                "description": "Suspended or called to an office, and when it is lifted.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 9,
+                "key": "academics.my_attendance",
+                "label": "My attendance",
+                "description": "A class marked late, bunk or not in college, or an attendance threshold crossed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 29,
+                "key": "academics.my_counselling",
+                "label": "My counselling",
+                "description": "Your counselling sessions: when one is set, moved, cancelled or missed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 12,
+                "key": "academics.my_work",
+                "label": "My work",
+                "description": "Work for your role: requests, referrals, meetings and marks to approve.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 8,
+                "key": "academics.roster",
+                "label": "Class list changes",
+                "description": "A student joined or left one of your sections or lab groups.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 55,
+                "key": "admissions.application_submitted",
+                "label": "New Admission Application",
+                "description": "A new admission application was submitted.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 67,
+                "key": "announcement.emergency",
+                "label": "Emergency Announcement",
+                "description": "Urgent school-wide or campus emergency alerts.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "urgent",
+                "is_active": true
+            },
+            {
+                "id": 66,
+                "key": "announcement.general",
+                "label": "General Announcement",
+                "description": "School-wide or campus announcements.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 44,
+                "key": "assessment.marks_entry_pending",
+                "label": "Marks Entry Pending",
+                "description": "An exam has passed and results are still missing for a subject you teach.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 14,
+                "key": "assessment.monthly_pack",
+                "label": "Monthly academic pack",
+                "description": "The Head of Academics submitted the month's standing lists (SOP \u00a747.4).",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 42,
+                "key": "assessment.result_published",
+                "label": "Result Published",
+                "description": "A student's final assessment result was published to the parent portal.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 43,
+                "key": "assessment.result_updated",
+                "label": "Result Updated",
+                "description": "A previously published final assessment result was updated and republished.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 6,
+                "key": "assignment.daily_digest",
+                "label": "Daily Assignment Summary",
+                "description": "One daily summary of the homework, classwork and assignments posted for a student, sent after school hours.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 34,
+                "key": "assignment.due_soon",
+                "label": "Assignment Due Soon",
+                "description": "Reminder that an assignment is due tomorrow.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 31,
+                "key": "assignment.graded",
+                "label": "Assignment Graded",
+                "description": "A student's assignment submission was graded.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 30,
+                "key": "assignment.posted",
+                "label": "Assignment Posted",
+                "description": "A new assignment was posted to a class section.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 33,
+                "key": "assignment.regraded",
+                "label": "Assignment Re-graded",
+                "description": "A previously graded assignment submission had its marks or feedback changed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 35,
+                "key": "assignment.submission_missed",
+                "label": "Assignment Submission Missed",
+                "description": "A student did not submit an assignment before the due date.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 32,
+                "key": "assignment.updated",
+                "label": "Assignment Updated",
+                "description": "An existing assignment's details (due date, instructions, marks, etc.) were changed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 1,
+                "key": "assignment_query.raised",
+                "label": "Assignment Query Raised",
+                "description": "A parent asked a question about an assignment.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 4,
+                "key": "assignment_query.reopened",
+                "label": "Assignment Query Reopened",
+                "description": "A parent reopened a resolved assignment query \u2014 the teacher's suggestion did not work.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 2,
+                "key": "assignment_query.replied",
+                "label": "Assignment Query Reply",
+                "description": "A new reply was posted on an assignment query thread.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 3,
+                "key": "assignment_query.resolved",
+                "label": "Assignment Query Resolved",
+                "description": "An assignment query was marked resolved.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 36,
+                "key": "attendance.absence",
+                "label": "Student Absence",
+                "description": "A student was marked absent in class attendance.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 37,
+                "key": "attendance.absence_corrected",
+                "label": "Absence Corrected",
+                "description": "A previous class absence mark was corrected to present, late, or excused.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 38,
+                "key": "attendance.gate_check_in",
+                "label": "Gate Check-In",
+                "description": "A student checked in at the campus gate via barcode scan.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 39,
+                "key": "attendance.gate_check_out",
+                "label": "Gate Check-Out",
+                "description": "A student checked out at the campus gate via barcode scan.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 40,
+                "key": "attendance.staff_check_in",
+                "label": "Staff Check-In",
+                "description": "You checked in at the campus gate.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 41,
+                "key": "attendance.staff_check_out",
+                "label": "Staff Check-Out",
+                "description": "You checked out at the campus gate.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 51,
+                "key": "communication.direct_message",
+                "label": "Direct Message",
+                "description": "A message addressed to you personally by a member of school staff, rather than a broadcast to a group.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 49,
+                "key": "communication.ptm_request_created",
+                "label": "PTM Request Created",
+                "description": "A new parent-teacher meeting request was submitted.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 50,
+                "key": "communication.ptm_request_responded",
+                "label": "PTM Request Responded",
+                "description": "A PTM request received a school response.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 52,
+                "key": "communication.ptm_request_updated",
+                "label": "PTM Request Updated",
+                "description": "A pending PTM request was updated (subject, message, teacher, or meeting time).",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 48,
+                "key": "discipline.incident_section_staff",
+                "label": "Discipline Incident (Section Staff)",
+                "description": "A discipline record was created for a student in a section you teach.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 45,
+                "key": "discipline.record_created",
+                "label": "Discipline Record Created",
+                "description": "A public discipline record was created for a student.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 46,
+                "key": "discipline.record_resolved",
+                "label": "Discipline Record Resolved",
+                "description": "A public discipline record was resolved.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 47,
+                "key": "discipline.record_updated",
+                "label": "Discipline Record Updated",
+                "description": "A public discipline record was updated after guardians were first notified.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 5,
+                "key": "employee.birthday_wish",
+                "label": "Employee Birthday Wish",
+                "description": "A warm birthday greeting to the employee themselves \u2014 the staff counterpart of student.birthday_wish. Distinct from hr.birthday_reminder, which tells HR *about* the birthday.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "low",
+                "is_active": true
+            },
+            {
+                "id": 7,
+                "key": "exam_schedule.published",
+                "label": "Exam Schedule Published",
+                "description": "An exam timetable was published to staff and guardians.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 69,
+                "key": "finance.challan_due_soon",
+                "label": "Fee Challan Due Soon",
+                "description": "Reminder that an unpaid fee challan is due tomorrow.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 68,
+                "key": "finance.challan_published",
+                "label": "Fee Challan Published",
+                "description": "A fee challan (monthly instalment or ad-hoc charge) became visible to guardians.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 61,
+                "key": "hr.birthday_reminder",
+                "label": "Employee Birthday Reminder",
+                "description": "Reminder to HR/admin staff that an employee has a birthday today.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "low",
+                "is_active": true
+            },
+            {
+                "id": 73,
+                "key": "hr.meeting",
+                "label": "HR Meeting",
+                "description": "An HR meeting with you was scheduled, moved or cancelled, or HR asks you to the office.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 72,
+                "key": "hr.notice",
+                "label": "HR Notice",
+                "description": "A message from HR to an employee.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 62,
+                "key": "hr.student_birthday_reminder",
+                "label": "Student Birthday Reminder",
+                "description": "Reminder to HR/admin/front-office staff that a currently enrolled student has a birthday today.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "low",
+                "is_active": true
+            },
+            {
+                "id": 28,
+                "key": "intake.applicant",
+                "label": "Your application",
+                "description": "Updates on your admission application.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 22,
+                "key": "intake.application_submitted",
+                "label": "New admission application",
+                "description": "An applicant submitted an application (to AM).",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 24,
+                "key": "intake.approval",
+                "label": "Admissions approvals",
+                "description": "Offers, instalment plans, rejections and interviewer requests waiting for HOA.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 27,
+                "key": "intake.coach",
+                "label": "Sports trials",
+                "description": "Trial bookings and day-before reminders for coaches.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 23,
+                "key": "intake.interviewer",
+                "label": "Interview assignments",
+                "description": "Your interview slots, bookings and day-before reminders.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 25,
+                "key": "intake.office",
+                "label": "Admissions updates",
+                "description": "Decisions and applicant actions the admissions office should know about.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 26,
+                "key": "intake.payment",
+                "label": "Admission payments",
+                "description": "Payment evidence waiting for Finance verification.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 58,
+                "key": "library.due_date_changed",
+                "label": "Library Due Date Changed",
+                "description": "The due date on a borrowed library book was changed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 56,
+                "key": "library.due_soon",
+                "label": "Library Due Soon",
+                "description": "A borrowed library book is due back tomorrow.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 57,
+                "key": "library.overdue",
+                "label": "Library Overdue",
+                "description": "A borrowed library book is overdue.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 19,
+                "key": "parent.campus_exit",
+                "label": "Leaving college early",
+                "description": "Your child left college before their last class, on a gate pass.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 20,
+                "key": "parent.college_trip",
+                "label": "College trips",
+                "description": "A college trip planned, left on, ended early, called off, and the return.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 21,
+                "key": "parent.ladder_step",
+                "label": "Attendance and results notices",
+                "description": "A notice the college sends you about attendance, conduct or the Critical band.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 16,
+                "key": "parent.leave",
+                "label": "Leave",
+                "description": "Leave asked for your child, withdrawn, and the decision.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 18,
+                "key": "parent.schedule_change_planned",
+                "label": "Planned schedule changes",
+                "description": "Extra classes and timetable changes announced at least a day ahead.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 17,
+                "key": "parent.schedule_change_same_day",
+                "label": "Schedule changes today or tomorrow",
+                "description": "A class cancelled, moved or added at short notice, or the college closed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 15,
+                "key": "parent.status_banner",
+                "label": "Suspension and probation",
+                "description": "Your child is suspended or put on probation, and when it is lifted or cleared.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": false,
+                "priority_default": "high",
+                "is_active": true
+            },
+            {
+                "id": 54,
+                "key": "staff_leave.leave_request_decided",
+                "label": "Leave Request Decided",
+                "description": "A leave/excuse request was approved or rejected.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push",
+                    "email"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 53,
+                "key": "staff_leave.leave_request_submitted",
+                "label": "Leave Request Submitted",
+                "description": "A staff or student leave/excuse request was submitted and awaits a decision.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 63,
+                "key": "student.birthday_wish",
+                "label": "Student Birthday Wish",
+                "description": "A warm birthday greeting to guardians \u2014 friendly and celebratory, not an operational staff reminder.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "low",
+                "is_active": true
+            },
+            {
+                "id": 64,
+                "key": "student.section_changed",
+                "label": "Student Section Changed",
+                "description": "Tells guardians and the student that the student moved to a different section of the same class.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 65,
+                "key": "student.section_changed_staff",
+                "label": "Student Section Changed (Teachers)",
+                "description": "Tells teachers of the old and new section that a student moved between sections of the same class.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "low",
+                "is_active": true
+            },
+            {
+                "id": 70,
+                "key": "support.ticket_created",
+                "label": "Support Ticket Raised",
+                "description": "A new support ticket was opened and needs an owner.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 71,
+                "key": "support.ticket_resolved",
+                "label": "Support Ticket Resolved",
+                "description": "A support ticket you raised was marked resolved or closed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 74,
+                "key": "system.test",
+                "label": "System Test",
+                "description": "Manual test notification smoke check.",
+                "default_transports": [
+                    "in_app",
+                    "websocket"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "low",
+                "is_active": true
+            },
+            {
+                "id": 59,
+                "key": "timetable.published",
+                "label": "Timetable Published",
+                "description": "A section weekly timetable was published.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            },
+            {
+                "id": 60,
+                "key": "timetable.updated",
+                "label": "Timetable Updated",
+                "description": "A published section weekly timetable had its entries changed.",
+                "default_transports": [
+                    "in_app",
+                    "websocket",
+                    "push"
+                ],
+                "allow_user_disable": true,
+                "priority_default": "normal",
+                "is_active": true
+            }
+        ]
+    },
+    "meta": {
+        "request_id": "d801ace4a1b7420cba6f7c4877b0cb34"
+    }
+}

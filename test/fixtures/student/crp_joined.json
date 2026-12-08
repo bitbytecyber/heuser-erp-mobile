@@ -1,0 +1,19 @@
+{
+    "id": 45,
+    "crp": 44,
+    "crp_name": "Engineering pathways",
+    "group": 55,
+    "group_name": "Engineering pathways · Group 1",
+    "student": 10,
+    "student_name": "Zainab Bukhari",
+    "std_id": "2026000010",
+    "status": "held",
+    "status_label": "Seat held — awaiting payment",
+    "joined_on": "2026-11-30",
+    "counts_from": "2026-12-09",
+    "ended_on": null,
+    "fee_due": "4000.00",
+    "hold_expires_on": "2026-12-07",
+    "invoice": "INV-2026-000005",
+    "can_leave": true
+}

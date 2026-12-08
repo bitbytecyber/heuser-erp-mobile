@@ -1,0 +1,48 @@
+{
+ "id": 65,
+ "student": 2266,
+ "kind": "academic",
+ "kind_label": "Academic",
+ "session_type": "academic",
+ "status": "held",
+ "status_label": "Held",
+ "topic": "Mobile check-in (2B test)",
+ "scheduled_at": null,
+ "place": "",
+ "held_on": "2026-12-02",
+ "counsellor": "Sadia Rehman",
+ "counsellor_id": 3109,
+ "student_note": "Keep up the reading plan; see me again in two weeks.",
+ "private_note": "PRIVATE-2B: worried about sleep before exams; parents not told.",
+ "private_hidden": false,
+ "notes": "PRIVATE-2B: worried about sleep before exams; parents not told.",
+ "follow_up_on": null,
+ "cancel_reason": "",
+ "repeat_of": null,
+ "change_request": null,
+ "duration_minutes": 30,
+ "excuse_problem": null,
+ "can": {
+  "act": false,
+  "edit_notes": true,
+  "repeat": true,
+  "share": true,
+  "commit": true
+ },
+ "editable_until": "2026-12-09",
+ "excused_classes": [],
+ "log": [
+  {
+   "action": "recorded",
+   "by": "Sadia Rehman",
+   "at": "2026-12-02T11:05:03.983376Z",
+   "detail": {
+    "held_on": "2026-12-02"
+   }
+  }
+ ],
+ "shares": [],
+ "commitments": [],
+ "student_name": "Ahmed Abbasi",
+ "std_id": "2025000135"
+}

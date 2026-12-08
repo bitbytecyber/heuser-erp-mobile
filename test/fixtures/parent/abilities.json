@@ -1,0 +1,435 @@
+{
+  "version": "0:7241bfb27ed9c5a1d86dc915d3d49d1675c7047b",
+  "is_superuser": false,
+  "roles": [
+    {
+      "slug": "parent",
+      "name": "Parent / Guardian",
+      "campus_id": 1,
+      "portal": "parent"
+    }
+  ],
+  "portals": {
+    "default_portal_code": "parent",
+    "routes": [
+      {
+        "portal_code": "parent",
+        "portal_label": "Parent portal",
+        "default_route": "/parent",
+        "role_slug": "parent"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "key": "announcement.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "assessment.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "assignment.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "assignment_submission.submit",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "assignment_submission.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "attendance.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "class_subject.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "dashboard.view_parent",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "device_token.manage",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "discipline_record.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "fee_challan.view_own_child",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "gallery.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "leave_request.add",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "leave_request.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "notification.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "notification_preference.manage",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "ptmrequest.add",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "ptmrequest.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "score.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "student.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "timetable.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "topic.view",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "user.change_own_profile",
+      "campus_ids": [
+        1
+      ]
+    },
+    {
+      "key": "ward_academics.view",
+      "campus_ids": [
+        1
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "action": "read",
+      "subject": "Announcement",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Assessment",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Assignment",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "submit",
+      "subject": "AssignmentSubmission",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "AssignmentSubmission",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Attendance",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "ClassSubject",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "view_parent",
+      "subject": "Dashboard",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "manage",
+      "subject": "DeviceToken",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "DisciplineRecord",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "view_own_child",
+      "subject": "FeeChallan",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Gallery",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "create",
+      "subject": "LeaveRequest",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "LeaveRequest",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Notification",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "manage",
+      "subject": "NotificationPreference",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "create",
+      "subject": "PTMRequest",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "PTMRequest",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Score",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Student",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Timetable",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "Topic",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "change_own_profile",
+      "subject": "User",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "action": "read",
+      "subject": "WardAcademics",
+      "conditions": {
+        "campus_id": {
+          "$in": [
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,15 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
-import 'package:heuser_ds/src/components/buttons/h_pressable.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:heuser_ds/src/foundation/h_haptics.dart';
 import 'package:heuser_ds/src/foundation/h_text.dart';
 import 'package:heuser_ds/src/theme/h_theme.dart';
-import 'package:heuser_ds/src/tokens/h_motion.dart';
-import 'package:heuser_ds/src/tokens/h_radius.dart';
 import 'package:heuser_ds/src/tokens/h_spacing.dart';
 
-/// Toggle switch (settings rows, "I am a private candidate").
+/// Toggle switch (settings rows, "I am a private candidate"): native drag
+/// and thumb physics from `CupertinoSwitch`, brand colours from the theme.
 class HSwitch extends StatelessWidget {
   /// Creates a switch.
   const HSwitch({
@@ -41,48 +39,20 @@ class HSwitch extends StatelessWidget {
     final h = context.h;
     final c = h.colors;
     final active = enabled && onChanged != null;
-    final track = HPressable(
-      isButton: false,
-      haptic: false,
-      pressedScale: 1,
-      enabled: active,
-      onPressed: active
-          ? () {
+    // CupertinoSwitch is the engine (drag, spring and thumb physics); the
+    // H theme paints it.
+    final track = CupertinoSwitch(
+      value: value,
+      onChanged: active
+          ? (v) {
               unawaited(HHaptics.selection());
-              onChanged!(!value);
+              onChanged!(v);
             }
           : null,
-      builder: (context, state) => Semantics(
-        toggled: value,
-        child: AnimatedContainer(
-          duration: h.motion.of(h.motion.standard),
-          curve: HMotion.easeOut,
-          width: 48,
-          height: 28,
-          padding: const EdgeInsets.all(3),
-          decoration: BoxDecoration(
-            color: !active ? c.outlineSoft : (value ? c.brand : c.outline),
-            borderRadius: HRadius.pillAll,
-            boxShadow: state.focused
-                ? [BoxShadow(color: c.focusRing, spreadRadius: 3)]
-                : const [],
-          ),
-          child: AnimatedAlign(
-            duration: h.motion.of(h.motion.standard),
-            curve: HMotion.easeOut,
-            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-            child: Container(
-              width: 22,
-              height: 22,
-              decoration: BoxDecoration(
-                color: c.surfaceRaised,
-                shape: BoxShape.circle,
-                boxShadow: h.elevation.raised,
-              ),
-            ),
-          ),
-        ),
-      ),
+      activeTrackColor: c.brand,
+      inactiveTrackColor: c.outline,
+      thumbColor: c.surfaceRaised,
+      focusColor: c.focusRing,
     );
     if (label == null) return track;
     return MergeSemantics(

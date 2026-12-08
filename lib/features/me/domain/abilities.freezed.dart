@@ -295,7 +295,9 @@ as String,
 /// @nodoc
 mixin _$Abilities {
 
- String get version;@JsonKey(name: 'is_superuser') bool get isSuperuser; List<RoleMeta> get roles;@JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson) Set<String> get capabilities;@JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) String? get defaultPortalCode;
+ String get version;@JsonKey(name: 'is_superuser') bool get isSuperuser; List<RoleMeta> get roles;@JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson) Set<String> get capabilities;@JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) String? get defaultPortalCode;/// Every portal code the account's roles open (`portals.routes`), in
+/// the server's order. Read from the same `portals` block.
+@JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf) List<String> get portalCodes;
 /// Create a copy of Abilities
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,20 +311,20 @@ $AbilitiesCopyWith<Abilities> get copyWith => _$AbilitiesCopyWithImpl<Abilities>
 @override
 bool operator ==(Object other) {
   final _this = this as Abilities;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Abilities&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.isSuperuser, _this.isSuperuser) || other.isSuperuser == _this.isSuperuser)&&const DeepCollectionEquality().equals(other.roles, _this.roles)&&const DeepCollectionEquality().equals(other.capabilities, _this.capabilities)&&(identical(other.defaultPortalCode, _this.defaultPortalCode) || other.defaultPortalCode == _this.defaultPortalCode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Abilities&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.isSuperuser, _this.isSuperuser) || other.isSuperuser == _this.isSuperuser)&&const DeepCollectionEquality().equals(other.roles, _this.roles)&&const DeepCollectionEquality().equals(other.capabilities, _this.capabilities)&&(identical(other.defaultPortalCode, _this.defaultPortalCode) || other.defaultPortalCode == _this.defaultPortalCode)&&const DeepCollectionEquality().equals(other.portalCodes, _this.portalCodes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Abilities;
-  return Object.hash(runtimeType,_this.version,_this.isSuperuser,const DeepCollectionEquality().hash(_this.roles),const DeepCollectionEquality().hash(_this.capabilities),_this.defaultPortalCode);
+  return Object.hash(runtimeType,_this.version,_this.isSuperuser,const DeepCollectionEquality().hash(_this.roles),const DeepCollectionEquality().hash(_this.capabilities),_this.defaultPortalCode,const DeepCollectionEquality().hash(_this.portalCodes));
 }
 
 @override
 String toString() {
   final _this = this as Abilities;
-  return 'Abilities(version: ${_this.version}, isSuperuser: ${_this.isSuperuser}, roles: ${_this.roles}, capabilities: ${_this.capabilities}, defaultPortalCode: ${_this.defaultPortalCode})';
+  return 'Abilities(version: ${_this.version}, isSuperuser: ${_this.isSuperuser}, roles: ${_this.roles}, capabilities: ${_this.capabilities}, defaultPortalCode: ${_this.defaultPortalCode}, portalCodes: ${_this.portalCodes})';
 }
 
 
@@ -333,7 +335,7 @@ abstract mixin class $AbilitiesCopyWith<$Res>  {
   factory $AbilitiesCopyWith(Abilities value, $Res Function(Abilities) _then) = _$AbilitiesCopyWithImpl;
 @useResult
 $Res call({
- String version,@JsonKey(name: 'is_superuser') bool isSuperuser, List<RoleMeta> roles,@JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson) Set<String> capabilities,@JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) String? defaultPortalCode
+ String version,@JsonKey(name: 'is_superuser') bool isSuperuser, List<RoleMeta> roles,@JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson) Set<String> capabilities,@JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) String? defaultPortalCode,@JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf) List<String> portalCodes
 });
 
 
@@ -350,14 +352,15 @@ class _$AbilitiesCopyWithImpl<$Res>
 
 /// Create a copy of Abilities
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? isSuperuser = null,Object? roles = null,Object? capabilities = null,Object? defaultPortalCode = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? version = null,Object? isSuperuser = null,Object? roles = null,Object? capabilities = null,Object? defaultPortalCode = freezed,Object? portalCodes = null,}) {
   return _then(Abilities(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as String,isSuperuser: null == isSuperuser ? _self.isSuperuser : isSuperuser // ignore: cast_nullable_to_non_nullable
 as bool,roles: null == roles ? _self.roles : roles // ignore: cast_nullable_to_non_nullable
 as List<RoleMeta>,capabilities: null == capabilities ? _self.capabilities : capabilities // ignore: cast_nullable_to_non_nullable
 as Set<String>,defaultPortalCode: freezed == defaultPortalCode ? _self.defaultPortalCode : defaultPortalCode // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,portalCodes: null == portalCodes ? _self.portalCodes : portalCodes // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -442,10 +445,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String version, @JsonKey(name: 'is_superuser')  bool isSuperuser,  List<RoleMeta> roles, @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson)  String? defaultPortalCode)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String version, @JsonKey(name: 'is_superuser')  bool isSuperuser,  List<RoleMeta> roles, @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson)  String? defaultPortalCode, @JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf)  List<String> portalCodes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Abilities() when $default != null:
-return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_that.defaultPortalCode);case _:
+return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_that.defaultPortalCode,_that.portalCodes);case _:
   return orElse();
 
 }
@@ -463,10 +466,10 @@ return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String version, @JsonKey(name: 'is_superuser')  bool isSuperuser,  List<RoleMeta> roles, @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson)  String? defaultPortalCode)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String version, @JsonKey(name: 'is_superuser')  bool isSuperuser,  List<RoleMeta> roles, @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson)  String? defaultPortalCode, @JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf)  List<String> portalCodes)  $default,) {final _that = this;
 switch (_that) {
 case _Abilities():
-return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_that.defaultPortalCode);case _:
+return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_that.defaultPortalCode,_that.portalCodes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -483,10 +486,10 @@ return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String version, @JsonKey(name: 'is_superuser')  bool isSuperuser,  List<RoleMeta> roles, @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson)  String? defaultPortalCode)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String version, @JsonKey(name: 'is_superuser')  bool isSuperuser,  List<RoleMeta> roles, @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson)  String? defaultPortalCode, @JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf)  List<String> portalCodes)?  $default,) {final _that = this;
 switch (_that) {
 case _Abilities() when $default != null:
-return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_that.defaultPortalCode);case _:
+return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_that.defaultPortalCode,_that.portalCodes);case _:
   return null;
 
 }
@@ -498,7 +501,7 @@ return $default(_that.version,_that.isSuperuser,_that.roles,_that.capabilities,_
 @JsonSerializable()
 
 class _Abilities extends Abilities {
-  const _Abilities({this.version = '', @JsonKey(name: 'is_superuser') this.isSuperuser = false,  List<RoleMeta> roles = const <RoleMeta>[], @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities = const <String>{}, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) this.defaultPortalCode}): _roles = roles,_capabilities = capabilities,super._();
+  const _Abilities({this.version = '', @JsonKey(name: 'is_superuser') this.isSuperuser = false,  List<RoleMeta> roles = const <RoleMeta>[], @JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson)  Set<String> capabilities = const <String>{}, @JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) this.defaultPortalCode, @JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf)  List<String> portalCodes = const <String>[]}): _roles = roles,_capabilities = capabilities,_portalCodes = portalCodes,super._();
   factory _Abilities.fromJson(Map<String, dynamic> json) => _$AbilitiesFromJson(json);
 
 @override@JsonKey() final  String version;
@@ -518,6 +521,17 @@ class _Abilities extends Abilities {
 }
 
 @override@JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) final  String? defaultPortalCode;
+/// Every portal code the account's roles open (`portals.routes`), in
+/// the server's order. Read from the same `portals` block.
+ final  List<String> _portalCodes;
+/// Every portal code the account's roles open (`portals.routes`), in
+/// the server's order. Read from the same `portals` block.
+@override@JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf) List<String> get portalCodes {
+  if (_portalCodes is EqualUnmodifiableListView) return _portalCodes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_portalCodes);
+}
+
 
 /// Create a copy of Abilities
 /// with the given fields replaced by the non-null parameter values.
@@ -532,18 +546,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Abilities&&(identical(other.version, version) || other.version == version)&&(identical(other.isSuperuser, isSuperuser) || other.isSuperuser == isSuperuser)&&const DeepCollectionEquality().equals(other.roles, _roles)&&const DeepCollectionEquality().equals(other.capabilities, _capabilities)&&(identical(other.defaultPortalCode, defaultPortalCode) || other.defaultPortalCode == defaultPortalCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Abilities&&(identical(other.version, version) || other.version == version)&&(identical(other.isSuperuser, isSuperuser) || other.isSuperuser == isSuperuser)&&const DeepCollectionEquality().equals(other.roles, _roles)&&const DeepCollectionEquality().equals(other.capabilities, _capabilities)&&(identical(other.defaultPortalCode, defaultPortalCode) || other.defaultPortalCode == defaultPortalCode)&&const DeepCollectionEquality().equals(other.portalCodes, _portalCodes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,version,isSuperuser,const DeepCollectionEquality().hash(_roles),const DeepCollectionEquality().hash(_capabilities),defaultPortalCode);
+    return Object.hash(runtimeType,version,isSuperuser,const DeepCollectionEquality().hash(_roles),const DeepCollectionEquality().hash(_capabilities),defaultPortalCode,const DeepCollectionEquality().hash(_portalCodes));
 }
 
 @override
 String toString() {
-    return 'Abilities(version: $version, isSuperuser: $isSuperuser, roles: $roles, capabilities: $capabilities, defaultPortalCode: $defaultPortalCode)';
+    return 'Abilities(version: $version, isSuperuser: $isSuperuser, roles: $roles, capabilities: $capabilities, defaultPortalCode: $defaultPortalCode, portalCodes: $portalCodes)';
 }
 
 
@@ -554,7 +568,7 @@ abstract mixin class _$AbilitiesCopyWith<$Res> implements $AbilitiesCopyWith<$Re
   factory _$AbilitiesCopyWith(_Abilities value, $Res Function(_Abilities) _then) = __$AbilitiesCopyWithImpl;
 @override @useResult
 $Res call({
- String version,@JsonKey(name: 'is_superuser') bool isSuperuser, List<RoleMeta> roles,@JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson) Set<String> capabilities,@JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) String? defaultPortalCode
+ String version,@JsonKey(name: 'is_superuser') bool isSuperuser, List<RoleMeta> roles,@JsonKey(fromJson: _capabilityKeys, toJson: _capabilityKeysToJson) Set<String> capabilities,@JsonKey(name: 'portals', fromJson: _defaultPortal, toJson: _defaultPortalToJson) String? defaultPortalCode,@JsonKey(name: 'portal_codes', readValue: _readPortalCodes, fromJson: _portalCodesOf) List<String> portalCodes
 });
 
 
@@ -571,14 +585,15 @@ class __$AbilitiesCopyWithImpl<$Res>
 
 /// Create a copy of Abilities
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? isSuperuser = null,Object? roles = null,Object? capabilities = null,Object? defaultPortalCode = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? version = null,Object? isSuperuser = null,Object? roles = null,Object? capabilities = null,Object? defaultPortalCode = freezed,Object? portalCodes = null,}) {
   return _then(_Abilities(
 version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as String,isSuperuser: null == isSuperuser ? _self.isSuperuser : isSuperuser // ignore: cast_nullable_to_non_nullable
 as bool,roles: null == roles ? _self._roles : roles // ignore: cast_nullable_to_non_nullable
 as List<RoleMeta>,capabilities: null == capabilities ? _self._capabilities : capabilities // ignore: cast_nullable_to_non_nullable
 as Set<String>,defaultPortalCode: freezed == defaultPortalCode ? _self.defaultPortalCode : defaultPortalCode // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,portalCodes: null == portalCodes ? _self._portalCodes : portalCodes // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

@@ -1,0 +1,77 @@
+{
+    "count": 8,
+    "items": [
+        {
+            "id": 6,
+            "title": "A Brief History of Time",
+            "author": "Stephen Hawking",
+            "classification_no": "523.1 HAW",
+            "accession_no": "HC-1006",
+            "available": 2,
+            "total_stock": 2
+        },
+        {
+            "id": 1,
+            "title": "Cambridge International AS & A Level Chemistry",
+            "author": "Peter Cann, Peter Hughes",
+            "classification_no": "540 CAN",
+            "accession_no": "HC-1001",
+            "available": 3,
+            "total_stock": 4
+        },
+        {
+            "id": 2,
+            "title": "Computer Science for Cambridge International AS & A Level",
+            "author": "David Watson, Helen Williams",
+            "classification_no": "004 WAT",
+            "accession_no": "HC-1002",
+            "available": 2,
+            "total_stock": 3
+        },
+        {
+            "id": 4,
+            "title": "Frankly Accounting: AS Level",
+            "author": "Hamid Iqbal",
+            "classification_no": "657 IQB",
+            "accession_no": "HC-1004",
+            "available": 2,
+            "total_stock": 2
+        },
+        {
+            "id": 3,
+            "title": "Media Studies: The Essential Introduction",
+            "author": "Philip Rayner, Peter Wall",
+            "classification_no": "302.23 RAY",
+            "accession_no": "HC-1003",
+            "available": 1,
+            "total_stock": 2
+        },
+        {
+            "id": 8,
+            "title": "Physics for Cambridge International AS & A Level",
+            "author": "David Sang, Graham Jones",
+            "classification_no": "530 SAN",
+            "accession_no": "HC-1008",
+            "available": 4,
+            "total_stock": 4
+        },
+        {
+            "id": 7,
+            "title": "Sapiens: A Brief History of Humankind",
+            "author": "Yuval Noah Harari",
+            "classification_no": "909 HAR",
+            "accession_no": "HC-1007",
+            "available": 2,
+            "total_stock": 2
+        },
+        {
+            "id": 5,
+            "title": "The Kite Runner",
+            "author": "Khaled Hosseini",
+            "classification_no": "823 HOS",
+            "accession_no": "HC-1005",
+            "available": 2,
+            "total_stock": 3
+        }
+    ]
+}

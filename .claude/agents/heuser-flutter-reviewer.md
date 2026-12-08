@@ -14,8 +14,17 @@ restyle working code and do not pad the report. If the change is clean, say so.
 ### 1. Theme discipline (`.claude/rules/theme-rules.md`)
 - Literal `Color(`, `Colors.`, `TextStyle(`, `EdgeInsets`, `BorderRadius`,
   `Duration(` in `lib/` or `apps/` instead of `context.h` / `HSpace` / `HRadius` / `h.motion`.
-- `package:flutter/material.dart` or `cupertino.dart` imported outside
+- Any `package:flutter/material.dart` import (Material is not used at all), or
+  `cupertino.dart` imported outside
   `packages/heuser_ds/lib/src/{theme/bridge,components,foundation}` and `lib/app/app.dart`.
+- A third-party widget left on its Material default builder/indicator.
+- `CupertinoColors` / `CupertinoDynamicColor` anywhere, or a Cupertino widget in
+  the DS left on its default (iOS system) colours instead of `h.colors`.
+- A push route built as `CustomTransitionPage` instead of `HPage` (loses the
+  native edge swipe-back), or a page that can lose data on swipe-back without
+  a `PopScope`.
+- An interruptible interaction (press, toggle, thumb, progress) animated with a
+  fixed-duration tween instead of `HSpringBuilder`.
 - A new `h_*.dart` component without a Widgetbook use-case and a golden test.
 - A preset or role added without the contrast test and DESIGN.md row.
 

@@ -1,0 +1,89 @@
+{
+    "ok": true,
+    "data": {
+        "count": 4,
+        "next": null,
+        "previous": null,
+        "results": [
+            {
+                "id": 5,
+                "notification_id": "bb2b8567-b083-41d3-bf03-84cf54b6da1d",
+                "category_key": "academics.my_counselling",
+                "category_label": "My counselling",
+                "title": "Counselling session moved",
+                "body": "Your session with Ms Ayesha is now on Wednesday at 11:00.",
+                "payload": {},
+                "priority": "normal",
+                "content_type_id": null,
+                "object_id": null,
+                "attachments": [],
+                "is_read": false,
+                "read_at": null,
+                "is_dismissed": false,
+                "dismissed_at": null,
+                "clicked_at": null,
+                "created_at": "2026-11-30T01:39:03.314592+05:00"
+            },
+            {
+                "id": 3,
+                "notification_id": "0146d3a8-17f8-4601-b941-939aa31f2bc6",
+                "category_key": "timetable.updated",
+                "category_label": "Timetable Updated",
+                "title": "Your timetable changed",
+                "body": "Thursday's Physics moves to Room B-12.",
+                "payload": {},
+                "priority": "normal",
+                "content_type_id": null,
+                "object_id": null,
+                "attachments": [],
+                "is_read": false,
+                "read_at": null,
+                "is_dismissed": false,
+                "dismissed_at": null,
+                "clicked_at": null,
+                "created_at": "2026-11-30T01:39:03.312983+05:00"
+            },
+            {
+                "id": 2,
+                "notification_id": "05f7ea9c-13c5-4e2b-9119-ea26b31648d6",
+                "category_key": "library.due_soon",
+                "category_label": "Library Due Soon",
+                "title": "Book due back tomorrow",
+                "body": "\"Organic Chemistry\" is due back at the library tomorrow.",
+                "payload": {},
+                "priority": "normal",
+                "content_type_id": null,
+                "object_id": null,
+                "attachments": [],
+                "is_read": false,
+                "read_at": null,
+                "is_dismissed": false,
+                "dismissed_at": null,
+                "clicked_at": null,
+                "created_at": "2026-11-30T01:39:03.311906+05:00"
+            },
+            {
+                "id": 1,
+                "notification_id": "1ba055ba-96ec-423a-94cb-6b4831703874",
+                "category_key": "announcement.general",
+                "category_label": "General Announcement",
+                "title": "College closes early on Friday",
+                "body": "Classes end at 12:30 for the staff development session.",
+                "payload": {},
+                "priority": "normal",
+                "content_type_id": null,
+                "object_id": null,
+                "attachments": [],
+                "is_read": false,
+                "read_at": null,
+                "is_dismissed": false,
+                "dismissed_at": null,
+                "clicked_at": null,
+                "created_at": "2026-11-30T01:39:03.310142+05:00"
+            }
+        ]
+    },
+    "meta": {
+        "request_id": "5366d1d56d3247e8a23558f877e23ad8"
+    }
+}

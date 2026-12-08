@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "id": "0000131",
+      "subject": "Can't open my October report",
+      "status": "Open",
+      "priority": "Medium",
+      "opened_at": "2026-12-01T19:00:00Z",
+      "first_responded_at": null,
+      "resolved_at": null,
+      "requester": {
+        "user_id": "1667",
+        "name": "Talha Naqvi",
+        "email": "student.2026000002@heuser.test",
+        "phone": "",
+        "admission_no": "2026000002"
+      }
+    },
+    {
+      "id": "0000127",
+      "subject": "Fee challan shows last month",
+      "status": "Replied",
+      "priority": "Medium",
+      "opened_at": "2026-11-27T19:00:00Z",
+      "first_responded_at": null,
+      "resolved_at": null,
+      "requester": {
+        "user_id": "",
+        "name": "",
+        "email": "",
+        "phone": "+92 300 0000000",
+        "admission_no": ""
+      }
+    },
+    {
+      "id": "0000119",
+      "subject": "Gate card not working",
+      "status": "Resolved",
+      "priority": "Low",
+      "opened_at": "2026-11-19T19:00:00Z",
+      "first_responded_at": null,
+      "resolved_at": "2026-11-21T05:00:00Z",
+      "requester": {
+        "user_id": "1667",
+        "name": "Talha Naqvi",
+        "email": "student.2026000002@heuser.test",
+        "phone": "",
+        "admission_no": "2026000002"
+      }
+    }
+  ]
+}

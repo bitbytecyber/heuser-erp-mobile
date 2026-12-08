@@ -1,0 +1,7 @@
+{
+  "code": "past_date",
+  "detail": "Leave is asked for before the day, so it can start tomorrow at the earliest. For a day already missed, the Academics Office decides on documents.",
+  "details": {
+    "field": "start_date"
+  }
+}

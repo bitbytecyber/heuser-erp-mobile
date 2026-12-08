@@ -1,0 +1,12 @@
+{
+    "ok": false,
+    "error": "VALIDATION_ERROR",
+    "code": "VALIDATION_ERROR",
+    "message": "preferences[0].enabled: Category 'announcement.emergency' cannot be disabled by users.",
+    "meta": {
+        "request_id": "0522b4f65efe484187452578d3d9ea6f"
+    },
+    "details": {
+        "preferences[0].enabled": "Category 'announcement.emergency' cannot be disabled by users."
+    }
+}

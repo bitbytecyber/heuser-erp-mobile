@@ -1,0 +1,29 @@
+{
+ "ok": true,
+ "data": {
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": 1,
+    "name": "Heuser College",
+    "code": "HEUSER",
+    "short_code": "HC",
+    "timezone": "Asia/Karachi",
+    "settings": {},
+    "is_active": true,
+    "address": "",
+    "phone": "",
+    "academic_years_count": 6,
+    "active_year_id": 2,
+    "students_count": 1416,
+    "teachers_count": 3,
+    "bank_detail": null
+   }
+  ]
+ },
+ "meta": {
+  "request_id": "50ee7a2ee87441198bb812b5f3db5174"
+ }
+}

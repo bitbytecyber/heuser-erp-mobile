@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "id": 56,
+      "category_label": "Drop only",
+      "what": "drop Business Studies",
+      "submitted_at": "2026-11-18T05:00:00.000223Z",
+      "stage_label": "Decision issued",
+      "student_status": "Decision issued: refused",
+      "outcome": "refused",
+      "outcome_label": "Refused",
+      "rule": "§21.3",
+      "effective_on": null,
+      "issued_at": "2026-11-29T05:00:00.101555Z",
+      "withdrawn_at": null,
+      "appeal_outcome": null
+    }
+  ]
+}

@@ -49,8 +49,16 @@ sealed class Failure with _$Failure {
   /// 429.
   const factory Failure.rateLimited() = RateLimited;
 
-  /// 503 `{code: "module_disabled"}`: the admissions module is switched off.
-  const factory Failure.moduleDisabled({required String code}) = ModuleDisabled;
+  /// allauth `401` on a live session: a sensitive account action needs the
+  /// user to confirm who they are first. [flows] are allauth's flow ids
+  /// (`reauthenticate` = password, `mfa_reauthenticate` = authenticator code).
+  const factory Failure.reauthenticationRequired({
+    @Default(<String>[]) List<String> flows,
+  }) = ReauthenticationRequired;
+
+  /// 503 `{code: "module_disabled", module}`: that module is switched off.
+  const factory Failure.moduleDisabled({required String code, String? module}) =
+      ModuleDisabled;
 
   /// Other 5xx.
   const factory Failure.server({int? status}) = Server;

@@ -1,0 +1,34 @@
+{
+  "access": "full",
+  "leave": [
+    {
+      "id": 18,
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "days": 1,
+      "reason": "Family wedding out of town.",
+      "status": "pending",
+      "received_at": "2026-12-01T13:45:35.651520Z",
+      "via": "guardian",
+      "asked_by": "A parent",
+      "covers_assessment": false,
+      "after_absence": false,
+      "has_document": false,
+      "can_withdraw": true
+    }
+  ],
+  "absences": [
+    {
+      "id": 1028,
+      "date": "2026-12-01",
+      "status": "open",
+      "documents_received_on": null,
+      "decision": "",
+      "counts": true,
+      "running_count": 1,
+      "documents": [],
+      "documents_due_by": "2026-12-03",
+      "can_send_documents": true
+    }
+  ]
+}

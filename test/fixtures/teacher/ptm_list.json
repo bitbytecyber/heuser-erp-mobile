@@ -1,0 +1,42 @@
+{
+ "count": 1,
+ "next": null,
+ "previous": null,
+ "results": [
+  {
+   "id": "41b35846-01a7-44d7-860a-504b6c189c19",
+   "campus": 1,
+   "campus_name": "Heuser College",
+   "academic_year": 2,
+   "academic_year_name": "2026-27",
+   "student": 2266,
+   "student_name": "Ahmed Abbasi",
+   "student_avatar": null,
+   "student_std_id": "2025000135",
+   "guardian": null,
+   "guardian_name": null,
+   "guardians": [
+    2265
+   ],
+   "guardian_names": [
+    "Faris Abbasi"
+   ],
+   "requester_name": "Abdul Ghani Noor",
+   "given_email": "abdul.ghani.noor@heuser.test",
+   "teacher": 70,
+   "teacher_name": "Abdul Ghani Noor",
+   "subject": "Physics progress",
+   "message": "Could we meet to talk about the November test?",
+   "action": "general_update",
+   "action_display": "General Update",
+   "ptm_time": null,
+   "status": "pending",
+   "admin_comment": "",
+   "responded_by": null,
+   "responded_by_name": null,
+   "responded_at": null,
+   "created_at": "2026-12-02T03:38:47.510229+05:00",
+   "updated_at": "2026-12-02T03:38:47.510248+05:00"
+  }
+ ]
+}

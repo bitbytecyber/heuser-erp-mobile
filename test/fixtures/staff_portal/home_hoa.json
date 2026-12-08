@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-02",
+ "campus": {
+  "id": 1,
+  "name": "Heuser College"
+ },
+ "board": {
+  "date": "2026-12-02",
+  "as_of": "2026-12-02T18:36:30.172681+05:00",
+  "totals": {
+   "strength": 1415,
+   "in": 0,
+   "out": 0,
+   "late": 0,
+   "absent": 1415,
+   "leave": 0
+  },
+  "groups": [
+   {
+    "key": "p16",
+    "label": "A2 Level",
+    "strength": 700,
+    "in": 0,
+    "out": 0,
+    "late": 0,
+    "absent": 700,
+    "leave": 0
+   },
+   {
+    "key": "p15",
+    "label": "AS Level",
+    "strength": 715,
+    "in": 0,
+    "out": 0,
+    "late": 0,
+    "absent": 715,
+    "leave": 0
+   }
+  ]
+ },
+ "register": {
+  "percent": null,
+  "classes": 99,
+  "classes_marked": 0
+ },
+ "approvals": {
+  "kinds": [
+   "leave",
+   "tutor",
+   "crp_appeal"
+  ],
+  "counts": {
+   "leave": 2,
+   "tutor": 2,
+   "crp_appeal": 1
+  },
+  "total": 5
+ },
+ "admissions": null
+}

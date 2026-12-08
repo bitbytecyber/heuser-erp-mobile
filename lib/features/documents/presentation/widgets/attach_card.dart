@@ -4,11 +4,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:heuser_ds/heuser_ds.dart';
 import 'package:heuser_erp_mobile/core/files/file_pick_service.dart';
+import 'package:heuser_erp_mobile/core/files/file_source_sheet.dart';
 import 'package:heuser_erp_mobile/core/i18n/strings.g.dart';
 import 'package:heuser_erp_mobile/features/documents/domain/doc_rows.dart';
 import 'package:heuser_erp_mobile/features/documents/presentation/cubit/documents_cubit.dart';
 import 'package:heuser_erp_mobile/features/documents/presentation/widgets/doc_labels.dart';
-import 'package:heuser_erp_mobile/features/documents/presentation/widgets/file_source_sheet.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// An attach card on steps 1–2 (`AttachCard` on the web): a file tile for

@@ -1,0 +1,80 @@
+[
+ {
+  "student": 1825,
+  "std_id": "2026000409",
+  "full_name": "Ali Hashmi",
+  "program": "AS"
+ },
+ {
+  "student": 2597,
+  "std_id": "2025000466",
+  "full_name": "Ali Hashmi",
+  "program": "A2"
+ },
+ {
+  "student": 2686,
+  "std_id": "2025000555",
+  "full_name": "Ali Kazmi",
+  "program": "A2"
+ },
+ {
+  "student": 2244,
+  "std_id": "2025000113",
+  "full_name": "Ali Mirza",
+  "program": "A2"
+ },
+ {
+  "student": 2438,
+  "std_id": "2025000307",
+  "full_name": "Alishba Abbasi",
+  "program": "A2"
+ },
+ {
+  "student": 2805,
+  "std_id": "2025000674",
+  "full_name": "Alishba Ansari",
+  "program": "A2"
+ },
+ {
+  "student": 1636,
+  "std_id": "2026000220",
+  "full_name": "Alishba Qureshi",
+  "program": "AS"
+ },
+ {
+  "student": 2102,
+  "std_id": "2026000686",
+  "full_name": "Areesha Malik",
+  "program": "AS"
+ },
+ {
+  "student": 1849,
+  "std_id": "2026000433",
+  "full_name": "Danish Malik",
+  "program": "AS"
+ },
+ {
+  "student": 2447,
+  "std_id": "2025000316",
+  "full_name": "Dua Malik",
+  "program": "A2"
+ },
+ {
+  "student": 2406,
+  "std_id": "2025000275",
+  "full_name": "Emaan Malik",
+  "program": "A2"
+ },
+ {
+  "student": 2029,
+  "std_id": "2026000613",
+  "full_name": "Saad Malik",
+  "program": "AS"
+ },
+ {
+  "student": 1446,
+  "std_id": "2026000030",
+  "full_name": "Zain Malik",
+  "program": "AS"
+ }
+]

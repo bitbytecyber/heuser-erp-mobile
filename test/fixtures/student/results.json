@@ -1,0 +1,52 @@
+{
+    "marks": [
+        {
+            "title": "A2 Physics \u2014 October test",
+            "subject": "Physics",
+            "date": "2026-10-26",
+            "kind": "Monthly Assessment",
+            "cycle": "Cycle 1",
+            "state": "sat",
+            "marks": 47.0,
+            "max_marks": 50.0,
+            "percent": 94.0,
+            "raised": false
+        },
+        {
+            "title": "A2 Chemistry \u2014 October test",
+            "subject": "Chemistry",
+            "date": "2026-10-26",
+            "kind": "Monthly Assessment",
+            "cycle": "Cycle 1",
+            "state": "sat",
+            "marks": 47.0,
+            "max_marks": 50.0,
+            "percent": 94.0,
+            "raised": false
+        },
+        {
+            "title": "A2 Computer Science \u2014 October test",
+            "subject": "Computer Science",
+            "date": "2026-10-26",
+            "kind": "Monthly Assessment",
+            "cycle": "Cycle 1",
+            "state": "sat",
+            "marks": 47.0,
+            "max_marks": 50.0,
+            "percent": 94.0,
+            "raised": false
+        }
+    ],
+    "upcoming": [
+        {
+            "title": "A2 Business Studies \u2014 December test",
+            "subject": "Business Studies",
+            "date": "2026-12-04",
+            "starts_at": null,
+            "ends_at": null,
+            "kind": "Monthly Assessment",
+            "seat": null
+        }
+    ],
+    "promotion": null
+}

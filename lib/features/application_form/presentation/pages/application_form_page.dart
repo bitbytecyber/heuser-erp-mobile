@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:animations/animations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:heuser_ds/heuser_ds.dart';
@@ -15,7 +14,7 @@ import 'package:heuser_erp_mobile/features/applications/data/models/application.
 import 'package:heuser_erp_mobile/features/applications/domain/intake_repository.dart';
 import 'package:heuser_erp_mobile/features/documents/presentation/cubit/documents_cubit.dart';
 
-/// The three-step form: stepper, the step body (shared-axis transition),
+/// The three-step form: stepper, the step body (iOS-style step transition),
 /// save state in the app bar, Back / Continue / Send at the bottom.
 class ApplicationFormPage extends StatelessWidget {
   /// Creates the page for [application].
@@ -151,108 +150,110 @@ class _FormView extends StatelessWidget {
             t.form.meta.review,
           ];
           final step = state.step;
-          return HScaffold(
-            appBar: HAppBar(
-              title: titles[step - 1],
-              backLabel: t.common.back,
-              onBack: () => bloc.add(const ApplicationFormEvent.backPressed()),
-              actions: [
-                SavePill(status: state.save),
-                HButton.ghost(
-                  label: t.form.finishLater,
-                  size: HButtonSize.sm,
-                  onPressed: () =>
-                      bloc.add(const ApplicationFormEvent.finishLaterPressed()),
-                ),
-              ],
-            ),
-            body: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    HSpace.gutter,
-                    HSpace.x2,
-                    HSpace.gutter,
-                    0,
-                  ),
-                  child: HStepper(
-                    steps: titles,
-                    current: step - 1,
-                    completed: state.formStep - 1,
-                    stepLabel: t.form.step,
-                    ofLabel: t.form.of,
-                    isReachable: (i) => state.isReachable(i + 1),
-                    onStepTap: (i) =>
-                        bloc.add(ApplicationFormEvent.stepRequested(i + 1)),
-                  ),
-                ),
-                Expanded(
-                  child: PageTransitionSwitcher(
-                    duration: context.h.motion.of(context.h.motion.slow),
-                    transitionBuilder: (child, primary, secondary) =>
-                        HPageTransitions.sharedAxisX(
-                          context,
-                          primary,
-                          secondary,
-                          child,
-                        ),
-                    child: FormStepView(
-                      key: ValueKey<int>(step),
-                      step: step,
-                      repo: repo,
-                      collegeName: collegeName,
-                      userEmail: userEmail,
+          // Leaving goes through the bloc (step back, or flush autosave and
+          // leave), so an edge swipe or system back can never skip a save.
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) bloc.add(const ApplicationFormEvent.backPressed());
+            },
+            child: HScaffold(
+              appBar: HAppBar(
+                title: titles[step - 1],
+                backLabel: t.common.back,
+                onBack: () =>
+                    bloc.add(const ApplicationFormEvent.backPressed()),
+                actions: [
+                  SavePill(status: state.save),
+                  HButton.ghost(
+                    label: t.form.finishLater,
+                    size: HButtonSize.sm,
+                    onPressed: () => bloc.add(
+                      const ApplicationFormEvent.finishLaterPressed(),
                     ),
                   ),
-                ),
-              ],
-            ),
-            bottomBar: Padding(
-              padding: const EdgeInsets.fromLTRB(
-                HSpace.gutter,
-                HSpace.x2,
-                HSpace.gutter,
-                HSpace.x2,
+                ],
               ),
-              child: Row(
+              body: Column(
                 children: [
-                  HButton.ghost(
-                    label: t.common.back,
-                    onPressed: () =>
-                        bloc.add(const ApplicationFormEvent.backPressed()),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      HSpace.gutter,
+                      HSpace.x2,
+                      HSpace.gutter,
+                      0,
+                    ),
+                    child: HStepper(
+                      steps: titles,
+                      current: step - 1,
+                      completed: state.formStep - 1,
+                      stepLabel: t.form.step,
+                      ofLabel: t.form.of,
+                      isReachable: (i) => state.isReachable(i + 1),
+                      onStepTap: (i) =>
+                          bloc.add(ApplicationFormEvent.stepRequested(i + 1)),
+                    ),
                   ),
                   Expanded(
-                    child: HText(
-                      metas[step - 1],
-                      align: TextAlign.center,
-                      style: HTextStyle.bodySm,
-                      tone: HTextTone.tertiary,
+                    child: HStepTransition(
+                      index: step,
+                      child: FormStepView(
+                        step: step,
+                        repo: repo,
+                        collegeName: collegeName,
+                        userEmail: userEmail,
+                      ),
                     ),
                   ),
-                  if (step < 3)
-                    HButton.filled(
-                      label: t.common.kContinue,
-                      expand: false,
-                      trailingIcon: HIcons.chevronRight,
-                      onPressed: () => bloc.add(
-                        const ApplicationFormEvent.continuePressed(),
-                      ),
-                    )
-                  else
-                    HButton.filled(
-                      label: state.sending
-                          ? t.form.sending
-                          : t.form.sendApplication,
-                      expand: false,
-                      icon: HIcons.send,
-                      loading: state.sending,
-                      onPressed: state.sending
-                          ? null
-                          : () => bloc.add(
-                              const ApplicationFormEvent.submitPressed(),
-                            ),
-                    ),
                 ],
+              ),
+              bottomBar: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  HSpace.gutter,
+                  HSpace.x2,
+                  HSpace.gutter,
+                  HSpace.x2,
+                ),
+                child: Row(
+                  children: [
+                    HButton.ghost(
+                      label: t.common.back,
+                      onPressed: () =>
+                          bloc.add(const ApplicationFormEvent.backPressed()),
+                    ),
+                    Expanded(
+                      child: HText(
+                        metas[step - 1],
+                        align: TextAlign.center,
+                        style: HTextStyle.bodySm,
+                        tone: HTextTone.tertiary,
+                      ),
+                    ),
+                    if (step < 3)
+                      HButton.filled(
+                        label: t.common.kContinue,
+                        expand: false,
+                        trailingIcon: HIcons.chevronRight,
+                        onPressed: () => bloc.add(
+                          const ApplicationFormEvent.continuePressed(),
+                        ),
+                      )
+                    else
+                      HButton.filled(
+                        label: state.sending
+                            ? t.form.sending
+                            : t.form.sendApplication,
+                        expand: false,
+                        icon: HIcons.send,
+                        loading: state.sending,
+                        onPressed: state.sending
+                            ? null
+                            : () => bloc.add(
+                                const ApplicationFormEvent.submitPressed(),
+                              ),
+                      ),
+                  ],
+                ),
               ),
             ),
           );

@@ -37,8 +37,16 @@ class TrackerPage extends StatelessWidget {
     required this.collegeName,
     this.onChanged,
     this.pushLinks = const Stream.empty(),
+    this.initialTab,
+    this.onStudentSignIn,
     super.key,
   });
+
+  /// Tab a link asked for (`todo`, `docs`, `form`, `hist`); unknown is To do.
+  final String? initialTab;
+
+  /// Hand-off to the student login once Registration made it.
+  final ValueChanged<String>? onStudentSignIn;
 
   /// The application as loaded.
   final Application application;
@@ -89,7 +97,18 @@ class TrackerPage extends StatelessWidget {
       onChanged: onChanged,
       child: TrackerLiveRefresh(
         pushLinks: pushLinks,
-        child: _TrackerView(repo: repo, files: files, collegeName: collegeName),
+        child: _TrackerView(
+          repo: repo,
+          files: files,
+          collegeName: collegeName,
+          initialTab: switch (initialTab) {
+            'docs' => 1,
+            'form' => 2,
+            'hist' || 'history' => 3,
+            _ => 0,
+          },
+          onStudentSignIn: onStudentSignIn,
+        ),
       ),
     ),
   );
@@ -100,18 +119,22 @@ class _TrackerView extends StatefulWidget {
     required this.repo,
     required this.files,
     required this.collegeName,
+    required this.initialTab,
+    required this.onStudentSignIn,
   });
 
   final IntakeRepository repo;
   final FilePickService files;
   final String collegeName;
+  final int initialTab;
+  final ValueChanged<String>? onStudentSignIn;
 
   @override
   State<_TrackerView> createState() => _TrackerViewState();
 }
 
 class _TrackerViewState extends State<_TrackerView> {
-  int _tab = 0;
+  late int _tab = widget.initialTab;
 
   @override
   Widget build(BuildContext context) {
@@ -132,136 +155,115 @@ class _TrackerViewState extends State<_TrackerView> {
       ),
     );
     final first = a.profile.firstName.trim();
-    return HScaffold(
-      appBar: HAppBar(
-        title: a.fullName.isEmpty ? t.applications.title : a.fullName,
-        backLabel: t.common.back,
-        actions: [
-          if (state.refreshing)
-            const Padding(padding: EdgeInsets.all(HSpace.x3), child: HSpinner())
-          else
-            HIconButton(
-              icon: HIcons.refresh,
-              semanticsLabel: t.common.retry,
-              onPressed: () => context.read<TrackerBloc>().add(
-                const TrackerEvent.refreshed(),
+    return HLargeTitleScaffold(
+      title: a.fullName.isEmpty ? t.applications.title : a.fullName,
+      backLabel: t.common.back,
+      previousTitle: t.applications.title,
+      refreshLabel: t.common.loading,
+      actions: [
+        if (state.refreshing)
+          const Padding(padding: EdgeInsets.all(HSpace.x3), child: HSpinner()),
+      ],
+      onRefresh: () async {
+        final bloc = context.read<TrackerBloc>()
+          ..add(const TrackerEvent.refreshed());
+        await bloc.stream
+            .firstWhere((s) => !s.refreshing)
+            .timeout(const Duration(seconds: 15), onTimeout: () => bloc.state);
+      },
+      children: [
+        HHeroCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              HText(
+                first.isEmpty ? t.tracker.hiThere : t.tracker.hi(name: first),
+                style: HTextStyle.headlineMd,
               ),
-            ),
-        ],
-      ),
-      body: HRefreshable(
-        semanticsLabel: t.common.loading,
-        onRefresh: () async {
-          final bloc = context.read<TrackerBloc>()
-            ..add(const TrackerEvent.refreshed());
-          await bloc.stream
-              .firstWhere((s) => !s.refreshing)
-              .timeout(
-                const Duration(seconds: 15),
-                onTimeout: () => bloc.state,
-              );
-        },
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: HSpace.page,
-          children: [
-            HHeroCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  HText(
-                    first.isEmpty
-                        ? t.tracker.hiThere
-                        : t.tracker.hi(name: first),
-                    style: HTextStyle.headlineMd,
-                  ),
-                  HSpace.gap1,
-                  HText(t.tracker.lede, tone: HTextTone.secondary),
-                  if (a.reference != null) ...[
-                    HSpace.gap3,
-                    Row(
-                      children: [
-                        HStatusPill(
-                          '${t.tracker.reference} ${a.reference}',
-                          tone: HTone.brand,
-                        ),
-                        HSpace.hgap2,
-                        HButton.ghost(
-                          label: t.tracker.copy,
-                          icon: HIcons.copy,
-                          size: HButtonSize.sm,
-                          onPressed: () {
-                            unawaited(
-                              Clipboard.setData(
-                                ClipboardData(text: a.reference!),
-                              ),
-                            );
-                            HToast.success(context, t.tracker.copied);
-                          },
-                        ),
-                      ],
+              HSpace.gap1,
+              HText(t.tracker.lede, tone: HTextTone.secondary),
+              if (a.reference != null) ...[
+                HSpace.gap3,
+                Row(
+                  children: [
+                    HStatusPill(
+                      '${t.tracker.reference} ${a.reference}',
+                      tone: HTone.brand,
+                    ),
+                    HSpace.hgap2,
+                    HButton.ghost(
+                      label: t.tracker.copy,
+                      icon: HIcons.copy,
+                      size: HButtonSize.sm,
+                      onPressed: () {
+                        unawaited(
+                          Clipboard.setData(ClipboardData(text: a.reference!)),
+                        );
+                        HToast.success(context, t.tracker.copied);
+                      },
                     ),
                   ],
-                ],
-              ),
-            ),
-            HSpace.gap4,
-            if (a.tracker.stages.isNotEmpty) ...[
-              HCard(
-                child: HStageBar(
-                  stages: [
-                    for (final s in a.tracker.stages)
-                      HStage(key: s.key, label: s.label),
-                  ],
-                  currentIndex: TrackerRules.stageIndex(a.tracker),
-                  semanticsLabel: TrackerFormat.stageSummary(t, [
-                    for (final s in a.tracker.stages) s.label,
-                  ], TrackerRules.stageIndex(a.tracker)),
                 ),
-              ),
-              HSpace.gap3,
-            ],
-            StatusCardView(
-              card: TrackerRules.statusCard(a, rows),
-              collegeName: widget.collegeName,
-            ),
-            HSpace.gap4,
-            HTabs(
-              tabs: [
-                HTab(t.tracker.tabs.todo),
-                HTab(t.tracker.tabs.docs),
-                HTab(t.tracker.tabs.form),
-                HTab(t.tracker.tabs.history),
               ],
-              index: _tab,
-              onChanged: (i) => setState(() => _tab = i),
-            ),
-            HSpace.gap4,
-            AnimatedSwitcher(
-              duration: context.h.motion.of(context.h.motion.standard),
-              child: KeyedSubtree(
-                key: ValueKey(_tab),
-                child: switch (_tab) {
-                  0 => TodoTab(
-                    application: a,
-                    rows: rows,
-                    repo: widget.repo,
-                    files: widget.files,
-                    onOpenDocuments: () => setState(() => _tab = 1),
-                  ),
-                  1 => DocumentsTab(application: a, rows: rows),
-                  2 => ApplicationTab(
-                    application: a,
-                    options: state.options,
-                    collegeName: widget.collegeName,
-                  ),
-                  _ => HistoryTab(application: a),
-                },
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
+        HSpace.gap4,
+        if (a.tracker.stages.isNotEmpty) ...[
+          HCard(
+            child: HStageBar(
+              stages: [
+                for (final s in a.tracker.stages)
+                  HStage(key: s.key, label: s.label),
+              ],
+              currentIndex: TrackerRules.stageIndex(a.tracker),
+              semanticsLabel: TrackerFormat.stageSummary(t, [
+                for (final s in a.tracker.stages) s.label,
+              ], TrackerRules.stageIndex(a.tracker)),
+            ),
+          ),
+          HSpace.gap3,
+        ],
+        StatusCardView(
+          card: TrackerRules.statusCard(a, rows),
+          collegeName: widget.collegeName,
+          onStudentSignIn: widget.onStudentSignIn,
+        ),
+        HSpace.gap4,
+        HTabs(
+          tabs: [
+            HTab(t.tracker.tabs.todo),
+            HTab(t.tracker.tabs.docs),
+            HTab(t.tracker.tabs.form),
+            HTab(t.tracker.tabs.history),
+          ],
+          index: _tab,
+          onChanged: (i) => setState(() => _tab = i),
+        ),
+        HSpace.gap4,
+        AnimatedSwitcher(
+          duration: context.h.motion.of(context.h.motion.standard),
+          child: KeyedSubtree(
+            key: ValueKey(_tab),
+            child: switch (_tab) {
+              0 => TodoTab(
+                application: a,
+                rows: rows,
+                repo: widget.repo,
+                files: widget.files,
+                onOpenDocuments: () => setState(() => _tab = 1),
+              ),
+              1 => DocumentsTab(application: a, rows: rows),
+              2 => ApplicationTab(
+                application: a,
+                options: state.options,
+                collegeName: widget.collegeName,
+              ),
+              _ => HistoryTab(application: a),
+            },
+          ),
+        ),
+      ],
     );
   }
 }

@@ -1,0 +1,59 @@
+{
+ "id": 60,
+ "student": 1491,
+ "kind": "academic",
+ "kind_label": "Academic",
+ "session_type": "academic",
+ "status": "proposed",
+ "status_label": "Proposed",
+ "topic": "Monthly check-in",
+ "scheduled_at": "2026-12-05T07:00:00Z",
+ "place": "Counselling room 2",
+ "held_on": null,
+ "counsellor": "Sadia Rehman",
+ "counsellor_id": 3109,
+ "student_note": "",
+ "private_note": "",
+ "private_hidden": false,
+ "notes": "",
+ "follow_up_on": null,
+ "cancel_reason": "",
+ "repeat_of": null,
+ "change_request": null,
+ "duration_minutes": 30,
+ "excuse_problem": null,
+ "can": {
+  "act": true,
+  "edit_notes": false,
+  "repeat": false,
+  "share": true,
+  "commit": false
+ },
+ "editable_until": null,
+ "excused_classes": [],
+ "log": [
+  {
+   "action": "proposed",
+   "by": "Sadia Rehman",
+   "at": "2026-12-01T05:00:00.039720Z",
+   "detail": {
+    "place": "Counselling room 2",
+    "topic": "Monthly check-in",
+    "scheduled_at": "2026-12-04T16:00:00+05:00"
+   }
+  },
+  {
+   "action": "moved",
+   "by": "Sadia Rehman",
+   "at": "2026-12-01T05:00:00.056436Z",
+   "detail": {
+    "to": "2026-12-05T12:00:00+05:00",
+    "from": "2026-12-04T11:00:00+00:00"
+   }
+  }
+ ],
+ "shares": [],
+ "commitments": [],
+ "student_name": "Fahad Rizvi",
+ "std_id": "2026000075"
+}

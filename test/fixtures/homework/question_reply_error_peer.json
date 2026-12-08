@@ -1,0 +1,4 @@
+{
+    "code": "PERMISSION_DENIED_NOT_PARTICIPANT",
+    "detail": "Only the student who asked and the teacher can reply to this question."
+}

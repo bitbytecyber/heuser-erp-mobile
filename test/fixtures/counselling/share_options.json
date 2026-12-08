@@ -1,0 +1,90 @@
+{
+ "departments": [
+  {
+   "id": 1,
+   "name": "Academics & Curriculum Management"
+  },
+  {
+   "id": 3,
+   "name": "Admissions & Enrollment"
+  },
+  {
+   "id": 7,
+   "name": "Data & Records Management"
+  },
+  {
+   "id": 2,
+   "name": "Executive Leadership & Governance"
+  },
+  {
+   "id": 9,
+   "name": "Finance & Accounts"
+  },
+  {
+   "id": 8,
+   "name": "Human Resources (HR)"
+  },
+  {
+   "id": 5,
+   "name": "Operations & Campus Administration"
+  },
+  {
+   "id": 4,
+   "name": "Registration"
+  },
+  {
+   "id": 6,
+   "name": "Student Affairs & Discipline"
+  }
+ ],
+ "staff": [
+  {
+   "id": 1565,
+   "name": "Abdul Ghani Noor",
+   "roles": [
+    "Interviewer",
+    "Teacher",
+    "Attendance Marker"
+   ]
+  },
+  {
+   "id": 1566,
+   "name": "Abdullah Shahmeer",
+   "roles": [
+    "Interviewer",
+    "Attendance Marker",
+    "Teacher"
+   ]
+  },
+  {
+   "id": 1658,
+   "name": "Academic Manager",
+   "roles": [
+    "Academic Manager (AM)"
+   ]
+  },
+  {
+   "id": 1657,
+   "name": "Academics HOA",
+   "roles": [
+    "Head of Academics (HoA)"
+   ]
+  },
+  {
+   "id": 3082,
+   "name": "Academics Officer",
+   "roles": [
+    "Academics Officer"
+   ]
+  },
+  {
+   "id": 1567,
+   "name": "Adeel Paperwala",
+   "roles": [
+    "Teacher",
+    "Interviewer",
+    "Attendance Marker"
+   ]
+  }
+ ]
+}

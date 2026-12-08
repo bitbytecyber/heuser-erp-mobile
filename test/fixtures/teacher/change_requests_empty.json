@@ -1,0 +1,14 @@
+{
+ "requests": [],
+ "acts": false,
+ "can": {
+  "view": false,
+  "raise": false,
+  "raise_teacher": true,
+  "gate1": false,
+  "gate2": false,
+  "decide": false,
+  "calendar": false,
+  "dean": false
+ }
+}

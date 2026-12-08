@@ -32,6 +32,9 @@ _Abilities _$AbilitiesFromJson(Map<String, dynamic> json) => _Abilities(
       ? const <String>{}
       : _capabilityKeys(json['capabilities']),
   defaultPortalCode: _defaultPortal(json['portals']),
+  portalCodes: _readPortalCodes(json, 'portal_codes') == null
+      ? const <String>[]
+      : _portalCodesOf(_readPortalCodes(json, 'portal_codes')),
 );
 
 Map<String, dynamic> _$AbilitiesToJson(_Abilities instance) =>
@@ -41,4 +44,5 @@ Map<String, dynamic> _$AbilitiesToJson(_Abilities instance) =>
       'roles': instance.roles.map((e) => e.toJson()).toList(),
       'capabilities': _capabilityKeysToJson(instance.capabilities),
       'portals': _defaultPortalToJson(instance.defaultPortalCode),
+      'portal_codes': instance.portalCodes,
     };

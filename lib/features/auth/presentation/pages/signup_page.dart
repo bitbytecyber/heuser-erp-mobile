@@ -184,8 +184,11 @@ class _SignupPageState extends State<SignupPage> {
               size: HButtonSize.lg,
             ),
             HSpace.gap2,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+            // Wrap, not Row: on a phone the pair is wider than the screen and
+            // a Row would push the link outside its own hit area.
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 HText(t.auth.haveAccount, tone: HTextTone.secondary),
                 HButton.ghost(

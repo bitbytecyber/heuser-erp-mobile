@@ -1,0 +1,21 @@
+{
+    "user": {
+        "id": 118,
+        "email": "student.2026000010@heuser.test",
+        "first_name": "Zainab",
+        "last_name": "Bukhari",
+        "username": "student.2026000010@heuser.test"
+    },
+    "person": {
+        "id": 126,
+        "full_name": "Zainab Bukhari",
+        "avatar": null,
+        "address": "House 14, Street 7, F-8/3, Islamabad",
+        "cell_no": "+923214567890",
+        "emergency_contact": "+923009876543",
+        "emergency_contact_relation": "Mother",
+        "campus_id": null,
+        "campus_name": null
+    },
+    "guardian": null
+}

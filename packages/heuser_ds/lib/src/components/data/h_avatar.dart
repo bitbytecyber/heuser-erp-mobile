@@ -63,24 +63,29 @@ class HAvatar extends StatelessWidget {
     return Semantics(
       image: image != null,
       label: name,
-      child: Container(
-        width: size.px,
-        height: size.px,
-        decoration: BoxDecoration(
-          color: c.brandSoft,
-          shape: BoxShape.circle,
-          image: image == null
-              ? null
-              : DecorationImage(image: image!, fit: BoxFit.cover),
+      // The initials are part of the picture, sized to the circle: with
+      // the text size they outgrew it ("T" spilling over, "N" cut off).
+      child: MediaQuery.withNoTextScaling(
+        child: Container(
+          width: size.px,
+          height: size.px,
+          decoration: BoxDecoration(
+            color: c.brandSoft,
+            shape: BoxShape.circle,
+            image: image == null
+                ? null
+                : DecorationImage(image: image!, fit: BoxFit.cover),
+          ),
+          alignment: Alignment.center,
+          child: image == null
+              ? HText(
+                  initialsOf(name),
+                  style: size.style,
+                  tone: HTextTone.brandStrong,
+                  maxLines: 1,
+                )
+              : null,
         ),
-        alignment: Alignment.center,
-        child: image == null
-            ? HText(
-                initialsOf(name),
-                style: size.style,
-                tone: HTextTone.brandStrong,
-              )
-            : null,
       ),
     );
   }

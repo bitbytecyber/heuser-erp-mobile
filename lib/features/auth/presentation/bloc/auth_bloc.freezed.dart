@@ -56,14 +56,15 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AuthStarted value)?  started,TResult Function( AuthSessionEventReceived value)?  sessionEventReceived,TResult Function( AuthSignOutRequested value)?  signOutRequested,TResult Function( AuthAppResumed value)?  appResumed,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AuthStarted value)?  started,TResult Function( AuthSessionEventReceived value)?  sessionEventReceived,TResult Function( AuthSignOutRequested value)?  signOutRequested,TResult Function( AuthAppResumed value)?  appResumed,TResult Function( AuthPortalSwitched value)?  portalSwitched,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case AuthStarted() when started != null:
 return started(_that);case AuthSessionEventReceived() when sessionEventReceived != null:
 return sessionEventReceived(_that);case AuthSignOutRequested() when signOutRequested != null:
 return signOutRequested(_that);case AuthAppResumed() when appResumed != null:
-return appResumed(_that);case _:
+return appResumed(_that);case AuthPortalSwitched() when portalSwitched != null:
+return portalSwitched(_that);case _:
   return orElse();
 
 }
@@ -81,14 +82,15 @@ return appResumed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AuthStarted value)  started,required TResult Function( AuthSessionEventReceived value)  sessionEventReceived,required TResult Function( AuthSignOutRequested value)  signOutRequested,required TResult Function( AuthAppResumed value)  appResumed,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AuthStarted value)  started,required TResult Function( AuthSessionEventReceived value)  sessionEventReceived,required TResult Function( AuthSignOutRequested value)  signOutRequested,required TResult Function( AuthAppResumed value)  appResumed,required TResult Function( AuthPortalSwitched value)  portalSwitched,}){
 final _that = this;
 switch (_that) {
 case AuthStarted():
 return started(_that);case AuthSessionEventReceived():
 return sessionEventReceived(_that);case AuthSignOutRequested():
 return signOutRequested(_that);case AuthAppResumed():
-return appResumed(_that);}
+return appResumed(_that);case AuthPortalSwitched():
+return portalSwitched(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -102,14 +104,15 @@ return appResumed(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AuthStarted value)?  started,TResult? Function( AuthSessionEventReceived value)?  sessionEventReceived,TResult? Function( AuthSignOutRequested value)?  signOutRequested,TResult? Function( AuthAppResumed value)?  appResumed,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AuthStarted value)?  started,TResult? Function( AuthSessionEventReceived value)?  sessionEventReceived,TResult? Function( AuthSignOutRequested value)?  signOutRequested,TResult? Function( AuthAppResumed value)?  appResumed,TResult? Function( AuthPortalSwitched value)?  portalSwitched,}){
 final _that = this;
 switch (_that) {
 case AuthStarted() when started != null:
 return started(_that);case AuthSessionEventReceived() when sessionEventReceived != null:
 return sessionEventReceived(_that);case AuthSignOutRequested() when signOutRequested != null:
 return signOutRequested(_that);case AuthAppResumed() when appResumed != null:
-return appResumed(_that);case _:
+return appResumed(_that);case AuthPortalSwitched() when portalSwitched != null:
+return portalSwitched(_that);case _:
   return null;
 
 }
@@ -126,13 +129,14 @@ return appResumed(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( SessionEvent event)?  sessionEventReceived,TResult Function()?  signOutRequested,TResult Function()?  appResumed,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( SessionEvent event)?  sessionEventReceived,TResult Function()?  signOutRequested,TResult Function()?  appResumed,TResult Function( Portal portal)?  portalSwitched,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AuthStarted() when started != null:
 return started();case AuthSessionEventReceived() when sessionEventReceived != null:
 return sessionEventReceived(_that.event);case AuthSignOutRequested() when signOutRequested != null:
 return signOutRequested();case AuthAppResumed() when appResumed != null:
-return appResumed();case _:
+return appResumed();case AuthPortalSwitched() when portalSwitched != null:
+return portalSwitched(_that.portal);case _:
   return orElse();
 
 }
@@ -150,13 +154,14 @@ return appResumed();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( SessionEvent event)  sessionEventReceived,required TResult Function()  signOutRequested,required TResult Function()  appResumed,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( SessionEvent event)  sessionEventReceived,required TResult Function()  signOutRequested,required TResult Function()  appResumed,required TResult Function( Portal portal)  portalSwitched,}) {final _that = this;
 switch (_that) {
 case AuthStarted():
 return started();case AuthSessionEventReceived():
 return sessionEventReceived(_that.event);case AuthSignOutRequested():
 return signOutRequested();case AuthAppResumed():
-return appResumed();}
+return appResumed();case AuthPortalSwitched():
+return portalSwitched(_that.portal);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +175,14 @@ return appResumed();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( SessionEvent event)?  sessionEventReceived,TResult? Function()?  signOutRequested,TResult? Function()?  appResumed,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( SessionEvent event)?  sessionEventReceived,TResult? Function()?  signOutRequested,TResult? Function()?  appResumed,TResult? Function( Portal portal)?  portalSwitched,}) {final _that = this;
 switch (_that) {
 case AuthStarted() when started != null:
 return started();case AuthSessionEventReceived() when sessionEventReceived != null:
 return sessionEventReceived(_that.event);case AuthSignOutRequested() when signOutRequested != null:
 return signOutRequested();case AuthAppResumed() when appResumed != null:
-return appResumed();case _:
+return appResumed();case AuthPortalSwitched() when portalSwitched != null:
+return portalSwitched(_that.portal);case _:
   return null;
 
 }
@@ -356,6 +362,74 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class AuthPortalSwitched implements AuthEvent {
+  const AuthPortalSwitched(this.portal);
+  
+
+ final  Portal portal;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AuthPortalSwitchedCopyWith<AuthPortalSwitched> get copyWith => _$AuthPortalSwitchedCopyWithImpl<AuthPortalSwitched>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthPortalSwitched&&(identical(other.portal, portal) || other.portal == portal));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,portal);
+}
+
+@override
+String toString() {
+    return 'AuthEvent.portalSwitched(portal: $portal)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AuthPortalSwitchedCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $AuthPortalSwitchedCopyWith(AuthPortalSwitched value, $Res Function(AuthPortalSwitched) _then) = _$AuthPortalSwitchedCopyWithImpl;
+@useResult
+$Res call({
+ Portal portal
+});
+
+
+
+
+}
+/// @nodoc
+class _$AuthPortalSwitchedCopyWithImpl<$Res>
+    implements $AuthPortalSwitchedCopyWith<$Res> {
+  _$AuthPortalSwitchedCopyWithImpl(this._self, this._then);
+
+  final AuthPortalSwitched _self;
+  final $Res Function(AuthPortalSwitched) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? portal = null,}) {
+  return _then(AuthPortalSwitched(
+null == portal ? _self.portal : portal // ignore: cast_nullable_to_non_nullable
+as Portal,
+  ));
+}
+
+
+}
 
 /// @nodoc
 mixin _$AuthState {

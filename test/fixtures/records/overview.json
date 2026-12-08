@@ -1,0 +1,39 @@
+{
+    "student": {
+        "name": "Zainab Bukhari",
+        "std_id": "2026000010"
+    },
+    "campus": "Heuser College",
+    "year": "2026-27",
+    "program": "AS Level",
+    "subjects": [
+        {
+            "course": 1,
+            "name": "Accounting",
+            "section": "AS ACC – Adeel Paperwala",
+            "lab_group": null
+        },
+        {
+            "course": 4,
+            "name": "Chemistry",
+            "section": "AS CHE – Dr. Parsa Asif",
+            "lab_group": null
+        },
+        {
+            "course": 5,
+            "name": "Computer Science",
+            "section": "AS CS – Zafar Ali Khan",
+            "lab_group": null
+        },
+        {
+            "course": 13,
+            "name": "Media Studies",
+            "section": "AS MED – Abdullah Shahmeer",
+            "lab_group": null
+        }
+    ],
+    "hold": null,
+    "suspension": null,
+    "frozen": null,
+    "crp_block": null
+}

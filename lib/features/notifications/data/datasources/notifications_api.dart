@@ -28,11 +28,12 @@ class NotificationsApi {
   static String device(String platform, String op) =>
       '${inbox}devices/$platform/$op/';
 
-  /// One page of the inbox (20 per page, newest first).
+  /// One page of the inbox (20 per page, newest first), without the
+  /// notifications the user dismissed.
   Future<Result<InboxPage>> page(int page) => safeCall(() async {
     final r = await _dio.get<Map<String, dynamic>>(
       inbox,
-      queryParameters: {'page': page},
+      queryParameters: {'page': page, 'is_dismissed': false},
     );
     final data = unwrapEnvelope(r.data);
     final results = data['results'];

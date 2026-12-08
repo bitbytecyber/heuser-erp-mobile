@@ -1,0 +1,32 @@
+{
+    "id": "11736b4e-1f35-4a49-bb54-5539603d3725",
+    "course": 13,
+    "subject": "Media Studies",
+    "code": "MED",
+    "teacher": "Abdullah Shahmeer",
+    "title": "Mood board: teen magazine cover",
+    "assignment_type": "assignment",
+    "assigned_date": "2026-11-14",
+    "due_date": "2026-11-21T18:59:00+00:00",
+    "max_marks": null,
+    "status": "submitted",
+    "submitted_at": "2026-11-21T12:00:00+00:00",
+    "marks_obtained": null,
+    "graded_at": "2026-11-30T14:55:47.482863+00:00",
+    "description": "Make a mood board for your own teen magazine cover.\u200b",
+    "attachments": [],
+    "submission": {
+        "id": "ab0c040f-6d18-4e34-bca2-cfd099c42e07",
+        "text": "Mood board link: shared drive / media / zainab-moodboard",
+        "attachments": [
+            {
+                "id": 5,
+                "filename": "moodboard.png",
+                "url": "http://localhost:8095/api/v1/student-portal/homework/submissions/ab0c040f-6d18-4e34-bca2-cfd099c42e07/files/5/",
+                "size": 1210,
+                "created_at": "2026-11-30T19:55:47.478231+05:00"
+            }
+        ],
+        "feedback": "Strong colour palette. Add your masthead fonts next time."
+    }
+}

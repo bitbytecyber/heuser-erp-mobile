@@ -1,0 +1,2764 @@
+{
+ "version": "0:c9d8af3e4543c9046555d8f36517ca332cb83a41",
+ "is_superuser": false,
+ "roles": [
+  {
+   "slug": "head_of_academics",
+   "name": "Head of Academics (HoA)",
+   "campus_id": 1,
+   "portal": "admin"
+  }
+ ],
+ "portals": {
+  "default_portal_code": "admin",
+  "routes": [
+   {
+    "portal_code": "admin",
+    "portal_label": "Staff & Admin",
+    "default_route": "/dashboard",
+    "role_slug": "head_of_academics"
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "key": "academic_calendar.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_calendar.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_department.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_department.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_department.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_department.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_settings.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_settings.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.publish",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.unpublish",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "academic_year.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_band.settings",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_band.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_calendar.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_calendar.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_distinction.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_gsp.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_gsp.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_mark.approve",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_mark.excuse",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_mark.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_pack.prepare",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_pack.settings",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_pack.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_paper.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_promotion.decide",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_promotion.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_report.settings",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_report.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_room.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_room.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assess_subject_count.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assessment_setup.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assessment_setup.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assessment_setup.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "assessment_setup.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_absence.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_absence.work",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_appeal.record",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_appeal.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_bunk.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_catchup.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_catchup.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_day.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_faculty_record.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_flag.action",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_flag.lift",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_flag.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_gate_pass.issue",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_gate_pass.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_hold.place",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_leave.decide",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_leave.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_matter.reassign",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_matter.view_all",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_meeting.record",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_meeting.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_probation.recommend",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_probation.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_report.daily",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_report.weekly",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_rules.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_rules.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_session.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_suspension.impose",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_suspension.lift",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_suspension.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "bell_schedule.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "bell_schedule.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "bell_schedule.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "bell_schedule.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "campus.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "campus.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "clash_case.raise",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_kind.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_kind.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_kind.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_kind.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_session.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_session.cancel",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_session.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_session.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_time.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_time.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_time.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "class_time.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "cohort.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "cohort.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "cohort.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "cohort.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course_enrollment.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course_enrollment.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course_enrollment.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "course_enrollment.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "crp.appeal",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "crp.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "curriculum.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "curriculum.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "curriculum.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "curriculum.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "exemption.issue",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "exemption.manage_any",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "exemption.manage_categories",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "exemption.view_all",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "homework.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "homework.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "notification.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "notification_preference.manage",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "part_b.calendar",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "part_b.decide",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "part_b.raise",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "part_b.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "peer_learning.decide",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "peer_learning.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_enrollment.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_enrollment.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_enrollment.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_enrollment.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_enrollment.withdraw",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_offering.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_offering.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_offering.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_offering.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_type.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_type.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_type.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "program_type.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "reg_student.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "room.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "room.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "room.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "room.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "section_marker.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "section_marker.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "section_marker.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "section_marker.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "student.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "student_grid.shift",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "student_grid.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "student_group.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "student_group.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "student_group.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "student_group.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "term.add",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "term.change",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "term.delete",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "term.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "user.change_own_profile",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "wellness_referral.view",
+   "campus_ids": [
+    1
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "action": "update",
+   "subject": "AcademicCalendar",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AcademicCalendar",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "AcademicDepartment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "AcademicDepartment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "AcademicDepartment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AcademicDepartment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "AcademicSettings",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AcademicSettings",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "publish",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "unpublish",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "settings",
+   "subject": "AssessBand",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessBand",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AssessCalendar",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessCalendar",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AssessDistinction",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AssessGsp",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessGsp",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "approve",
+   "subject": "AssessMark",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "excuse",
+   "subject": "AssessMark",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessMark",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "prepare",
+   "subject": "AssessPack",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "settings",
+   "subject": "AssessPack",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessPack",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessPaper",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "decide",
+   "subject": "AssessPromotion",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessPromotion",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "settings",
+   "subject": "AssessReport",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessReport",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AssessRoom",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessRoom",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessSubjectCount",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "AssessmentSetup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "AssessmentSetup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "AssessmentSetup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AssessmentSetup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttAbsence",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "work",
+   "subject": "AttAbsence",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "record",
+   "subject": "AttAppeal",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttAppeal",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttBunk",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "AttCatchup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttCatchup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttDay",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttFacultyRecord",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "action",
+   "subject": "AttFlag",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "lift",
+   "subject": "AttFlag",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttFlag",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "issue",
+   "subject": "AttGatePass",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttGatePass",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "place",
+   "subject": "AttHold",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "decide",
+   "subject": "AttLeave",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttLeave",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "reassign",
+   "subject": "AttMatter",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "view_all",
+   "subject": "AttMatter",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "record",
+   "subject": "AttMeeting",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttMeeting",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "recommend",
+   "subject": "AttProbation",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttProbation",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "daily",
+   "subject": "AttReport",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "weekly",
+   "subject": "AttReport",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "AttRules",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttRules",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttSession",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "impose",
+   "subject": "AttSuspension",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "lift",
+   "subject": "AttSuspension",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttSuspension",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "BellSchedule",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "BellSchedule",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "BellSchedule",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "BellSchedule",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "Campus",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Campus",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "raise",
+   "subject": "ClashCase",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "ClassKind",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "ClassKind",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "ClassKind",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "ClassKind",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "ClassSession",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "cancel",
+   "subject": "ClassSession",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "ClassSession",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "ClassSession",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "ClassTime",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "ClassTime",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "ClassTime",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "ClassTime",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "Cohort",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "Cohort",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "Cohort",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Cohort",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "Course",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "Course",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "Course",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Course",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "CourseEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "CourseEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "CourseEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "CourseEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "appeal",
+   "subject": "Crp",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Crp",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "Curriculum",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "Curriculum",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "Curriculum",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Curriculum",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "issue",
+   "subject": "Exemption",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage_any",
+   "subject": "Exemption",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage_categories",
+   "subject": "Exemption",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "view_all",
+   "subject": "Exemption",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "Homework",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Homework",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Notification",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "manage",
+   "subject": "NotificationPreference",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "calendar",
+   "subject": "PartB",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "decide",
+   "subject": "PartB",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "raise",
+   "subject": "PartB",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "PartB",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "decide",
+   "subject": "PeerLearning",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "PeerLearning",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "Program",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "Program",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "Program",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Program",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "ProgramEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "ProgramEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "ProgramEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "ProgramEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "withdraw",
+   "subject": "ProgramEnrollment",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "ProgramOffering",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "ProgramOffering",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "ProgramOffering",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "ProgramOffering",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "ProgramType",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "ProgramType",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "ProgramType",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "ProgramType",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "RegStudent",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "Room",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "Room",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "Room",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Room",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "SectionMarker",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "SectionMarker",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "SectionMarker",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "SectionMarker",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Student",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "shift",
+   "subject": "StudentGrid",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "StudentGrid",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "StudentGroup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "StudentGroup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "StudentGroup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "StudentGroup",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "create",
+   "subject": "Term",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "update",
+   "subject": "Term",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "delete",
+   "subject": "Term",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Term",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "change_own_profile",
+   "subject": "User",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "WellnessReferral",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

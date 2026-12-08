@@ -98,4 +98,48 @@ void main() {
       isA<AuthUnauthenticated>(),
     );
   });
+
+  test("a parent lands on /parent; another portal's tree sends them home", () {
+    const s = AuthState.authenticated(
+      user: AuthUser(id: 1, email: 'p@b.c'),
+      abilities: Abilities(portalCodes: ['parent']),
+      portal: Portal.parent,
+    );
+    expect(go(s, '/'), '/parent');
+    expect(go(s, '/parent/attendance/leave'), isNull);
+    expect(go(s, '/student'), '/parent');
+    expect(go(s, '/apply/profile'), '/parent');
+  });
+
+  test('a teacher lands on /teacher; the parent tree sends them home', () {
+    const s = AuthState.authenticated(
+      user: AuthUser(id: 1, email: 't@b.c'),
+      abilities: Abilities(portalCodes: ['teacher']),
+      portal: Portal.teacher,
+    );
+    expect(go(s, '/'), '/teacher');
+    expect(go(s, '/teacher/register/5'), isNull);
+    expect(go(s, '/teacher/students/7'), isNull);
+    expect(go(s, '/parent'), '/teacher');
+  });
+
+  test('staff land on /staff; Me → My work and counselling are shared', () {
+    const s = AuthState.authenticated(
+      user: AuthUser(id: 1, email: 's@b.c'),
+      abilities: Abilities(portalCodes: ['admin']),
+      portal: Portal.staff,
+    );
+    expect(go(s, '/'), '/staff');
+    expect(go(s, '/staff/student/7'), isNull);
+    expect(go(s, '/work/my-leave'), isNull);
+    expect(go(s, '/work/counselling/sessions'), isNull);
+    expect(go(s, '/teacher'), '/staff');
+    const teacher = AuthState.authenticated(
+      user: AuthUser(id: 1, email: 's@b.c'),
+      abilities: Abilities(portalCodes: ['teacher']),
+      portal: Portal.teacher,
+    );
+    expect(go(teacher, '/staff/approvals'), '/teacher');
+    expect(go(teacher, '/work/payslips'), isNull);
+  });
 }

@@ -1,0 +1,12 @@
+{
+    "ok": true,
+    "data": {
+        "quiet_hours_enabled": true,
+        "quiet_hours_start": "22:00:00",
+        "quiet_hours_end": "07:00:00",
+        "digest_mode": "daily"
+    },
+    "meta": {
+        "request_id": "46512134dbfc4297a3e874d0b3862306"
+    }
+}

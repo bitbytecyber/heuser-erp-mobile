@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "error": "support_unavailable",
+  "message": "We could not load the tickets just now. Please try again shortly.",
+  "meta": {
+    "request_id": "27158cc7aa1544b6882a755039c1f8df"
+  },
+  "code": "support_unavailable"
+}

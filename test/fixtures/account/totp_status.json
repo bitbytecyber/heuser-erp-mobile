@@ -1,0 +1,7 @@
+{
+    "status": 404,
+    "meta": {
+        "secret": "CFCHJO4RVMEUQL7IKBLZLDRX2AGV2P6F",
+        "totp_url": "otpauth://totp/SIS%3Astudent.2026000010%40heuser.test?secret=CFCHJO4RVMEUQL7IKBLZLDRX2AGV2P6F&issuer=SIS"
+    }
+}

@@ -1,0 +1,81 @@
+{
+    "id": 31,
+    "title": "Python loops clinic (bring laptops)",
+    "subject": "Computer Science",
+    "course": 5,
+    "tutor": "Zainab Bukhari",
+    "tutor_std_id": "2026000010",
+    "tutor_student": 10,
+    "approval": 50,
+    "room": "Lab-Computing",
+    "room_id": 28,
+    "period": "14:00",
+    "starts_at": "14:00:00",
+    "ends_at": "15:00:00",
+    "weekday": 3,
+    "starts_on": "2026-12-03",
+    "until": "2026-12-17",
+    "series": true,
+    "capacity": 10,
+    "joined": 2,
+    "cancelled": false,
+    "cancel_reason": "",
+    "next": {
+        "id": 19088,
+        "date": "2026-12-03",
+        "starts_at": "14:00:00",
+        "ends_at": "15:00:00",
+        "room": "Lab-Computing",
+        "cancelled": false,
+        "cancel_note": "",
+        "no_show": false
+    },
+    "upcoming": [
+        {
+            "id": 19088,
+            "date": "2026-12-03",
+            "starts_at": "14:00:00",
+            "ends_at": "15:00:00",
+            "room": "Lab-Computing",
+            "cancelled": false,
+            "cancel_note": "",
+            "no_show": false
+        },
+        {
+            "id": 19090,
+            "date": "2026-12-17",
+            "starts_at": "14:00:00",
+            "ends_at": "15:00:00",
+            "room": "Lab-Computing",
+            "cancelled": false,
+            "cancel_note": "",
+            "no_show": false
+        }
+    ],
+    "roster": [
+        {
+            "student": 13,
+            "name": "Anaya Farooqui",
+            "std_id": "2026000013",
+            "joined_on": "2026-12-03"
+        },
+        {
+            "student": 20,
+            "name": "Bilal Qureshi",
+            "std_id": "2026000020",
+            "joined_on": "2026-12-03"
+        }
+    ],
+    "cancelled_sessions": [
+        {
+            "id": 19089,
+            "date": "2026-12-10",
+            "starts_at": "14:00:00",
+            "ends_at": "15:00:00",
+            "room": "Lab-Computing",
+            "cancelled": true,
+            "cancel_note": "Mock exams that week.",
+            "no_show": false
+        }
+    ]
+}

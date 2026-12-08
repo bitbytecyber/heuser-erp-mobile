@@ -70,7 +70,6 @@ dependencies:
 
   # ui / motion (the design system re-exports what screens need)
   flutter_animate: ^4.5.2
-  animations: ^3.0.0
   flutter_svg: ^2.3.0
   skeletonizer: ^3.0.0
   infinite_scroll_pagination: ^5.1.1
@@ -105,7 +104,9 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
 
 flutter:
-  uses-material-design: true
+  # No Material: the Material icon font is not bundled (icons are
+  # CupertinoIcons via heuser_ds).
+  uses-material-design: false
   assets:
     - assets/images/
     - shorebird.yaml

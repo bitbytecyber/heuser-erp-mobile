@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform;
+import 'package:flutter/physics.dart' show SpringSimulation;
 import 'package:flutter/semantics.dart' show SemanticsService;
 import 'package:flutter/widgets.dart';
 import 'package:heuser_ds/src/components/buttons/h_pressable.dart';
@@ -105,15 +106,22 @@ class _ToastView extends StatefulWidget {
 
 class _ToastViewState extends State<_ToastView>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
+  // Drops in from under the status bar on a bouncy spring (iOS banner feel);
+  // unbounded so the overshoot is visible.
+  late final AnimationController _c = AnimationController.unbounded(
     vsync: this,
-    duration: widget.h.motion.of(widget.h.motion.standard),
-  )..forward();
-  late final CurvedAnimation _curved = CurvedAnimation(
-    parent: _c,
-    curve: HMotion.enter,
   );
   bool _announced = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.h.motion.enabled) {
+      _c.animateWith(SpringSimulation(HSprings.bouncy, 0, 1, 0));
+    } else {
+      _c.value = 1;
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -133,7 +141,6 @@ class _ToastViewState extends State<_ToastView>
 
   @override
   void dispose() {
-    _curved.dispose();
     _c.dispose();
     super.dispose();
   }
@@ -160,73 +167,70 @@ class _ToastViewState extends State<_ToastView>
               HSpace.x4,
               0,
             ),
-            child: FadeTransition(
-              opacity: _curved,
-              child: SlideTransition(
-                position: Tween(
-                  begin: const Offset(0, -0.4),
-                  end: Offset.zero,
-                ).animate(_curved),
-                child: Dismissible(
-                  key: const ValueKey('h_toast'),
-                  direction: DismissDirection.up,
-                  onDismissed: (_) => widget.onDismiss(),
-                  child: Semantics(
-                    container: true,
-                    liveRegion: true,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: HSpace.x4,
-                        vertical: HSpace.x3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: bg,
-                        borderRadius: HRadius.mdAll,
-                        boxShadow: h.elevation.overlay,
-                      ),
-                      child: Row(
-                        children: [
-                          if (widget.icon != null) ...[
-                            HIcon(widget.icon!, color: fg),
-                            HSpace.hgap3,
-                          ],
-                          Expanded(
-                            child: HText(
-                              widget.message,
-                              color: fg,
-                              maxLines: 3,
-                            ),
-                          ),
-                          if (widget.actionLabel != null) ...[
-                            HSpace.hgap3,
-                            // Its own node, so it is a button and not
-                            // merged into the announced message.
-                            Semantics(
-                              container: true,
-                              child: HPressable(
-                                onPressed: widget.onAction,
-                                semanticsLabel: widget.actionLabel,
-                                excludeChildSemantics: true,
-                                builder: (context, _) => ConstrainedBox(
-                                  // 48 dp touch target around a short label.
-                                  constraints: const BoxConstraints(
-                                    minWidth: 48,
-                                    minHeight: 48,
-                                  ),
-                                  child: Center(
-                                    widthFactor: 1,
-                                    child: HText(
-                                      widget.actionLabel!,
-                                      style: HTextStyle.labelLg,
-                                      color: fg,
-                                    ),
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (context, child) => Opacity(
+                opacity: _c.value.clamp(0.0, 1.0),
+                child: Transform.translate(
+                  offset: Offset(0, (1 - _c.value) * -HSpace.x16),
+                  child: child,
+                ),
+              ),
+              child: Dismissible(
+                key: const ValueKey('h_toast'),
+                direction: DismissDirection.up,
+                onDismissed: (_) => widget.onDismiss(),
+                child: Semantics(
+                  container: true,
+                  liveRegion: true,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: HSpace.x4,
+                      vertical: HSpace.x3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: bg,
+                      borderRadius: HRadius.mdAll,
+                      boxShadow: h.elevation.overlay,
+                    ),
+                    child: Row(
+                      children: [
+                        if (widget.icon != null) ...[
+                          HIcon(widget.icon!, color: fg),
+                          HSpace.hgap3,
+                        ],
+                        Expanded(
+                          child: HText(widget.message, color: fg, maxLines: 3),
+                        ),
+                        if (widget.actionLabel != null) ...[
+                          HSpace.hgap3,
+                          // Its own node, so it is a button and not
+                          // merged into the announced message.
+                          Semantics(
+                            container: true,
+                            child: HPressable(
+                              onPressed: widget.onAction,
+                              semanticsLabel: widget.actionLabel,
+                              excludeChildSemantics: true,
+                              builder: (context, _) => ConstrainedBox(
+                                // 48 dp touch target around a short label.
+                                constraints: const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 48,
+                                ),
+                                child: Center(
+                                  widthFactor: 1,
+                                  child: HText(
+                                    widget.actionLabel!,
+                                    style: HTextStyle.labelLg,
+                                    color: fg,
                                   ),
                                 ),
                               ),
                             ),
-                          ],
+                          ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
                 ),

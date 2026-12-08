@@ -1,14 +1,20 @@
 import 'dart:async';
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/widgets.dart';
 import 'package:heuser_ds/src/components/feedback/h_status_pill.dart';
+import 'package:heuser_ds/src/components/navigation/h_nav_large_content.dart';
 import 'package:heuser_ds/src/foundation/h_haptics.dart';
 import 'package:heuser_ds/src/foundation/h_icon.dart';
+import 'package:heuser_ds/src/foundation/h_spring.dart';
 import 'package:heuser_ds/src/foundation/h_text.dart';
+import 'package:heuser_ds/src/theme/bridge/cupertino_bridge.dart';
 import 'package:heuser_ds/src/theme/h_theme.dart';
 import 'package:heuser_ds/src/tokens/h_motion.dart';
 import 'package:heuser_ds/src/tokens/h_radius.dart';
 import 'package:heuser_ds/src/tokens/h_spacing.dart';
+
+part 'nav_bar_large_content_viewer.dart';
 
 /// One destination of [HNavBar].
 class HNavItem {
@@ -16,11 +22,15 @@ class HNavItem {
   const HNavItem({
     required this.icon,
     required this.label,
+    this.activeIcon,
     this.badgeCount = 0,
   });
 
   /// Glyph.
   final IconData icon;
+
+  /// Glyph while selected (iOS swaps outline for fill); defaults to [icon].
+  final IconData? activeIcon;
 
   /// Label.
   final String label;
@@ -29,13 +39,17 @@ class HNavItem {
   final int badgeCount;
 }
 
-/// Bottom navigation: the active item gets an animated pill behind its icon.
+/// Bottom navigation on a translucent, blurred bar (content scrolls beneath
+/// it, as on iOS). The active item gets the brand pill, which springs open,
+/// and its glyph swaps to the filled variant.
 class HNavBar extends StatelessWidget {
   /// Creates a nav bar.
   const HNavBar({
     required this.items,
     required this.index,
     required this.onChanged,
+    this.onReselect,
+    this.maxLabelScale,
     super.key,
   }) : assert(items.length >= 2 && items.length <= 5, '2–5 items');
 
@@ -48,6 +62,16 @@ class HNavBar extends StatelessWidget {
   /// Selection handler.
   final ValueChanged<int> onChanged;
 
+  /// Tapping the already-selected item (pop to root / scroll to top).
+  final ValueChanged<int>? onReselect;
+
+  /// The largest text scale the labels follow (five labels truncate past
+  /// about 1.3). When the user's scale is above it, long-pressing a tab shows
+  /// its icon and label at full size ([HNavLargeContent], the iOS large
+  /// content viewer) until the finger lifts. `null` = labels follow the
+  /// text scale without a cap.
+  final double? maxLabelScale;
+
   /// Minimum bar height excluding the safe area; the bar grows with the
   /// text scale.
   static const double height = 64;
@@ -56,11 +80,22 @@ class HNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = context.h;
     final c = h.colors;
-    return DecoratedBox(
+    final cap = maxLabelScale;
+    final viewer =
+        cap != null && MediaQuery.textScalerOf(context).scale(1) > cap;
+    void select(int i) {
+      if (i == index) {
+        onReselect?.call(i);
+        return;
+      }
+      unawaited(HHaptics.selection());
+      onChanged(i);
+    }
+
+    final bar = DecoratedBox(
       decoration: BoxDecoration(
-        color: c.surfaceRaised,
-        border: Border(top: BorderSide(color: c.divider)),
-        boxShadow: h.elevation.floating,
+        color: c.surfaceRaised.withValues(alpha: kHBarOpacity),
+        border: Border(top: BorderSide(color: c.divider, width: 0.5)),
       ),
       child: SafeArea(
         top: false,
@@ -68,27 +103,40 @@ class HNavBar extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: height),
           // Every item takes the tallest item's height (full-height targets).
           child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var i = 0; i < items.length; i++)
-                  Expanded(
-                    child: _NavButton(
-                      item: items[i],
-                      selected: i == index,
-                      onTap: () {
-                        if (i == index) return;
-                        unawaited(HHaptics.selection());
-                        onChanged(i);
-                      },
+            child: _LargeContentViewer(
+              enabled: viewer,
+              items: items,
+              onSelect: select,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var i = 0; i < items.length; i++)
+                    Expanded(
+                      child: _NavButton(
+                        item: items[i],
+                        selected: i == index,
+                        onTap: () => select(i),
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
+    final blurred = ClipRect(
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: bar,
+      ),
+    );
+    return cap == null
+        ? blurred
+        : MediaQuery.withClampedTextScaling(
+            maxScaleFactor: cap,
+            child: blurred,
+          );
   }
 }
 
@@ -121,20 +169,25 @@ class _NavButton extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              AnimatedContainer(
-                duration: h.motion.of(h.motion.standard),
-                curve: HMotion.easeOut,
-                width: selected ? 56 : 40,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: selected ? c.brandSoft : const Color(0x00000000),
-                  borderRadius: HRadius.pillAll,
+              HSpringBuilder(
+                value: selected ? 1 : 0,
+                spring: HSprings.bouncy,
+                builder: (context, t, child) => Container(
+                  width: 40 + 16 * t,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: c.brandSoft.withValues(
+                      alpha: c.brandSoft.a * t.clamp(0, 1),
+                    ),
+                    borderRadius: HRadius.pillAll,
+                  ),
+                  child: child,
                 ),
                 child: Center(
                   child: HBadge(
                     count: item.badgeCount,
                     child: HIcon(
-                      item.icon,
+                      selected ? (item.activeIcon ?? item.icon) : item.icon,
                       size: HIconSize.lg,
                       color: selected ? c.navIndicator : c.textSecondary,
                     ),

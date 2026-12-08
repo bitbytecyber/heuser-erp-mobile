@@ -1,15 +1,19 @@
-import 'package:flutter/material.dart' show showDatePicker;
-import 'package:flutter/widgets.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:heuser_ds/src/components/buttons/h_button.dart';
 import 'package:heuser_ds/src/components/buttons/h_pressable.dart';
 import 'package:heuser_ds/src/components/inputs/h_field_frame.dart';
+import 'package:heuser_ds/src/components/surfaces/h_bottom_sheet.dart';
 import 'package:heuser_ds/src/foundation/h_haptics.dart';
 import 'package:heuser_ds/src/foundation/h_icon.dart';
 import 'package:heuser_ds/src/foundation/h_icons.dart';
 import 'package:heuser_ds/src/foundation/h_text.dart';
+import 'package:heuser_ds/src/theme/h_theme.dart';
+import 'package:heuser_ds/src/tokens/h_spacing.dart';
 import 'package:intl/intl.dart';
 
-/// Date field. Opens the platform date picker (Material engine, themed by
-/// the bridge) and shows the value as `14 Mar 2010`.
+/// Date field. Opens a sheet with the iOS date wheel (`CupertinoDatePicker`
+/// engine, brand selection band) and a Done button; shows the value as
+/// `14 Mar 2010`.
 class HDatePicker extends StatelessWidget {
   /// Creates a date field.
   const HDatePicker({
@@ -25,8 +29,12 @@ class HDatePicker extends StatelessWidget {
     this.enabled = true,
     this.required = false,
     this.format = 'd MMM yyyy',
+    this.doneLabel = 'Done',
     super.key,
   });
+
+  /// Label of the sheet's confirm button.
+  final String doneLabel;
 
   /// Selected date.
   final DateTime? value;
@@ -71,16 +79,65 @@ class HDatePicker extends StatelessWidget {
     var initial = value ?? initialDate ?? now;
     if (initial.isAfter(last)) initial = last;
     if (initial.isBefore(first)) initial = first;
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: first,
-      lastDate: last,
+    var chosen = initial;
+    final picked = await HBottomSheet.show<DateTime>(
+      context,
+      builder: (ctx) {
+        final c = ctx.h.colors;
+        return HBottomSheet(
+          title: label,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                height: 216,
+                child: CupertinoDatePicker(
+                  mode: CupertinoDatePickerMode.date,
+                  initialDateTime: initial,
+                  minimumDate: first,
+                  maximumDate: last,
+                  backgroundColor: c.surfaceRaised,
+                  // The selection band in the brand tint, rounded only at
+                  // the outer ends (one band across all columns).
+                  selectionOverlayBuilder:
+                      (
+                        context, {
+                        required columnCount,
+                        required selectedIndex,
+                      }) {
+                        const r = Radius.circular(10);
+                        return DecoratedBox(
+                          decoration: BoxDecoration(
+                            // Drawn over the rows: a light tint keeps the
+                            // selected value fully legible.
+                            color: c.brand.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.horizontal(
+                              left: selectedIndex == 0 ? r : Radius.zero,
+                              right: selectedIndex == columnCount - 1
+                                  ? r
+                                  : Radius.zero,
+                            ),
+                          ),
+                        );
+                      },
+                  onDateTimeChanged: (d) {
+                    chosen = d;
+                    HHaptics.selection().ignore();
+                  },
+                ),
+              ),
+              HSpace.gap4,
+              HButton.filled(
+                label: doneLabel,
+                onPressed: () => Navigator.of(ctx).pop(chosen),
+              ),
+            ],
+          ),
+        );
+      },
     );
-    if (picked != null) {
-      HHaptics.selection().ignore();
-      onChanged?.call(picked);
-    }
+    if (picked != null) onChanged?.call(picked);
   }
 
   @override

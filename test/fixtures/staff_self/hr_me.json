@@ -1,0 +1,63 @@
+{
+ "employee": true,
+ "from": "2026-12-01",
+ "to": "2026-12-02",
+ "missing_checkouts": 1,
+ "missing_dates": [
+  "2026-12-01"
+ ],
+ "days": [
+  {
+   "date": "2026-12-02",
+   "status": "present",
+   "status_label": "Present",
+   "time_in_at": "2026-12-02T02:55:00Z",
+   "time_out_at": null,
+   "late_minutes": null,
+   "missing_checkout": false
+  },
+  {
+   "date": "2026-12-01",
+   "status": "present",
+   "status_label": "Present",
+   "time_in_at": "2026-12-01T02:49:00Z",
+   "time_out_at": null,
+   "late_minutes": null,
+   "missing_checkout": true
+  }
+ ],
+ "meetings": [
+  {
+   "id": 1,
+   "kind": "general",
+   "kind_label": "General",
+   "purpose": "Annual appraisal",
+   "status": "scheduled",
+   "status_label": "Scheduled",
+   "scheduled_at": "2026-12-09T06:30:00Z",
+   "duration_minutes": 30,
+   "place": "HR office, first floor",
+   "participant_note": "Bring your goals sheet for this term.",
+   "participants": [
+    {
+     "id": 163,
+     "name": "Sadia Rehman",
+     "code": "",
+     "attended": null
+    }
+   ],
+   "others": [],
+   "cancel_reason": "",
+   "my_role": "participant"
+  }
+ ],
+ "notices": [
+  {
+   "id": 1,
+   "title": "Missing checkouts in November",
+   "body": "Our records show you did not scan out on 26 November. Please scan out at the gate when you leave; three in a month are reviewed with HR.",
+   "sent_at": "2026-12-02T10:25:41.003514Z",
+   "read": false
+  }
+ ]
+}

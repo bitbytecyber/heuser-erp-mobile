@@ -1,7 +1,8 @@
 # Theme rules
 
 The look of this app is a bespoke design system (`packages/heuser_ds`), not
-Material. These rules keep it that way; `scripts/check-imports.sh`,
+Material and not stock iOS. Cupertino supplies native behaviour underneath it;
+Material is not used at all. These rules keep it that way; `scripts/check-imports.sh`,
 `scripts/check-ds-goldens.sh` and the goldens enforce most of them in CI.
 
 ## 1. Tokens only
@@ -18,28 +19,47 @@ Material. These rules keep it that way; `scripts/check-imports.sh`,
   `textSecondary`, `dangerSoft`…). Never pick a role because it "looks right";
   pick the one that means what the element is.
 
-## 2. Material is an engine, not a style
+## 2. Cupertino is the engine, Material is not used
 
-- `package:flutter/material.dart` (and `cupertino.dart`, `material_ui`) may be
-  imported only in `packages/heuser_ds/lib/src/theme/bridge/**`,
-  `packages/heuser_ds/lib/src/components/**`,
-  `packages/heuser_ds/lib/src/foundation/**` and `lib/app/app.dart`.
-  Everywhere else import `package:flutter/widgets.dart` and `package:heuser_ds/heuser_ds.dart`.
-- Inside a DS component, Material widgets are allowed when they save real work
-  (text editing, scrolling physics, focus, Navigator/overlays), but every
-  visible property must be driven by H tokens: no ripples (`NoSplash`), no
-  default elevation overlays, no M3 shapes, no default `ColorScheme` colours.
-- The Material bridge (`material_bridge.dart`) exists so engine widgets we
-  cannot restyle (text selection handles, scrollbars, date picker internals)
-  still match. It is derived from `HThemeData`; never the other way round.
+- `package:flutter/material.dart` is imported nowhere (app, DS, Widgetbook,
+  tests). The root is `CupertinoApp.router`; text fields run on
+  `CupertinoTextField`; `HScaffold` and `HBottomSheet` are built on the widgets
+  layer and Cupertino routes. `scripts/check-imports.sh` fails on any Material
+  import.
+- `package:flutter/cupertino.dart` may be imported only in
+  `packages/heuser_ds/lib/src/{theme/bridge,components,foundation}/**` and
+  `lib/app/app.dart`. Everywhere else import `package:flutter/widgets.dart` and
+  `package:heuser_ds/heuser_ds.dart`.
+- Cupertino is the engine for behaviour: routes and swipe-back, sheets,
+  pickers, navigation bars and large titles, grouped lists, text editing,
+  refresh. Wrap it in an H component; never use it directly in `lib/`.
+- Never use `CupertinoColors.*` or `CupertinoDynamicColor`: Cupertino widgets
+  default to iOS system blue/greys, which is what would make the app look like
+  a copy of iOS. Pass explicit `h.colors` to every one (`check-imports.sh`).
+- `cupertino_bridge.dart` exists so engine widgets we cannot restyle (nav bar
+  text, picker rows, selection handles) still match. It is derived from
+  `HThemeData`; never the other way round.
+- Third-party widgets that ship Material defaults (e.g.
+  `infinite_scroll_pagination` indicators) must be given H builders for every
+  slot so no Material widget ever renders.
 
-## 3. Pastel derivation and contrast
+## 3. One primary, derived roles, contrast
 
-- Tints are brand colour mixed with 75–80 % white (`brandSoft`, `accentSoft`,
-  `successSoft`…). Navy (`#000F1D`) is never tinted (it goes grey): navy
-  surfaces use the brand's own `#DCDDE8` / `#F5F5F7`.
+- Every brand role is derived from one primary colour (`kHeuserPrimary`,
+  Heuser maroon) by `HBrandScheme`: `brand`, `onBrand`, `brandSoft`,
+  `brandStrong`, `brandFill`, `onBrandFill`, `brandFillStrong`,
+  `onBrandAccent`, the focus ring and the faint tint on neutral surfaces, in
+  light and dark. `primary` in the backend `mobile_theme` restyles all of
+  them; never hand-pick one brand role on its own.
+- Tints come from `HBrandScheme`: `brandSoft` is the brand mixed 84 % toward
+  white, `accentSoft` the accent 86 %. Status tints (`successSoft`,
+  `warningSoft`, `dangerSoft`, `infoSoft`) are fixed per scheme.
+- Navy is not a brand surface. `navy_night` is an optional user preset, not
+  the brand; nothing in the default look is navy.
 - Text roles must reach 4.5:1 against the surface they are documented for;
-  `onBrand`/`onAccent` against their fill likewise. The preset test asserts this.
+  `onBrand`/`onAccent`/`onBrandFill` against their fills likewise, and
+  `onBrandAccent` on `brandFill` and `brandFillStrong`. The preset and brand
+  scheme tests assert this.
 - Danger stays the M3 red family (`#B3261E`), distinct from the brand red, so
   an error never reads as branding.
 
@@ -71,8 +91,17 @@ Material. These rules keep it that way; `scripts/check-imports.sh`,
 ## 6. Motion
 
 - Durations/curves come from `h.motion` (`fast 120`, `standard 220`,
-  `slow 360`, `emphasized 480`). Respect `MediaQuery.disableAnimations`.
-- Page/step/tab transitions use `HPageTransitions` (SharedAxis / FadeThrough);
-  micro-interactions use the `HAnimate` presets built on flutter_animate.
-  Never hand-roll an `AnimationController` for something those cover.
-- Haptics through `HHaptics` only (`selection`, `success`, `error`).
+  `slow 360`, `emphasized 480`, `page 500`, `sheet 450`; iOS curves `iosEase`,
+  `decelerate`, `accelerate`, `iosSheet`). Respect `MediaQuery.disableAnimations`.
+- Anything a finger can interrupt (press, toggle, thumb, pill, progress) moves
+  on an `HSprings` spring via `HSpringBuilder`, never a fixed-duration tween.
+  `HSpringBuilder` is the one sanctioned `AnimationController` in the DS.
+- Routes are `HPage` (pushes: native parallax + edge swipe-back), `HFadePage`
+  (root swaps) or `HSheetPage` (page sheets); never `CustomTransitionPage`.
+  Steps use `HStepTransition`. A page that could lose work on swipe-back wraps
+  itself in a `PopScope` that routes leaving through its bloc. Micro-
+  interactions use the `HAnimate` presets built on flutter_animate. Never
+  hand-roll an `AnimationController` for something those cover.
+- Haptics through `HHaptics` only (`selection`, `success`, `error`). Haptics
+  that Cupertino engine widgets fire themselves (picker ticks, context-menu
+  open) are fine.

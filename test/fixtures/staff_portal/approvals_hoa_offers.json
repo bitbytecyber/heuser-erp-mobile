@@ -1,0 +1,159 @@
+{
+ "campus": {
+  "id": 1,
+  "name": "Legacy Campus"
+ },
+ "kinds": [
+  "adm_offer",
+  "adm_plan",
+  "adm_rejection",
+  "adm_interviewer"
+ ],
+ "counts": {
+  "adm_offer": 2,
+  "adm_plan": 1,
+  "adm_rejection": 1,
+  "adm_interviewer": 1
+ },
+ "items": [
+  {
+   "kind": "adm_offer",
+   "id": "1",
+   "application": 1,
+   "name": "Sara Ahmed",
+   "code": "HEU-00001",
+   "filed_at": "2026-12-03T14:54:39.215661Z",
+   "programme": "AS Level \u00b7 first year \u00b7 Class of 2029",
+   "version": 1,
+   "held": false,
+   "hold_note": "",
+   "held_at": null,
+   "reason": "",
+   "deadline": null,
+   "conditions": "",
+   "scholarships": [
+    {
+     "name": "Academic Scholarship",
+     "percent": "25.00",
+     "reason": "A* in Physics and Maths"
+    },
+    {
+     "name": "Academic Scholarship",
+     "percent": "40.00",
+     "reason": "From the scholarship grid (AM verifies the result slips before the offer)."
+    }
+   ],
+   "scholarship_percent": "65.00",
+   "due_now": "128750.00",
+   "monthly": "23250.00",
+   "fees": [
+    {
+     "label": "Admission Fee",
+     "amount": "225000.00",
+     "net": "78750.00",
+     "recurrence": "one_time"
+    },
+    {
+     "label": "Security Deposit",
+     "amount": "50000.00",
+     "net": "50000.00",
+     "recurrence": "one_time"
+    },
+    {
+     "label": "Tuition Fee",
+     "amount": "55000.00",
+     "net": "19250.00",
+     "recurrence": "monthly"
+    },
+    {
+     "label": "Student Development & Resource Charges",
+     "amount": "4000.00",
+     "net": "4000.00",
+     "recurrence": "monthly"
+    }
+   ]
+  },
+  {
+   "kind": "adm_offer",
+   "id": "2",
+   "application": 2,
+   "name": "Sara Ahmed",
+   "code": "HEU-00002",
+   "filed_at": "2026-12-03T14:54:39.539242Z",
+   "programme": "AS Level \u00b7 first year \u00b7 Class of 2029",
+   "version": 1,
+   "held": true,
+   "hold_note": "Check the Physics result slip first",
+   "held_at": "2026-12-03T14:54:39.542564Z",
+   "reason": "",
+   "deadline": "2026-12-18",
+   "conditions": "",
+   "scholarships": [
+    {
+     "name": "Academic Scholarship",
+     "percent": "40.00",
+     "reason": "From the scholarship grid (AM verifies the result slips before the offer)."
+    }
+   ],
+   "scholarship_percent": "40.00",
+   "due_now": "185000.00",
+   "monthly": "37000.00",
+   "fees": [
+    {
+     "label": "Admission Fee",
+     "amount": "225000.00",
+     "net": "135000.00",
+     "recurrence": "one_time"
+    },
+    {
+     "label": "Security Deposit",
+     "amount": "50000.00",
+     "net": "50000.00",
+     "recurrence": "one_time"
+    },
+    {
+     "label": "Tuition Fee",
+     "amount": "55000.00",
+     "net": "33000.00",
+     "recurrence": "monthly"
+    },
+    {
+     "label": "Student Development & Resource Charges",
+     "amount": "4000.00",
+     "net": "4000.00",
+     "recurrence": "monthly"
+    }
+   ]
+  },
+  {
+   "kind": "adm_plan",
+   "id": "1",
+   "offer": 3,
+   "application": 3,
+   "name": "Sara Ahmed",
+   "code": "HEU-00003",
+   "filed_at": "2026-12-03T14:54:39.848871Z",
+   "programme": "AS Level \u00b7 first year \u00b7 Class of 2029",
+   "plan": "Half and half",
+   "due_now": "185000.00"
+  },
+  {
+   "kind": "adm_rejection",
+   "id": "4",
+   "application": 4,
+   "name": "Sara Ahmed",
+   "code": "HEU-00004",
+   "filed_at": "2026-12-03T14:54:39.965831Z",
+   "programme": "AS Level \u00b7 first year \u00b7 Class of 2029",
+   "reason": "Grades well below the line."
+  },
+  {
+   "kind": "adm_interviewer",
+   "id": "3",
+   "name": "Teacher0",
+   "code": "teacher0@college.test",
+   "filed_at": "2026-12-03T14:54:40.035359Z",
+   "reason": "I teach Physics and can take Tuesdays."
+  }
+ ]
+}

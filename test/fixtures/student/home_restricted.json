@@ -1,0 +1,21 @@
+{
+    "date": "2026-11-29",
+    "student": {
+        "name": "Talha Naqvi",
+        "std_id": "2026000002",
+        "program": "AS Level",
+        "year": "2026-27"
+    },
+    "restriction": {
+        "code": "called_to_office",
+        "hold": {
+            "office": "Head of Academics' office",
+            "placed_by": "Academics HOA",
+            "since": "2026-11-28T20:03:14.748148+00:00"
+        },
+        "detail": "Report to Head of Academics' office. The rest of the portal opens again once you have been seen."
+    },
+    "standing": null,
+    "gate": null,
+    "classes": null
+}

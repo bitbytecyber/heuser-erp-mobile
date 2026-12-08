@@ -1,0 +1,164 @@
+[
+    {
+        "id": 2593,
+        "kind": "cycle",
+        "title": "Cycle 1 report",
+        "period": "2026-27",
+        "cycle": "Cycle 1",
+        "issued_on": "2026-11-29",
+        "data": {
+            "kind": "cycle",
+            "show": {
+                "band": true,
+                "means": true,
+                "grades": false,
+                "attendance": true
+            },
+            "year": "2026-27",
+            "cycle": {
+                "id": 1,
+                "title": "Cycle 1",
+                "position": 1
+            },
+            "title": "Cycle 1 report",
+            "campus": "Heuser College",
+            "period": "2026-27",
+            "program": "A2 Level",
+            "student": {
+                "name": "Yahya Sheikh",
+                "std_id": "2025000327"
+            },
+            "subjects": [
+                {
+                    "band": null,
+                    "grade": null,
+                    "means": [],
+                    "course": "Business Studies",
+                    "figure": null,
+                    "in_gsp": false,
+                    "course_id": 3,
+                    "attendance": 91.8,
+                    "running_average": null
+                },
+                {
+                    "band": "distinction",
+                    "grade": null,
+                    "means": [
+                        {
+                            "code": "MONTHLY",
+                            "mean": 94.0,
+                            "name": "Monthly Assessment",
+                            "weight": 40.0
+                        }
+                    ],
+                    "course": "Chemistry",
+                    "figure": 94.0,
+                    "in_gsp": false,
+                    "course_id": 4,
+                    "attendance": 92.9,
+                    "running_average": 94.0
+                },
+                {
+                    "band": "distinction",
+                    "grade": null,
+                    "means": [
+                        {
+                            "code": "MONTHLY",
+                            "mean": 94.0,
+                            "name": "Monthly Assessment",
+                            "weight": 40.0
+                        }
+                    ],
+                    "course": "Computer Science",
+                    "figure": 94.0,
+                    "in_gsp": false,
+                    "course_id": 5,
+                    "attendance": 92.9,
+                    "running_average": 94.0
+                },
+                {
+                    "band": "distinction",
+                    "grade": null,
+                    "means": [
+                        {
+                            "code": "MONTHLY",
+                            "mean": 94.0,
+                            "name": "Monthly Assessment",
+                            "weight": 40.0
+                        }
+                    ],
+                    "course": "Physics",
+                    "figure": 94.0,
+                    "in_gsp": false,
+                    "course_id": 14,
+                    "attendance": 92.9,
+                    "running_average": 94.0
+                }
+            ],
+            "signatory": "Academic Manager",
+            "footer_note": "",
+            "overall_attendance": 92.6
+        }
+    },
+    {
+        "id": 1186,
+        "kind": "monthly",
+        "title": "Monthly statement",
+        "period": "October 2026",
+        "cycle": "Cycle 1",
+        "issued_on": "2026-11-28",
+        "data": {
+            "kind": "monthly",
+            "show": {
+                "band": true,
+                "means": true,
+                "grades": false,
+                "attendance": true
+            },
+            "year": "2026-27",
+            "cycle": {
+                "id": 1,
+                "title": "Cycle 1",
+                "position": 1
+            },
+            "title": "Monthly statement",
+            "campus": "Heuser College",
+            "period": "October 2026",
+            "program": "A2 Level",
+            "student": {
+                "name": "Yahya Sheikh",
+                "std_id": "2025000327"
+            },
+            "subjects": [
+                {
+                    "band": "distinction",
+                    "course": "Chemistry",
+                    "in_gsp": false,
+                    "course_id": 4,
+                    "attendance": 92.9,
+                    "running_average": 94.0
+                },
+                {
+                    "band": "distinction",
+                    "course": "Computer Science",
+                    "in_gsp": false,
+                    "course_id": 5,
+                    "attendance": 92.9,
+                    "running_average": 94.0
+                },
+                {
+                    "band": "distinction",
+                    "course": "Physics",
+                    "in_gsp": false,
+                    "course_id": 14,
+                    "attendance": 92.9,
+                    "running_average": 94.0
+                }
+            ],
+            "signatory": "Academic Manager",
+            "footer_note": "",
+            "review_date": "2026-10-31",
+            "overall_attendance": 92.6
+        }
+    }
+]

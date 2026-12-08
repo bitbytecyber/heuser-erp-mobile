@@ -45,7 +45,7 @@ abstract final class TrackerRules {
       case AppStatus.closed:
         return const StatusCard(StatusKind.closed);
       case AppStatus.enrolled:
-        return const StatusCard(StatusKind.enrolled);
+        return StatusCard(StatusKind.enrolled, registration: a.registration);
       case AppStatus.readyToEnroll:
         return const StatusCard(StatusKind.readyToEnroll);
       case AppStatus.financialVerification:

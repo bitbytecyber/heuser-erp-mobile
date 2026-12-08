@@ -26,7 +26,6 @@ void main() {
           title: 'Step 1 of 3',
           showBack: true,
           onBack: () {},
-          centerTitle: true,
           actions: [HButton.ghost(label: 'Finish later', onPressed: () {})],
         ),
       ],

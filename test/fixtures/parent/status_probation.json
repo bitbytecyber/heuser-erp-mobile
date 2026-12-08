@@ -1,0 +1,22 @@
+{
+  "suspension": null,
+  "probation": {
+    "id": 11,
+    "outcome": "On probation: attendance in Chemistry fell below 75%.",
+    "rule": "Student Manual §10",
+    "starts_on": "2026-11-06",
+    "ends_on": "2026-12-11",
+    "referred": false,
+    "conditions": [
+      {
+        "category": "Obligations imposed",
+        "text": "Weekly attendance review with the Head of Academics"
+      },
+      {
+        "category": "Recognition and reward",
+        "text": "Ineligible for awards, honour roll and reward programmes"
+      }
+    ],
+    "exit_conditions": "95% or above in the subject for the rest of the period, with no further violation."
+  }
+}

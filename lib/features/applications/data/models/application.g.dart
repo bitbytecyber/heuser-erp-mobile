@@ -76,6 +76,24 @@ Map<String, dynamic> _$HistoryEntryToJson(_HistoryEntry instance) =>
       'note': instance.note,
     };
 
+_ApplicantRegistration _$ApplicantRegistrationFromJson(
+  Map<String, dynamic> json,
+) => _ApplicantRegistration(
+  status: json['status'] as String? ?? 'pending',
+  collegeEmail: json['college_email'] as String? ?? '',
+  personalEmail: json['personal_email'] as String? ?? '',
+  deferredTo: json['deferred_to'] as String? ?? '',
+);
+
+Map<String, dynamic> _$ApplicantRegistrationToJson(
+  _ApplicantRegistration instance,
+) => <String, dynamic>{
+  'status': instance.status,
+  'college_email': instance.collegeEmail,
+  'personal_email': instance.personalEmail,
+  'deferred_to': instance.deferredTo,
+};
+
 _Application _$ApplicationFromJson(Map<String, dynamic> json) => _Application(
   id: (json['id'] as num).toInt(),
   reference: json['reference'] as String?,
@@ -99,6 +117,11 @@ _Application _$ApplicationFromJson(Map<String, dynamic> json) => _Application(
   tracker: json['tracker'] == null
       ? const Tracker()
       : Tracker.fromJson(json['tracker'] as Map<String, dynamic>),
+  registration: json['registration'] == null
+      ? null
+      : ApplicantRegistration.fromJson(
+          json['registration'] as Map<String, dynamic>,
+        ),
   formStep: (json['form_step'] as num?)?.toInt() ?? 1,
   submittedAt: json['submitted_at'] as String?,
   updatedAt: json['updated_at'] as String? ?? '',
@@ -173,6 +196,7 @@ Map<String, dynamic> _$ApplicationToJson(_Application instance) =>
       'status': _$AppStatusEnumMap[instance.status]!,
       'status_label': instance.statusLabel,
       'tracker': instance.tracker.toJson(),
+      'registration': instance.registration?.toJson(),
       'form_step': instance.formStep,
       'submitted_at': instance.submittedAt,
       'updated_at': instance.updatedAt,

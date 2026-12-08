@@ -1,0 +1,215 @@
+{
+    "date": "2026-11-29",
+    "student": {
+        "name": "Yahya Sheikh",
+        "std_id": "2025000327",
+        "program": "A2 Level",
+        "year": "2026-27"
+    },
+    "restriction": null,
+    "standing": {
+        "requirement": 85,
+        "thresholds": [
+            95,
+            90,
+            85,
+            75,
+            70
+        ],
+        "overall": {
+            "course": null,
+            "name": "All subjects",
+            "percent": 92.6,
+            "activates_in": null,
+            "delivered": 340,
+            "attended": 315,
+            "excluded": 0,
+            "remaining": null,
+            "below_requirement": false,
+            "next_threshold": 90,
+            "can_miss": 10,
+            "open_flags": [
+                {
+                    "level": 95,
+                    "percent": 93.3,
+                    "best_possible": null,
+                    "raised_on": "2026-08-21",
+                    "action": "Early warning email to the student and parents.",
+                    "rule": "\u00a78.1",
+                    "status": "open",
+                    "recovering_since": null,
+                    "lifted_on": null,
+                    "liftable": true
+                }
+            ]
+        },
+        "subjects": [
+            {
+                "course": 3,
+                "name": "Business Studies",
+                "percent": 91.8,
+                "activates_in": 0,
+                "delivered": 85,
+                "attended": 78,
+                "excluded": 0,
+                "remaining": 143,
+                "below_requirement": false,
+                "next_threshold": 90,
+                "can_miss": 1,
+                "open_flags": [
+                    {
+                        "level": 90,
+                        "percent": 89.7,
+                        "best_possible": null,
+                        "raised_on": "2026-10-21",
+                        "action": "Written warning to the parents; on the weekly report.",
+                        "rule": "\u00a78.1",
+                        "status": "open",
+                        "recovering_since": null,
+                        "lifted_on": null,
+                        "liftable": true
+                    },
+                    {
+                        "level": 95,
+                        "percent": 93.3,
+                        "best_possible": null,
+                        "raised_on": "2026-08-21",
+                        "action": "Early warning email to the student and parents.",
+                        "rule": "\u00a78.1",
+                        "status": "open",
+                        "recovering_since": null,
+                        "lifted_on": null,
+                        "liftable": true
+                    }
+                ]
+            },
+            {
+                "course": 4,
+                "name": "Chemistry",
+                "percent": 92.9,
+                "activates_in": 0,
+                "delivered": 85,
+                "attended": 79,
+                "excluded": 0,
+                "remaining": 143,
+                "below_requirement": false,
+                "next_threshold": 90,
+                "can_miss": 2,
+                "open_flags": [
+                    {
+                        "level": 95,
+                        "percent": 93.3,
+                        "best_possible": null,
+                        "raised_on": "2026-08-21",
+                        "action": "Early warning email to the student and parents.",
+                        "rule": "\u00a78.1",
+                        "status": "open",
+                        "recovering_since": null,
+                        "lifted_on": null,
+                        "liftable": true
+                    }
+                ]
+            },
+            {
+                "course": 5,
+                "name": "Computer Science",
+                "percent": 92.9,
+                "activates_in": 0,
+                "delivered": 85,
+                "attended": 79,
+                "excluded": 0,
+                "remaining": 143,
+                "below_requirement": false,
+                "next_threshold": 90,
+                "can_miss": 2,
+                "open_flags": [
+                    {
+                        "level": 95,
+                        "percent": 93.3,
+                        "best_possible": null,
+                        "raised_on": "2026-08-21",
+                        "action": "Early warning email to the student and parents.",
+                        "rule": "\u00a78.1",
+                        "status": "open",
+                        "recovering_since": null,
+                        "lifted_on": null,
+                        "liftable": true
+                    }
+                ]
+            },
+            {
+                "course": 14,
+                "name": "Physics",
+                "percent": 92.9,
+                "activates_in": 0,
+                "delivered": 85,
+                "attended": 79,
+                "excluded": 0,
+                "remaining": 143,
+                "below_requirement": false,
+                "next_threshold": 90,
+                "can_miss": 2,
+                "open_flags": [
+                    {
+                        "level": 95,
+                        "percent": 93.3,
+                        "best_possible": null,
+                        "raised_on": "2026-08-21",
+                        "action": "Early warning email to the student and parents.",
+                        "rule": "\u00a78.1",
+                        "status": "open",
+                        "recovering_since": null,
+                        "lifted_on": null,
+                        "liftable": true
+                    }
+                ]
+            }
+        ],
+        "ladder": [
+            {
+                "level": 95,
+                "action": "Early warning email to the student and parents."
+            },
+            {
+                "level": 90,
+                "action": "Written warning to the parents; on the weekly report."
+            },
+            {
+                "level": 85,
+                "action": "Formal flag: parent meeting, signed undertaking, CAIE registration review, scholarship at risk."
+            },
+            {
+                "level": 75,
+                "action": "Probation, on the Head of Academics' recommendation to the Office of the Director; the notice states that below 70% suspension is automatic."
+            },
+            {
+                "level": 70,
+                "action": "Automatic suspension; referred to the Dean."
+            }
+        ]
+    },
+    "gate": {
+        "in": null,
+        "out": null
+    },
+    "classes": [],
+    "next_class": {
+        "date": "2026-11-30",
+        "starts_at": "10:00:00",
+        "ends_at": "11:00:00",
+        "period": "10:00",
+        "subject": "Computer Science",
+        "group": "A2 CS \u2013 Zafar Ali Khan",
+        "kind": "Theory",
+        "pool": "regular",
+        "guided_study": false,
+        "peer_learning": null,
+        "crp": null,
+        "room": "R103",
+        "teacher": "Zafar Ali Khan",
+        "cancelled": false,
+        "online": false,
+        "extra": false,
+        "changed": false
+    }
+}

@@ -1,0 +1,73 @@
+{
+    "student": {
+        "id": 1042,
+        "name": "Yahya Sheikh",
+        "std_id": "2025000327"
+    },
+    "campus": "Heuser College",
+    "years": [
+        {
+            "year": "2026-27",
+            "program": "A2 Level",
+            "cycles": [
+                {
+                    "position": 1,
+                    "title": "Cycle 1",
+                    "issued_on": "2026-11-29"
+                }
+            ],
+            "subjects": [
+                {
+                    "course": "Business Studies",
+                    "cells": [
+                        {
+                            "figure": null,
+                            "grade": null
+                        }
+                    ],
+                    "year_figure": null,
+                    "year_grade": null
+                },
+                {
+                    "course": "Chemistry",
+                    "cells": [
+                        {
+                            "figure": 94.0,
+                            "grade": null
+                        }
+                    ],
+                    "year_figure": null,
+                    "year_grade": null
+                },
+                {
+                    "course": "Computer Science",
+                    "cells": [
+                        {
+                            "figure": 94.0,
+                            "grade": null
+                        }
+                    ],
+                    "year_figure": null,
+                    "year_grade": null
+                },
+                {
+                    "course": "Physics",
+                    "cells": [
+                        {
+                            "figure": 94.0,
+                            "grade": null
+                        }
+                    ],
+                    "year_figure": null,
+                    "year_grade": null
+                }
+            ]
+        }
+    ],
+    "year_figure": "none",
+    "year_figure_label": "No year figure \u2014 each cycle's figure only",
+    "show_grades": false,
+    "signatory": "Academic Manager",
+    "footer_note": "",
+    "generated_on": "2026-11-29"
+}

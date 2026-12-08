@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart' show CircularProgressIndicator;
-import 'package:flutter/widgets.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:heuser_ds/src/foundation/h_spring.dart';
 import 'package:heuser_ds/src/theme/h_theme.dart';
+import 'package:heuser_ds/src/tokens/h_motion.dart';
 import 'package:heuser_ds/src/tokens/h_radius.dart';
 
-/// Small indeterminate spinner (buttons, inline loading).
+/// Small indeterminate spinner (buttons, inline loading): the iOS activity
+/// indicator in a theme colour. Static when motion is reduced.
 class HSpinner extends StatelessWidget {
   /// Creates a spinner.
   const HSpinner({
@@ -19,19 +21,18 @@ class HSpinner extends StatelessWidget {
   /// Colour; defaults to `brand`.
   final Color? color;
 
-  /// Stroke width.
+  /// Kept for API compatibility (the activity indicator has no stroke).
   final double strokeWidth;
 
   @override
   Widget build(BuildContext context) {
-    final motion = context.h.motion;
+    final h = context.h;
     return SizedBox.square(
       dimension: size,
-      child: CircularProgressIndicator(
-        value: motion.enabled ? null : 0.72,
-        strokeWidth: strokeWidth,
-        strokeCap: StrokeCap.round,
-        valueColor: AlwaysStoppedAnimation(color ?? context.h.colors.brand),
+      child: CupertinoActivityIndicator(
+        radius: size / 2,
+        animating: h.motion.enabled,
+        color: color ?? h.colors.textSecondary,
       ),
     );
   }
@@ -80,16 +81,24 @@ class HProgressBar extends StatelessWidget {
               Positioned.fill(
                 child: ColoredBox(color: trackColor ?? h.colors.brandSoft),
               ),
-              AnimatedFractionallySizedBox(
-                duration: h.motion.of(h.motion.slow),
-                curve: Curves.easeOutCubic,
-                alignment: Alignment.centerLeft,
-                widthFactor: clamped,
-                heightFactor: 1,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: color ?? h.colors.brand,
-                    borderRadius: HRadius.pillAll,
+              // Positioned too: a non-positioned fill would size the Stack,
+              // so under loose constraints (inside another Stack, a Row)
+              // the track shrank to the fill and every value read 100 %.
+              Positioned.fill(
+                child: HSpringBuilder(
+                  value: clamped,
+                  spring: HSprings.smooth,
+                  builder: (context, v, child) => FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: v.clamp(0.0, 1.0),
+                    heightFactor: 1,
+                    child: child,
+                  ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: color ?? h.colors.brand,
+                      borderRadius: HRadius.pillAll,
+                    ),
                   ),
                 ),
               ),

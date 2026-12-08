@@ -41,8 +41,36 @@ class FilePickService {
   /// Longest side after compression.
   static const maxSide = 1600;
 
-  /// Picks from [source].
-  Future<PickedFile?> pick(FileSource source) async {
+  /// What a document pick offers by default: PDFs and photos.
+  static const List<String> documentTypes = [
+    'pdf',
+    'jpg',
+    'jpeg',
+    'png',
+    'webp',
+    'heic',
+  ];
+
+  /// Also office documents and text (homework hand-ins).
+  static const List<String> workTypes = [
+    ...documentTypes,
+    'doc',
+    'docx',
+    'xls',
+    'xlsx',
+    'ppt',
+    'pptx',
+    'txt',
+    'rtf',
+    'odt',
+    'csv',
+  ];
+
+  /// Picks from [source]; a document pick offers [types] (extensions).
+  Future<PickedFile?> pick(
+    FileSource source, {
+    List<String> types = documentTypes,
+  }) async {
     try {
       switch (source) {
         case FileSource.camera:
@@ -60,20 +88,13 @@ class FilePickService {
         case FileSource.document:
           final picked = await FilePicker.pickFiles(
             type: FileType.custom,
-            allowedExtensions: const [
-              'pdf',
-              'jpg',
-              'jpeg',
-              'png',
-              'webp',
-              'heic',
-            ],
+            allowedExtensions: types,
           );
           final f = picked.firstOrNull;
           final path = f?.path;
           if (f == null || path == null) return null;
           final lower = f.name.toLowerCase();
-          if (lower.endsWith('.pdf')) {
+          if (!_photo.hasMatch(lower)) {
             return PickedFile(path: path, name: f.name);
           }
           return await _compress(path, f.name);
@@ -83,6 +104,8 @@ class FilePickService {
       return null;
     }
   }
+
+  static final _photo = RegExp(r'\.(jpe?g|png|webp|heic|heif)$');
 
   Future<PickedFile> _compress(String path, String name) async {
     try {

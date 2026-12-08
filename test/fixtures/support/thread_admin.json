@@ -1,0 +1,20 @@
+{
+  "ticket": {
+    "id": "0000131",
+    "subject": "Can't open my October report",
+    "status": "Open",
+    "priority": "Medium",
+    "opened_at": "2026-12-01T19:00:00Z",
+    "first_responded_at": null,
+    "resolved_at": null
+  },
+  "description": "<p>The October report says it can't be downloaded.</p>",
+  "messages": [
+    {
+      "id": "c1",
+      "from_support": true,
+      "content": "<p>We've re-issued the report. Please try again now.</p>",
+      "created_at": "2026-12-02T06:00:00Z"
+    }
+  ]
+}

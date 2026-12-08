@@ -15,4 +15,7 @@ sealed class AuthEvent with _$AuthEvent {
 
   /// The app came to the foreground (refresh abilities when stale).
   const factory AuthEvent.appResumed() = AuthAppResumed;
+
+  /// A person holding several roles chose another portal (role switcher).
+  const factory AuthEvent.portalSwitched(Portal portal) = AuthPortalSwitched;
 }

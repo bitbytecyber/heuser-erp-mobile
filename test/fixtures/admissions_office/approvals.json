@@ -1,0 +1,25 @@
+{
+  "offers": [],
+  "approved": [],
+  "plans": [],
+  "rejections": [
+    {
+      "application": 110,
+      "candidate": "Test Proposed",
+      "reference": "S4B-TEST-2",
+      "reason": "Test only: grades below the entry requirement."
+    }
+  ],
+  "interviewers": [
+    {
+      "id": 15,
+      "name": "Asma Abbas",
+      "note": "Available most afternoons."
+    },
+    {
+      "id": 16,
+      "name": "Bilal Zindani",
+      "note": "Available most afternoons."
+    }
+  ]
+}

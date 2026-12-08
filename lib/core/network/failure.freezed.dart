@@ -56,7 +56,7 @@ extension FailurePatterns on Failure {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NoConnection value)?  noConnection,TResult Function( Unreachable value)?  unreachable,TResult Function( Timeout value)?  timeout,TResult Function( Unauthenticated value)?  unauthenticated,TResult Function( Forbidden value)?  forbidden,TResult Function( NotFound value)?  notFound,TResult Function( Validation value)?  validation,TResult Function( Conflict value)?  conflict,TResult Function( RateLimited value)?  rateLimited,TResult Function( ModuleDisabled value)?  moduleDisabled,TResult Function( Server value)?  server,TResult Function( Cancelled value)?  cancelled,TResult Function( Unknown value)?  unknown,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( NoConnection value)?  noConnection,TResult Function( Unreachable value)?  unreachable,TResult Function( Timeout value)?  timeout,TResult Function( Unauthenticated value)?  unauthenticated,TResult Function( Forbidden value)?  forbidden,TResult Function( NotFound value)?  notFound,TResult Function( Validation value)?  validation,TResult Function( Conflict value)?  conflict,TResult Function( RateLimited value)?  rateLimited,TResult Function( ReauthenticationRequired value)?  reauthenticationRequired,TResult Function( ModuleDisabled value)?  moduleDisabled,TResult Function( Server value)?  server,TResult Function( Cancelled value)?  cancelled,TResult Function( Unknown value)?  unknown,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case NoConnection() when noConnection != null:
@@ -68,7 +68,8 @@ return forbidden(_that);case NotFound() when notFound != null:
 return notFound(_that);case Validation() when validation != null:
 return validation(_that);case Conflict() when conflict != null:
 return conflict(_that);case RateLimited() when rateLimited != null:
-return rateLimited(_that);case ModuleDisabled() when moduleDisabled != null:
+return rateLimited(_that);case ReauthenticationRequired() when reauthenticationRequired != null:
+return reauthenticationRequired(_that);case ModuleDisabled() when moduleDisabled != null:
 return moduleDisabled(_that);case Server() when server != null:
 return server(_that);case Cancelled() when cancelled != null:
 return cancelled(_that);case Unknown() when unknown != null:
@@ -90,7 +91,7 @@ return unknown(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NoConnection value)  noConnection,required TResult Function( Unreachable value)  unreachable,required TResult Function( Timeout value)  timeout,required TResult Function( Unauthenticated value)  unauthenticated,required TResult Function( Forbidden value)  forbidden,required TResult Function( NotFound value)  notFound,required TResult Function( Validation value)  validation,required TResult Function( Conflict value)  conflict,required TResult Function( RateLimited value)  rateLimited,required TResult Function( ModuleDisabled value)  moduleDisabled,required TResult Function( Server value)  server,required TResult Function( Cancelled value)  cancelled,required TResult Function( Unknown value)  unknown,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( NoConnection value)  noConnection,required TResult Function( Unreachable value)  unreachable,required TResult Function( Timeout value)  timeout,required TResult Function( Unauthenticated value)  unauthenticated,required TResult Function( Forbidden value)  forbidden,required TResult Function( NotFound value)  notFound,required TResult Function( Validation value)  validation,required TResult Function( Conflict value)  conflict,required TResult Function( RateLimited value)  rateLimited,required TResult Function( ReauthenticationRequired value)  reauthenticationRequired,required TResult Function( ModuleDisabled value)  moduleDisabled,required TResult Function( Server value)  server,required TResult Function( Cancelled value)  cancelled,required TResult Function( Unknown value)  unknown,}){
 final _that = this;
 switch (_that) {
 case NoConnection():
@@ -102,7 +103,8 @@ return forbidden(_that);case NotFound():
 return notFound(_that);case Validation():
 return validation(_that);case Conflict():
 return conflict(_that);case RateLimited():
-return rateLimited(_that);case ModuleDisabled():
+return rateLimited(_that);case ReauthenticationRequired():
+return reauthenticationRequired(_that);case ModuleDisabled():
 return moduleDisabled(_that);case Server():
 return server(_that);case Cancelled():
 return cancelled(_that);case Unknown():
@@ -120,7 +122,7 @@ return unknown(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NoConnection value)?  noConnection,TResult? Function( Unreachable value)?  unreachable,TResult? Function( Timeout value)?  timeout,TResult? Function( Unauthenticated value)?  unauthenticated,TResult? Function( Forbidden value)?  forbidden,TResult? Function( NotFound value)?  notFound,TResult? Function( Validation value)?  validation,TResult? Function( Conflict value)?  conflict,TResult? Function( RateLimited value)?  rateLimited,TResult? Function( ModuleDisabled value)?  moduleDisabled,TResult? Function( Server value)?  server,TResult? Function( Cancelled value)?  cancelled,TResult? Function( Unknown value)?  unknown,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( NoConnection value)?  noConnection,TResult? Function( Unreachable value)?  unreachable,TResult? Function( Timeout value)?  timeout,TResult? Function( Unauthenticated value)?  unauthenticated,TResult? Function( Forbidden value)?  forbidden,TResult? Function( NotFound value)?  notFound,TResult? Function( Validation value)?  validation,TResult? Function( Conflict value)?  conflict,TResult? Function( RateLimited value)?  rateLimited,TResult? Function( ReauthenticationRequired value)?  reauthenticationRequired,TResult? Function( ModuleDisabled value)?  moduleDisabled,TResult? Function( Server value)?  server,TResult? Function( Cancelled value)?  cancelled,TResult? Function( Unknown value)?  unknown,}){
 final _that = this;
 switch (_that) {
 case NoConnection() when noConnection != null:
@@ -132,7 +134,8 @@ return forbidden(_that);case NotFound() when notFound != null:
 return notFound(_that);case Validation() when validation != null:
 return validation(_that);case Conflict() when conflict != null:
 return conflict(_that);case RateLimited() when rateLimited != null:
-return rateLimited(_that);case ModuleDisabled() when moduleDisabled != null:
+return rateLimited(_that);case ReauthenticationRequired() when reauthenticationRequired != null:
+return reauthenticationRequired(_that);case ModuleDisabled() when moduleDisabled != null:
 return moduleDisabled(_that);case Server() when server != null:
 return server(_that);case Cancelled() when cancelled != null:
 return cancelled(_that);case Unknown() when unknown != null:
@@ -153,7 +156,7 @@ return unknown(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Uri? uri)?  noConnection,TResult Function( Uri? uri)?  unreachable,TResult Function( Uri? uri)?  timeout,TResult Function( String? message)?  unauthenticated,TResult Function( String? message)?  forbidden,TResult Function( String? message)?  notFound,TResult Function( String code,  String? message,  Map<String, dynamic>? details,  List<String> missing,  Map<String, String> fieldErrors)?  validation,TResult Function( String? message)?  conflict,TResult Function()?  rateLimited,TResult Function( String code)?  moduleDisabled,TResult Function( int? status)?  server,TResult Function()?  cancelled,TResult Function( Object? cause)?  unknown,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( Uri? uri)?  noConnection,TResult Function( Uri? uri)?  unreachable,TResult Function( Uri? uri)?  timeout,TResult Function( String? message)?  unauthenticated,TResult Function( String? message)?  forbidden,TResult Function( String? message)?  notFound,TResult Function( String code,  String? message,  Map<String, dynamic>? details,  List<String> missing,  Map<String, String> fieldErrors)?  validation,TResult Function( String? message)?  conflict,TResult Function()?  rateLimited,TResult Function( List<String> flows)?  reauthenticationRequired,TResult Function( String code,  String? module)?  moduleDisabled,TResult Function( int? status)?  server,TResult Function()?  cancelled,TResult Function( Object? cause)?  unknown,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case NoConnection() when noConnection != null:
 return noConnection(_that.uri);case Unreachable() when unreachable != null:
@@ -164,8 +167,9 @@ return forbidden(_that.message);case NotFound() when notFound != null:
 return notFound(_that.message);case Validation() when validation != null:
 return validation(_that.code,_that.message,_that.details,_that.missing,_that.fieldErrors);case Conflict() when conflict != null:
 return conflict(_that.message);case RateLimited() when rateLimited != null:
-return rateLimited();case ModuleDisabled() when moduleDisabled != null:
-return moduleDisabled(_that.code);case Server() when server != null:
+return rateLimited();case ReauthenticationRequired() when reauthenticationRequired != null:
+return reauthenticationRequired(_that.flows);case ModuleDisabled() when moduleDisabled != null:
+return moduleDisabled(_that.code,_that.module);case Server() when server != null:
 return server(_that.status);case Cancelled() when cancelled != null:
 return cancelled();case Unknown() when unknown != null:
 return unknown(_that.cause);case _:
@@ -186,7 +190,7 @@ return unknown(_that.cause);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Uri? uri)  noConnection,required TResult Function( Uri? uri)  unreachable,required TResult Function( Uri? uri)  timeout,required TResult Function( String? message)  unauthenticated,required TResult Function( String? message)  forbidden,required TResult Function( String? message)  notFound,required TResult Function( String code,  String? message,  Map<String, dynamic>? details,  List<String> missing,  Map<String, String> fieldErrors)  validation,required TResult Function( String? message)  conflict,required TResult Function()  rateLimited,required TResult Function( String code)  moduleDisabled,required TResult Function( int? status)  server,required TResult Function()  cancelled,required TResult Function( Object? cause)  unknown,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( Uri? uri)  noConnection,required TResult Function( Uri? uri)  unreachable,required TResult Function( Uri? uri)  timeout,required TResult Function( String? message)  unauthenticated,required TResult Function( String? message)  forbidden,required TResult Function( String? message)  notFound,required TResult Function( String code,  String? message,  Map<String, dynamic>? details,  List<String> missing,  Map<String, String> fieldErrors)  validation,required TResult Function( String? message)  conflict,required TResult Function()  rateLimited,required TResult Function( List<String> flows)  reauthenticationRequired,required TResult Function( String code,  String? module)  moduleDisabled,required TResult Function( int? status)  server,required TResult Function()  cancelled,required TResult Function( Object? cause)  unknown,}) {final _that = this;
 switch (_that) {
 case NoConnection():
 return noConnection(_that.uri);case Unreachable():
@@ -197,8 +201,9 @@ return forbidden(_that.message);case NotFound():
 return notFound(_that.message);case Validation():
 return validation(_that.code,_that.message,_that.details,_that.missing,_that.fieldErrors);case Conflict():
 return conflict(_that.message);case RateLimited():
-return rateLimited();case ModuleDisabled():
-return moduleDisabled(_that.code);case Server():
+return rateLimited();case ReauthenticationRequired():
+return reauthenticationRequired(_that.flows);case ModuleDisabled():
+return moduleDisabled(_that.code,_that.module);case Server():
 return server(_that.status);case Cancelled():
 return cancelled();case Unknown():
 return unknown(_that.cause);}
@@ -215,7 +220,7 @@ return unknown(_that.cause);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Uri? uri)?  noConnection,TResult? Function( Uri? uri)?  unreachable,TResult? Function( Uri? uri)?  timeout,TResult? Function( String? message)?  unauthenticated,TResult? Function( String? message)?  forbidden,TResult? Function( String? message)?  notFound,TResult? Function( String code,  String? message,  Map<String, dynamic>? details,  List<String> missing,  Map<String, String> fieldErrors)?  validation,TResult? Function( String? message)?  conflict,TResult? Function()?  rateLimited,TResult? Function( String code)?  moduleDisabled,TResult? Function( int? status)?  server,TResult? Function()?  cancelled,TResult? Function( Object? cause)?  unknown,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( Uri? uri)?  noConnection,TResult? Function( Uri? uri)?  unreachable,TResult? Function( Uri? uri)?  timeout,TResult? Function( String? message)?  unauthenticated,TResult? Function( String? message)?  forbidden,TResult? Function( String? message)?  notFound,TResult? Function( String code,  String? message,  Map<String, dynamic>? details,  List<String> missing,  Map<String, String> fieldErrors)?  validation,TResult? Function( String? message)?  conflict,TResult? Function()?  rateLimited,TResult? Function( List<String> flows)?  reauthenticationRequired,TResult? Function( String code,  String? module)?  moduleDisabled,TResult? Function( int? status)?  server,TResult? Function()?  cancelled,TResult? Function( Object? cause)?  unknown,}) {final _that = this;
 switch (_that) {
 case NoConnection() when noConnection != null:
 return noConnection(_that.uri);case Unreachable() when unreachable != null:
@@ -226,8 +231,9 @@ return forbidden(_that.message);case NotFound() when notFound != null:
 return notFound(_that.message);case Validation() when validation != null:
 return validation(_that.code,_that.message,_that.details,_that.missing,_that.fieldErrors);case Conflict() when conflict != null:
 return conflict(_that.message);case RateLimited() when rateLimited != null:
-return rateLimited();case ModuleDisabled() when moduleDisabled != null:
-return moduleDisabled(_that.code);case Server() when server != null:
+return rateLimited();case ReauthenticationRequired() when reauthenticationRequired != null:
+return reauthenticationRequired(_that.flows);case ModuleDisabled() when moduleDisabled != null:
+return moduleDisabled(_that.code,_that.module);case Server() when server != null:
 return server(_that.status);case Cancelled() when cancelled != null:
 return cancelled();case Unknown() when unknown != null:
 return unknown(_that.cause);case _:
@@ -845,11 +851,86 @@ String toString() {
 /// @nodoc
 
 
+class ReauthenticationRequired extends Failure {
+  const ReauthenticationRequired({ List<String> flows = const <String>[]}): _flows = flows,super._();
+  
+
+ final  List<String> _flows;
+@JsonKey() List<String> get flows {
+  if (_flows is EqualUnmodifiableListView) return _flows;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_flows);
+}
+
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ReauthenticationRequiredCopyWith<ReauthenticationRequired> get copyWith => _$ReauthenticationRequiredCopyWithImpl<ReauthenticationRequired>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ReauthenticationRequired&&const DeepCollectionEquality().equals(other.flows, _flows));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_flows));
+}
+
+@override
+String toString() {
+    return 'Failure.reauthenticationRequired(flows: $flows)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ReauthenticationRequiredCopyWith<$Res> implements $FailureCopyWith<$Res> {
+  factory $ReauthenticationRequiredCopyWith(ReauthenticationRequired value, $Res Function(ReauthenticationRequired) _then) = _$ReauthenticationRequiredCopyWithImpl;
+@useResult
+$Res call({
+ List<String> flows
+});
+
+
+
+
+}
+/// @nodoc
+class _$ReauthenticationRequiredCopyWithImpl<$Res>
+    implements $ReauthenticationRequiredCopyWith<$Res> {
+  _$ReauthenticationRequiredCopyWithImpl(this._self, this._then);
+
+  final ReauthenticationRequired _self;
+  final $Res Function(ReauthenticationRequired) _then;
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? flows = null,}) {
+  return _then(ReauthenticationRequired(
+flows: null == flows ? _self._flows : flows // ignore: cast_nullable_to_non_nullable
+as List<String>,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
 class ModuleDisabled extends Failure {
-  const ModuleDisabled({required this.code}): super._();
+  const ModuleDisabled({required this.code, this.module}): super._();
   
 
  final  String code;
+ final  String? module;
 
 /// Create a copy of Failure
 /// with the given fields replaced by the non-null parameter values.
@@ -861,18 +942,18 @@ $ModuleDisabledCopyWith<ModuleDisabled> get copyWith => _$ModuleDisabledCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ModuleDisabled&&(identical(other.code, code) || other.code == code));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ModuleDisabled&&(identical(other.code, code) || other.code == code)&&(identical(other.module, module) || other.module == module));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,code);
+    return Object.hash(runtimeType,code,module);
 }
 
 @override
 String toString() {
-    return 'Failure.moduleDisabled(code: $code)';
+    return 'Failure.moduleDisabled(code: $code, module: $module)';
 }
 
 
@@ -883,7 +964,7 @@ abstract mixin class $ModuleDisabledCopyWith<$Res> implements $FailureCopyWith<$
   factory $ModuleDisabledCopyWith(ModuleDisabled value, $Res Function(ModuleDisabled) _then) = _$ModuleDisabledCopyWithImpl;
 @useResult
 $Res call({
- String code
+ String code, String? module
 });
 
 
@@ -900,10 +981,11 @@ class _$ModuleDisabledCopyWithImpl<$Res>
 
 /// Create a copy of Failure
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? code = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? code = null,Object? module = freezed,}) {
   return _then(ModuleDisabled(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
-as String,
+as String,module: freezed == module ? _self.module : module // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

@@ -1,0 +1,146 @@
+{
+ "version": "0:043b62985e1b1e06c69c8d594bcfba2d7ebd026c",
+ "is_superuser": false,
+ "roles": [
+  {
+   "slug": "gate_staff",
+   "name": "Gate Staff",
+   "campus_id": 1,
+   "portal": "admin"
+  }
+ ],
+ "portals": {
+  "default_portal_code": "admin",
+  "routes": [
+   {
+    "portal_code": "admin",
+    "portal_label": "Staff & Admin",
+    "default_route": "/dashboard",
+    "role_slug": "gate_staff"
+   }
+  ]
+ },
+ "capabilities": [
+  {
+   "key": "academic_year.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_gate.operate",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_gate.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "att_gate_pass.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "campus.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "notification.view",
+   "campus_ids": [
+    1
+   ]
+  },
+  {
+   "key": "user.change_own_profile",
+   "campus_ids": [
+    1
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "action": "read",
+   "subject": "AcademicYear",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "operate",
+   "subject": "AttGate",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttGate",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "AttGatePass",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Campus",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "read",
+   "subject": "Notification",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "action": "change_own_profile",
+   "subject": "User",
+   "conditions": {
+    "campus_id": {
+     "$in": [
+      1
+     ]
+    }
+   }
+  }
+ ]
+}
