@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T18:00:00Z",
+  "title": "Design System: Heuser",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Heuser Maroon",
+        "canonical": "#881A21",
+        "tonalRamp": [
+          "#351719",
+          "#5E2125",
+          "#8B282E",
+          "#BC2A33",
+          "#D6525B",
+          "#DB9498",
+          "#E8CACC",
+          "#F6EEEF"
+        ]
+      },
+      "on-brand": {
+        "role": "neutral",
+        "displayName": "On Brand White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#B8B8B8",
+          "#D9D9D9",
+          "#F2F2F2"
+        ]
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Blush",
+        "canonical": "#ECDADB",
+        "tonalRamp": [
+          "#2D1F20",
+          "#4E3133",
+          "#714244",
+          "#955054",
+          "#B37578",
+          "#C8A7A9",
+          "#E0D2D2",
+          "#F4F0F1"
+        ]
+      },
+      "brand-strong": {
+        "role": "primary",
+        "displayName": "Oxblood",
+        "canonical": "#581115",
+        "tonalRamp": [
+          "#351719",
+          "#5E2225",
+          "#8B282D",
+          "#BC2A32",
+          "#D5525A",
+          "#DB9498",
+          "#E8CACB",
+          "#F6EEEF"
+        ]
+      },
+      "brand-fill": {
+        "role": "primary",
+        "displayName": "Heuser Maroon Band",
+        "canonical": "#881A21",
+        "tonalRamp": [
+          "#351719",
+          "#5E2125",
+          "#8B282E",
+          "#BC2A33",
+          "#D6525B",
+          "#DB9498",
+          "#E8CACC",
+          "#F6EEEF"
+        ]
+      },
+      "on-brand-fill": {
+        "role": "neutral",
+        "displayName": "Band Ink",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#B8B8B8",
+          "#D9D9D9",
+          "#F2F2F2"
+        ]
+      },
+      "brand-fill-strong": {
+        "role": "primary",
+        "displayName": "Deep Maroon",
+        "canonical": "#621318",
+        "tonalRamp": [
+          "#351719",
+          "#5E2225",
+          "#8B282E",
+          "#BC2A33",
+          "#D5535B",
+          "#DB9499",
+          "#E8CACC",
+          "#F6EEEF"
+        ]
+      },
+      "on-brand-accent": {
+        "role": "secondary",
+        "displayName": "Band Apricot",
+        "canonical": "#FAC69E",
+        "tonalRamp": [
+          "#3A2412",
+          "#683A18",
+          "#9B5117",
+          "#D46611",
+          "#EB893D",
+          "#E7B188",
+          "#EDD6C5",
+          "#F8F2ED"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Clay",
+        "canonical": "#A85A1E",
+        "tonalRamp": [
+          "#362417",
+          "#5F3C21",
+          "#8C5326",
+          "#BE6928",
+          "#D78B50",
+          "#DCB393",
+          "#E8D7C9",
+          "#F6F2EE"
+        ]
+      },
+      "accent-soft": {
+        "role": "secondary",
+        "displayName": "Clay Tint",
+        "canonical": "#F3E8E0",
+        "tonalRamp": [
+          "#30251C",
+          "#533D2C",
+          "#7A5439",
+          "#A26B43",
+          "#BF8D69",
+          "#CFB4A0",
+          "#E3D7CF",
+          "#F5F2F0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#FAF8F8",
+        "tonalRamp": [
+          "#2A2323",
+          "#473838",
+          "#654D4D",
+          "#856161",
+          "#A48484",
+          "#C0AFAF",
+          "#DCD5D5",
+          "#F3F1F1"
+        ]
+      },
+      "surface-alt": {
+        "role": "neutral",
+        "displayName": "Cloud",
+        "canonical": "#F2F0F1",
+        "tonalRamp": [
+          "#282526",
+          "#433D40",
+          "#5E5459",
+          "#7A6B73",
+          "#9B8D94",
+          "#BBB4B8",
+          "#DAD7D9",
+          "#F3F2F2"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#949494",
+          "#B8B8B8",
+          "#D9D9D9",
+          "#F2F2F2"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#C7C3C7",
+        "tonalRamp": [
+          "#272527",
+          "#413E41",
+          "#5C575C",
+          "#766F76",
+          "#979197",
+          "#B9B6B9",
+          "#DAD8DA",
+          "#F2F2F2"
+        ]
+      },
+      "outline-soft": {
+        "role": "neutral",
+        "displayName": "Soft Outline",
+        "canonical": "#DCD9DC",
+        "tonalRamp": [
+          "#272527",
+          "#423E42",
+          "#5C565C",
+          "#776E77",
+          "#989098",
+          "#BAB5BA",
+          "#DAD8DA",
+          "#F2F2F2"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#EBE9EB",
+        "tonalRamp": [
+          "#272527",
+          "#423E42",
+          "#5D565D",
+          "#786E78",
+          "#998F99",
+          "#BAB5BA",
+          "#DAD8DA",
+          "#F3F2F3"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1B1417",
+        "tonalRamp": [
+          "#2A2326",
+          "#46393F",
+          "#644E58",
+          "#836370",
+          "#A28592",
+          "#BFB0B6",
+          "#DCD5D8",
+          "#F3F1F2"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#4D4950",
+        "tonalRamp": [
+          "#262527",
+          "#403E42",
+          "#5A565D",
+          "#736E78",
+          "#958F98",
+          "#B8B5BA",
+          "#D9D8DA",
+          "#F2F2F3"
+        ]
+      },
+      "text-tertiary": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#8C8C93",
+        "tonalRamp": [
+          "#262627",
+          "#3E3E41",
+          "#57575C",
+          "#6F6F76",
+          "#919197",
+          "#B6B6B9",
+          "#D8D8D9",
+          "#F2F2F2"
+        ]
+      },
+      "focus-ring": {
+        "role": "primary",
+        "displayName": "Focus Rose",
+        "canonical": "#C9989B",
+        "tonalRamp": [
+          "#2D1F20",
+          "#4E3234",
+          "#704245",
+          "#945155",
+          "#B27679",
+          "#C8A7A9",
+          "#E0D2D3",
+          "#F4F0F1"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Success Green",
+        "canonical": "#2E7D5B",
+        "tonalRamp": [
+          "#1C3028",
+          "#2B5443",
+          "#377B5E",
+          "#41A57A",
+          "#67C19A",
+          "#9FD0BB",
+          "#CFE3DA",
+          "#F0F5F3"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Ladder Amber",
+        "canonical": "#8F5A00",
+        "tonalRamp": [
+          "#3C2C10",
+          "#6C4B13",
+          "#A26C10",
+          "#DF8F07",
+          "#F5AD33",
+          "#ECC583",
+          "#EFDEC3",
+          "#F8F4EC"
+        ]
+      },
+      "warning-soft": {
+        "role": "status",
+        "displayName": "Ladder Amber Tint",
+        "canonical": "#FBEFD5",
+        "tonalRamp": [
+          "#392D14",
+          "#654D1B",
+          "#96701D",
+          "#CC941A",
+          "#E4B144",
+          "#E3C88C",
+          "#EBE0C6",
+          "#F7F4ED"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger Red",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#361816",
+          "#602320",
+          "#8D2B25",
+          "#C02E26",
+          "#D9564F",
+          "#DD9692",
+          "#E9CBC9",
+          "#F6EFEE"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Info Blue",
+        "canonical": "#2A5C9A",
+        "tonalRamp": [
+          "#1A2533",
+          "#263D59",
+          "#2F5583",
+          "#356CB0",
+          "#5D8ECB",
+          "#9AB4D6",
+          "#CCD7E5",
+          "#EFF2F6"
+        ]
+      },
+      "dark-brand": {
+        "role": "primary",
+        "displayName": "Heuser Maroon (dark)",
+        "canonical": "#CFA3A6",
+        "tonalRamp": [
+          "#2D1F20",
+          "#4E3234",
+          "#704245",
+          "#955155",
+          "#B2757A",
+          "#C8A7A9",
+          "#E0D2D3",
+          "#F4F0F1"
+        ]
+      },
+      "dark-brand-soft": {
+        "role": "primary",
+        "displayName": "Blush (dark)",
+        "canonical": "#431419",
+        "tonalRamp": [
+          "#321A1D",
+          "#58282D",
+          "#81323A",
+          "#AD3845",
+          "#C8606B",
+          "#D49BA1",
+          "#E5CDCF",
+          "#F5EFF0"
+        ]
+      },
+      "dark-brand-fill": {
+        "role": "primary",
+        "displayName": "Heuser Maroon Band (dark)",
+        "canonical": "#74161C",
+        "tonalRamp": [
+          "#351719",
+          "#5E2125",
+          "#8B272E",
+          "#BC2933",
+          "#D6525A",
+          "#DB9498",
+          "#E8CACC",
+          "#F6EEEF"
+        ]
+      },
+      "dark-brand-fill-strong": {
+        "role": "primary",
+        "displayName": "Deep Maroon (dark)",
+        "canonical": "#541014",
+        "tonalRamp": [
+          "#351719",
+          "#5E2125",
+          "#8B272D",
+          "#BC2932",
+          "#D6525A",
+          "#DB9498",
+          "#E8CACB",
+          "#F6EEEF"
+        ]
+      },
+      "dark-accent": {
+        "role": "secondary",
+        "displayName": "Clay (dark)",
+        "canonical": "#CFA483",
+        "tonalRamp": [
+          "#30251C",
+          "#533D2C",
+          "#7A5539",
+          "#A26C43",
+          "#BF8E69",
+          "#CFB5A0",
+          "#E3D7CF",
+          "#F5F2F0"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Warm Paper (dark)",
+        "canonical": "#181114",
+        "tonalRamp": [
+          "#2A2226",
+          "#47383F",
+          "#664D57",
+          "#856070",
+          "#A48392",
+          "#C1AFB6",
+          "#DDD5D8",
+          "#F3F1F2"
+        ]
+      },
+      "dark-surface-alt": {
+        "role": "neutral",
+        "displayName": "Cloud (dark)",
+        "canonical": "#22191B",
+        "tonalRamp": [
+          "#2A2324",
+          "#47393C",
+          "#644E53",
+          "#83626A",
+          "#A3858C",
+          "#C0B0B3",
+          "#DCD5D7",
+          "#F3F1F2"
+        ]
+      },
+      "dark-surface-raised": {
+        "role": "neutral",
+        "displayName": "White (dark)",
+        "canonical": "#2C2024",
+        "tonalRamp": [
+          "#2A2325",
+          "#47393D",
+          "#654E55",
+          "#84626D",
+          "#A3858F",
+          "#C0AFB5",
+          "#DCD5D8",
+          "#F3F1F2"
+        ]
+      },
+      "dark-divider": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#2F262A",
+        "tonalRamp": [
+          "#292426",
+          "#443B3F",
+          "#615258",
+          "#7E6771",
+          "#9E8A93",
+          "#BDB2B7",
+          "#DBD6D8",
+          "#F3F2F2"
+        ]
+      },
+      "dark-text-primary": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#F2F0F1",
+        "tonalRamp": [
+          "#282526",
+          "#433D40",
+          "#5E5459",
+          "#7A6B73",
+          "#9B8D94",
+          "#BBB4B8",
+          "#DAD7D9",
+          "#F3F2F2"
+        ]
+      },
+      "dark-text-secondary": {
+        "role": "neutral",
+        "displayName": "Graphite (dark)",
+        "canonical": "#C8C3C6",
+        "tonalRamp": [
+          "#272526",
+          "#423E40",
+          "#5C565A",
+          "#776E74",
+          "#989095",
+          "#BAB5B8",
+          "#DAD8D9",
+          "#F3F2F2"
+        ]
+      },
+      "dark-warning": {
+        "role": "status",
+        "displayName": "Ladder Amber (dark)",
+        "canonical": "#F2C96B",
+        "tonalRamp": [
+          "#392E14",
+          "#654E1A",
+          "#97711C",
+          "#CD9618",
+          "#E5B443",
+          "#E4C98C",
+          "#EBE0C6",
+          "#F7F4ED"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-xl": {
+        "displayName": "Display Xl",
+        "purpose": "The one scoreboard figure on a screen; text scale clamped at 1.3x."
+      },
+      "display-lg": {
+        "displayName": "Display Lg",
+        "purpose": "Hero numbers and welcome screens."
+      },
+      "display-md": {
+        "displayName": "Display Md",
+        "purpose": "The % beside Display XL (at 700); secondary heroes."
+      },
+      "large-title": {
+        "displayName": "Large Title",
+        "purpose": "Collapsing navigation titles on top-level screens."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Table figures and display-face titles at body size; tabular."
+      },
+      "headline-lg": {
+        "displayName": "Headline Lg",
+        "purpose": "Page titles."
+      },
+      "title-lg": {
+        "displayName": "Title Lg",
+        "purpose": "Card titles, app bar."
+      },
+      "title-md": {
+        "displayName": "Title Md",
+        "purpose": "List tiles, card headings, empty-day line."
+      },
+      "title-sm": {
+        "displayName": "Title Sm",
+        "purpose": "Subject names, band captions."
+      },
+      "body-md": {
+        "displayName": "Body Md",
+        "purpose": "Default body, recovery hints."
+      },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "Captions, flag notes, next-class line."
+      },
+      "label-md": {
+        "displayName": "Label Md",
+        "purpose": "Pills, tabs, threshold labels."
+      },
+      "label-sm": {
+        "displayName": "Label Sm",
+        "purpose": "Column heads, ladder labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "raised",
+        "value": "0 2px 8px rgba(27,20,23,.06), 0 1px 2px rgba(27,20,23,.04)",
+        "purpose": "Cards resting on the page (dark: black at 35% / 25%)."
+      },
+      {
+        "name": "floating",
+        "value": "0 10px 24px rgba(27,20,23,.10), 0 2px 6px rgba(27,20,23,.05)",
+        "purpose": "Hero cards, floating controls (dark: 45% / 30%)."
+      },
+      {
+        "name": "overlay",
+        "value": "0 16px 40px rgba(27,20,23,.16), 0 2px 8px rgba(27,20,23,.06)",
+        "purpose": "Sheets, dialogs, toasts (dark: 55% / 35%)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "120ms",
+        "purpose": "Press scale (0.97) and tints."
+      },
+      {
+        "name": "standard",
+        "value": "220ms",
+        "purpose": "Default state transitions, hFadeInUp."
+      },
+      {
+        "name": "slow",
+        "value": "360ms",
+        "purpose": "Larger state changes."
+      },
+      {
+        "name": "emphasized",
+        "value": "480ms",
+        "purpose": "Emphasized entrances."
+      },
+      {
+        "name": "page",
+        "value": "500ms",
+        "purpose": "Cupertino push."
+      },
+      {
+        "name": "sheet",
+        "value": "450ms",
+        "purpose": "Sheet presentation."
+      },
+      {
+        "name": "easeOut",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Default easing."
+      },
+      {
+        "name": "enter",
+        "value": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        "purpose": "Entrances."
+      },
+      {
+        "name": "exit",
+        "value": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+        "purpose": "Exits."
+      },
+      {
+        "name": "iosSheet",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Sheets."
+      },
+      {
+        "name": "spring-snappy",
+        "value": "300ms",
+        "purpose": "Presses, toggles, thumbs (HSprings)."
+      },
+      {
+        "name": "spring-smooth",
+        "value": "450ms",
+        "purpose": "Sheets, layout, progress."
+      },
+      {
+        "name": "spring-bouncy",
+        "value": "500ms bounce 0.2",
+        "purpose": "Success, badges, toasts."
+      },
+      {
+        "name": "spring-gentle",
+        "value": "600ms bounce 0.1",
+        "purpose": "Hero settle."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "table-reflow",
+        "value": "text scale > 1.35"
+      }
+    ],
+    "opacity": [
+      {
+        "name": "muted",
+        "value": "0.78",
+        "purpose": "Secondary text on a brand band."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filled Button",
+      "kind": "button",
+      "refersTo": "button-filled",
+      "description": "Primary action: brand fill, white label, 48 high, radius 16; presses scale to 0.97.",
+      "html": "<button class=\"ds-btn-filled\">Pay now</button>",
+      "css": ".ds-btn-filled{background:#881A21;color:#FFFFFF;height:48px;padding:0 20px;border:none;border-radius:16px;font:600 15px/1.45 Manrope,sans-serif;transition:transform .12s,filter .12s;cursor:pointer}.ds-btn-filled:hover{filter:brightness(.94)}.ds-btn-filled:active{transform:scale(.97)}.ds-btn-filled:focus-visible{outline:none;box-shadow:0 0 0 3px #C9989B}"
+    },
+    {
+      "name": "Tonal Button",
+      "kind": "button",
+      "refersTo": "button-tonal",
+      "description": "Secondary action: Blush fill with Oxblood label.",
+      "html": "<button class=\"ds-btn-tonal\">View timetable</button>",
+      "css": ".ds-btn-tonal{background:#ECDADB;color:#581115;height:48px;padding:0 20px;border:none;border-radius:16px;font:600 15px/1.45 Manrope,sans-serif;transition:transform .12s,filter .12s;cursor:pointer}.ds-btn-tonal:hover{filter:brightness(.96)}.ds-btn-tonal:active{transform:scale(.97)}.ds-btn-tonal:focus-visible{outline:none;box-shadow:0 0 0 3px #C9989B}"
+    },
+    {
+      "name": "Score Band",
+      "kind": "custom",
+      "refersTo": "score-band",
+      "description": "The scoreboard: brand-filled band with the one Display XL figure, the threshold bar and the now strip.",
+      "html": "<section class=\"ds-band\"><div class=\"ds-band-cap\"><span>Sunday 29 Nov · A2 Level</span><span>Overall attendance</span></div><div class=\"ds-band-fig\"><b>92</b><i>%</i><small>315 of 340 classes</small></div><div class=\"ds-thr\"><div class=\"ds-thr-fill\" style=\"width:92%\"></div><span class=\"ds-tick\" style=\"left:75%\"></span><span class=\"ds-tick\" style=\"left:85%\"></span></div><div class=\"ds-thr-lab\"><span style=\"left:75%\">75</span><span style=\"left:85%\">85</span></div><div class=\"ds-now\"><span class=\"ds-now-t\">Chemistry · Lab 2</span><span class=\"ds-now-time\">until 10:50</span></div></section>",
+      "css": ".ds-band{background:#881A21;color:#FFFFFF;padding:12px 20px 20px;border-radius:0 0 28px 28px;font-family:Manrope,sans-serif}.ds-band-cap{display:flex;justify-content:space-between;gap:12px;font:600 13px/1.4 Manrope,sans-serif;opacity:.78}.ds-band-fig{display:flex;align-items:baseline;gap:4px;margin-top:12px}.ds-band-fig b{font:700 84px/.95 'Barlow Semi Condensed',sans-serif;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}.ds-band-fig i{font:700 36px/1.1 'Barlow Semi Condensed',sans-serif;font-style:normal}.ds-band-fig small{margin-left:16px;font:600 13px/1.4 Manrope,sans-serif;opacity:.78;font-variant-numeric:tabular-nums}.ds-thr{position:relative;height:8px;margin-top:18px;background:#621318;border-radius:999px}.ds-thr-fill{height:100%;background:#FFFFFF;border-radius:999px}.ds-tick{position:absolute;top:-6px;width:2px;height:20px;margin-left:-1px;background:#FAC69E;box-shadow:0 0 0 1px #881A21;border-radius:999px}.ds-thr-lab{position:relative;height:18px;margin-top:6px}.ds-thr-lab span{position:absolute;transform:translateX(-50%);font:600 12px/1.35 Manrope,sans-serif;letter-spacing:.3px;color:#FAC69E;font-variant-numeric:tabular-nums}.ds-now{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 16px;background:#621318;border-radius:16px;font:700 18px/1.25 'Barlow Semi Condensed',sans-serif}.ds-now-time{color:#FAC69E;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}"
+    },
+    {
+      "name": "Subject Table",
+      "kind": "card",
+      "refersTo": "subject-card",
+      "description": "Flat hairline-ruled batting card: Subject · Held · Present · %, ladder labels in warning on their own line, then the SOP's line meanings.",
+      "html": "<div class=\"ds-tbl\"><h3>By subject</h3><table><thead><tr><th class=\"l\">Subject</th><th>Held</th><th>Present</th><th>%</th></tr></thead><tbody><tr><td class=\"l\"><span class=\"n\">Business Studies</span><span class=\"w\">Below 85%  ·  Flag · 90%</span></td><td>85</td><td>78</td><td class=\"p\">91</td></tr><tr><td class=\"l\"><span class=\"n\">Physics</span></td><td>85</td><td>79</td><td class=\"p\">92</td></tr></tbody></table><p>You can miss 1 more Business Studies class and stay at 90% or above.</p><div class=\"ds-lines\"><h4>What the lines mean</h4><p>95%: Early warning email to the student and parents.</p><p>90%: Written warning to the parents; on the weekly report.</p></div></div>",
+      "css": ".ds-tbl{background:#FFFFFF;border:1px solid #DCD9DC;border-radius:20px;overflow:hidden;color:#1B1417;font-family:Manrope,sans-serif}.ds-tbl h3{margin:0;padding:12px 12px 8px;font:600 15px/1.45 Manrope,sans-serif}.ds-tbl table{width:100%;border-collapse:collapse}.ds-tbl th{padding:8px 12px;text-align:right;font:600 11px/1.3 Manrope,sans-serif;letter-spacing:.6px;color:#4D4950;border-top:1px solid #EBE9EB;border-bottom:1px solid #EBE9EB}.ds-tbl td{padding:8px 12px;text-align:right;font:600 18px/1.25 'Barlow Semi Condensed',sans-serif;font-variant-numeric:tabular-nums;border-bottom:1px solid #EBE9EB}.ds-tbl .l{text-align:left}.ds-tbl .n{font:600 13px/1.4 Manrope,sans-serif}.ds-tbl .w{display:block;white-space:pre;font:600 11px/1.3 Manrope,sans-serif;letter-spacing:.6px;color:#8F5A00}.ds-tbl .p{font-weight:700}.ds-tbl tr:hover td{background:#F2F0F1}.ds-tbl p{margin:0;padding:12px;font:400 14px/1.45 Manrope,sans-serif;color:#4D4950}.ds-lines{padding:0 12px 12px}.ds-lines h4{margin:0;font:600 12px/1.35 Manrope,sans-serif;letter-spacing:.3px;color:#4D4950}.ds-lines p{margin:4px 0 0;padding:0;font:400 12px/1.35 Manrope,sans-serif;color:#4D4950}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Small state pill (changed / extra / online classes); brand tone shown.",
+      "html": "<span class=\"ds-pill\">Changed</span>",
+      "css": ".ds-pill{display:inline-block;background:#ECDADB;color:#581115;padding:4px 10px;border-radius:999px;font:600 12px/1.35 Manrope,sans-serif;letter-spacing:.3px}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Translucent bar, min 64 high, Blush pill behind the active glyph; labels capped by maxLabelScale; above the cap a long-press shows HNavLargeContent, which follows the finger across tabs and selects the tab under it on lift.",
+      "html": "<nav class=\"ds-nav\"><a class=\"on\" href=\"#\"><span class=\"ds-nav-pill\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 3 3 10.5V21h6v-6h6v6h6V10.5z\"/></svg></span>Today</a><a href=\"#\"><span class=\"ds-nav-pill\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg></span>Timetable</a></nav>",
+      "css": ".ds-nav{display:flex;min-height:64px;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-top:1px solid #EBE9EB}.ds-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;text-decoration:none;color:#4D4950;font:600 12px/1.35 Manrope,sans-serif}.ds-nav-pill{display:flex;align-items:center;justify-content:center;width:56px;height:32px;border-radius:999px;transition:background .22s}.ds-nav a.on{color:#881A21}.ds-nav a.on .ds-nav-pill{background:#ECDADB}.ds-nav a:hover .ds-nav-pill{background:#F2F0F1}.ds-nav a:focus-visible{outline:2px solid #C9989B;outline-offset:-2px}"
+    },
+    {
+      "name": "Nav Large Content",
+      "kind": "custom",
+      "refersTo": "nav-bar",
+      "description": "HNavLargeContent (h_nav_large_content.dart): the large content viewer bubble, a tab's icon and label at full text size; floating shadow in light, outline only in dark.",
+      "html": "<div class=\"ds-nlc\"><svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg><span>Timetable</span></div>",
+      "css": ".ds-nlc{display:inline-flex;flex-direction:column;align-items:center;gap:8px;max-width:256px;padding:24px;background:#FFFFFF;color:#1B1417;border:1px solid #DCD9DC;border-radius:20px;box-shadow:0 10px 24px rgba(27,20,23,.10),0 2px 6px rgba(27,20,23,.05);font:600 17px/1.4 Manrope,sans-serif;text-align:center}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Scorecard",
+    "overview": "Heuser keeps a student's standing the way a cricket scorecard keeps an innings: one brand-coloured scoreboard owns the top of the screen with a single big figure, its thresholds and what is happening now, and a flat, hairline-ruled batting card of figures sits beneath it. The system is one colour deep. A college changes its whole look by changing one hex, and every brand role, light and dark, follows from it.\n\nDensity is calm rather than sparse: generous corners (12 to 28), a 4-pt spacing grid, figures set in a condensed display face with tabular numerals, labels in a friendly grotesque. Depth comes from colour blocks and hairlines on the signature surfaces, and from soft layered shadows only on the generic raised components. Behaviour is native iOS on both platforms (Cupertino as an invisible engine); the look is entirely the Heuser theme.",
+    "keyCharacteristics": [
+      "One primary colour (`kHeuserPrimary` #881A21) derives every brand role in light and dark.",
+      "A brand-filled band under the status bar carries the screen's one big figure.",
+      "Barlow Semi Condensed for display and figures, Manrope for labels and body, tabular numerals in every column.",
+      "Flat, hairline-bordered tables instead of tiles, rings or stacked cards.",
+      "Status colours are fixed and never read as branding; warning is reserved for ladder steps."
+    ],
+    "rules": [
+      {
+        "name": "The One Colour Rule",
+        "body": "Every brand role comes from one primary through `HBrandScheme`. A college changes its look by sending `primary` (and optionally `accent`) in the backend `mobile_theme`; nobody hand-picks a brand shade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Not-Navy Rule",
+        "body": "Navy is not a brand surface. The default derivation never produces it: dark surfaces are near-black with a brand tint, and the dark band is a deep tone of the primary.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ladder Amber Rule",
+        "body": "The warning tone appears only for ladder steps: the \"Below N%\" / \"Flag · N%\" label under a subject's name and a subject % below the requirement. Never for decoration, emphasis or headings.",
+        "section": "colors"
+      },
+      {
+        "name": "The Apricot Mark Rule",
+        "body": "`on_brand_accent` marks thresholds and times on a band, and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any number that sits in a column or beside another number is tabular (`displayXl`, `figure`, or `HText(tabular: true)`).",
+        "section": "typography"
+      },
+      {
+        "name": "The One Big Figure Rule",
+        "body": "Display XL appears once per screen, on the band.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Scorecard Rule",
+        "body": "Nothing on the band or in the subject table casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** derive every brand role from one primary through `HBrandScheme`; send `primary` / `accent` in `mobile_theme` to rebrand.",
+      "**Do** put a screen's one big figure on a `brand_fill` band with `on_brand_fill` ink and `HOpacity.muted` (0.78) for secondary lines.",
+      "**Do** use `brand_fill_strong` for a block that sits on the band, and `on_brand_accent` for the thresholds and times on it.",
+      "**Do** set every column figure in the display face with tabular numerals, right-aligned.",
+      "**Do** rule tables with 1 px `divider` hairlines on a flat card, and reflow them into stacked rows at large text.",
+      "**Do** put a row's ladder label on its own line under the name, and quote the SOP's own wording for what each line means.",
+      "**Do** clamp the Display XL figure's text scale (1.3×) and let it scale down to fit, while the rest of the screen grows freely."
+    ],
+    "donts": [
+      "**Don't** use navy as a brand surface, or tint dark surfaces navy.",
+      "**Don't** use the warning tone for anything but ladder steps.",
+      "**Don't** use apricot (`on_brand_accent`) for anything but threshold marks and times.",
+      "**Don't** put eyebrow or kicker labels above the now/next strip or the figure.",
+      "**Don't** shadow the band, the strip or the subject table.",
+      "**Don't** hand-pick a literal colour, text style, inset, radius or duration in app code; read `context.h` and the `H*` tokens."
+    ]
+  }
+}
