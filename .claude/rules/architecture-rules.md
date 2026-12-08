@@ -24,8 +24,23 @@ data (api clients, DTOs, repository impls, caches)
 
 `lib/features/<feature>/{data,domain,presentation}`. Shared, feature-agnostic
 code goes to `lib/core/`; app wiring (router, DI, theme bootstrap) to
-`lib/app/`. A feature may depend on `core/` and on another feature's
-`domain/` only.
+`lib/app/`. A feature may depend on `core/`, `shared/` and on another
+feature's `domain/` only.
+
+Code that several portals show about the same thing (a Student's record,
+seen by the student and by a Guardian, later by a teacher) goes to
+`lib/shared/<area>/{data,domain,presentation}` (today `student_record`, plus
+`shared/widgets` for generic ones). `lib/shared` sits below the features: it
+imports `core/` and the DS, never a feature. Portal differences come in as
+parameters (a callback, a source interface), never as a type check on which
+portal is calling. The student, parent and teacher features never import each
+other's `data/` or `presentation/`; `scripts/check-imports.sh` enforces both.
+Move code to `shared/` only once a second portal needs it.
+
+Screens more than one portal composes (counselling, the staff Me area in
+`features/staff_self`) are features of their own, closed the same way, and
+portal features never import them: the router passes their rows in (for
+example `TeacherMeLinks.more`) and their campus through `CampusSource`.
 
 ## DTO vs entity
 

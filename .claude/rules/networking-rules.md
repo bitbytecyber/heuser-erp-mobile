@@ -15,7 +15,14 @@ below cost that app real outages. Do not re-learn them.
 - `BackgroundTransformer` is on: JSON decodes off the UI isolate.
 - Interceptor order in `app/di/modules/network_module.dart` is load-bearing:
   `SessionTokenInterceptor → TruncatingLogInterceptor (debug) →
-  TransientRetryInterceptor → NetworkErrorInterceptor`. Do not reorder.
+  EtagInterceptor → TransientRetryInterceptor → NetworkErrorInterceptor`.
+  Do not reorder.
+- `EtagInterceptor` is the one other place a `validateStatus` changes: a GET
+  it sends `If-None-Match` on also accepts `304`, which it turns into a `200`
+  carrying the body it remembered (in memory, per session token and URL), so
+  callers never see a 304. The backend tags only the launch reads (portal
+  homes, `site-branding/`, `me/feature-flags/`, `me/abilities/`) with an ETag
+  and `Cache-Control: private, no-cache`.
 
 ## Session token
 
