@@ -60,6 +60,154 @@ void main() {
     });
   });
 
+  group('discarding', () {
+    Future<DraftFormCubit<String, String>> open(WidgetTester t) async {
+      final c = DraftFormCubit<String, String>(
+        initial: '',
+        isValid: (d) => d.isNotEmpty,
+        send: (d) async => ok(d),
+      );
+      await pumpPage(
+        t,
+        Builder(
+          builder: (context) => HButton.filled(
+            label: 'Open',
+            onPressed: () => Navigator.of(context).push(
+              PageRouteBuilder<void>(
+                pageBuilder: (_, _, _) => FormSheet<String, String>(
+                  cubit: c,
+                  title: 'Leave',
+                  submitLabel: 'Send',
+                  doneMessage: 'Sent',
+                  fields: (_, _) => const [],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.text('Open'));
+      await t.pumpAndSettle();
+      return c;
+    }
+
+    final close = find.byWidgetPredicate(
+      (w) => w is HIconButton && w.semanticsLabel == 'Close',
+    );
+
+    testWidgets('an untouched form closes at once', (t) async {
+      await open(t);
+      await t.tap(close);
+      await t.pumpAndSettle();
+      expect(find.text('Leave'), findsNothing);
+    });
+
+    testWidgets('a typed one asks, and keeps or discards', (t) async {
+      final c = await open(t);
+      c.edit((_) => 'wedding');
+      await t.pumpAndSettle();
+      await t.tap(close);
+      await t.pumpAndSettle();
+      expect(find.text('Discard what you typed?'), findsOneWidget);
+      await t.tap(find.text('Keep editing'));
+      await t.pumpAndSettle();
+      expect(find.text('Leave'), findsWidgets);
+      await t.tap(close);
+      await t.pumpAndSettle();
+      await t.tap(find.text('Discard'));
+      await t.pumpAndSettle();
+      expect(find.text('Leave'), findsNothing);
+    });
+  });
+
+  testWidgets('a typed sheet cannot be swiped away', (t) async {
+    final c = DraftFormCubit<String, String>(
+      initial: '',
+      isValid: (d) => d.isNotEmpty,
+      send: (d) async => ok(d),
+    );
+    await pumpPage(
+      t,
+      Builder(
+        builder: (context) => HButton.filled(
+          label: 'Open',
+          onPressed: () => Navigator.of(context).push(
+            HSheetPage<void>(
+              child: FormSheet<String, String>(
+                cubit: c,
+                title: 'Leave',
+                submitLabel: 'Send',
+                doneMessage: 'Sent',
+                fields: (_, _) => const [],
+              ),
+            ).createRoute(context),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('Open'));
+    await t.pumpAndSettle();
+    // Untouched, it swipes away as any sheet does.
+    await t.fling(find.text('Send'), const Offset(0, 500), 1500);
+    await t.pumpAndSettle();
+    expect(find.text('Send'), findsNothing);
+    await t.tap(find.text('Open'));
+    await t.pumpAndSettle();
+    c.edit((_) => 'wedding');
+    await t.pumpAndSettle();
+    // By the content, which scrolls, and by the button bar, which does not.
+    for (final handle in [find.text('Leave').first, find.text('Send')]) {
+      await t.fling(handle, const Offset(0, 500), 1500);
+      await t.pumpAndSettle();
+      expect(find.text('Send'), findsOneWidget);
+    }
+  });
+
+  testWidgets('typing in a sheet keeps the field focused', (t) async {
+    final c = DraftFormCubit<String, String>(
+      initial: '',
+      isValid: (d) => d.isNotEmpty,
+      send: (d) async => ok(d),
+    );
+    final focus = FocusNode();
+    addTearDown(focus.dispose);
+    await pumpPage(
+      t,
+      Builder(
+        builder: (context) => HButton.filled(
+          label: 'Open',
+          onPressed: () => Navigator.of(context).push(
+            HSheetPage<void>(
+              child: FormSheet<String, String>(
+                cubit: c,
+                title: 'Leave',
+                submitLabel: 'Send',
+                doneMessage: 'Sent',
+                fields: (_, _) => [
+                  HTextField(
+                    label: 'Reason',
+                    focusNode: focus,
+                    onChanged: (v) => c.edit((_) => v),
+                  ),
+                ],
+              ),
+            ).createRoute(context),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('Open'));
+    await t.pumpAndSettle();
+    await t.tap(find.byType(HTextField));
+    await t.pump();
+    final field = t.state(find.byType(EditableText));
+    // The first letter makes the sheet refuse to pop.
+    t.testTextInput.enterText('w');
+    await t.pumpAndSettle();
+    expect(focus.hasFocus, isTrue);
+    expect(t.state(find.byType(EditableText)), same(field));
+  });
+
   testWidgets(
     'TeacherMeLinks draws the sections the portal adds after Teaching work',
     (t) async {

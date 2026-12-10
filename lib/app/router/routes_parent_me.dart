@@ -194,7 +194,8 @@ class ParentContactRoute extends GoRouteData with $ParentContactRoute {
               builder: (context, helpdesk) => ContactPage(
                 wardName: ward.firstName,
                 onLeave: () => const ParentLeaveRoute().go(context),
-                onMeetings: () => const ParentMeetingsRoute().go(context),
+                onMeetings: () =>
+                    const ParentMeetingsRoute().push<void>(context),
                 onFees: () => const ParentFeesRoute().push<void>(context),
                 onHelpdesk: helpdesk
                     ? () => const ParentHelpdeskRoute().push<void>(context)

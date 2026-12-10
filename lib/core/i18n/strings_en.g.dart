@@ -88,6 +88,15 @@ class Translations$common$en {
 	/// en: 'Try again'
 	String get retry => 'Try again';
 
+	/// en: 'Discard what you typed?'
+	String get discardTitle => 'Discard what you typed?';
+
+	/// en: 'Discard'
+	String get discard => 'Discard';
+
+	/// en: 'Keep editing'
+	String get keepEditing => 'Keep editing';
+
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
 
@@ -2214,6 +2223,12 @@ class Translations$counselling$en {
 
 	/// en: 'an assessment'
 	String get assessment => 'an assessment';
+
+	/// en: 'Tick this to go ahead, or pick another time.'
+	String get clashConfirm => 'Tick this to go ahead, or pick another time.';
+
+	/// en: 'That is a Sunday.'
+	String get sunday => 'That is a Sunday.';
 
 	/// en: 'Go ahead: the class is excused (with a counsellor)'
 	String get clashGoAhead => 'Go ahead: the class is excused (with a counsellor)';
@@ -5195,6 +5210,9 @@ class Translations$student$counselling$en {
 
 	/// en: 'Due {date}'
 	String due({required Object date}) => 'Due ${date}';
+
+	/// en: 'The time to answer has passed. Your counsellor will be in touch.'
+	String get answerPassed => 'The time to answer has passed. Your counsellor will be in touch.';
 
 	/// en: 'Answer by {date}'
 	String answerBy({required Object date}) => 'Answer by ${date}';

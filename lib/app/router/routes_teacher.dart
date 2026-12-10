@@ -84,7 +84,11 @@ class TeacherShellRoute extends StatefulShellRouteData {
     child: PortalShell(
       spec: PortalShellSpec.teacher,
       navigationShell: navigationShell,
-      onOpenLink: (_) => const TeacherInboxRoute().go(context),
+      onOpenLink: (link) {
+        if (!_openTeacherLink(context, link)) {
+          const TeacherInboxRoute().go(context);
+        }
+      },
     ),
   );
 }

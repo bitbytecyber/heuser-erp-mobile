@@ -63,7 +63,9 @@ class StaffShellRoute extends StatefulShellRouteData {
   ) => PortalShell(
     spec: PortalShellSpec.staff,
     navigationShell: navigationShell,
-    onOpenLink: (_) => const StaffInboxRoute().go(context),
+    onOpenLink: (link) {
+      if (!_openStaffLink(context, link)) const StaffInboxRoute().go(context);
+    },
   );
 }
 
@@ -193,6 +195,8 @@ class StaffInboxRoute extends GoRouteData with $StaffInboxRoute {
     create: (_) =>
         NotificationsBloc(getIt<NotificationsRepository>())
           ..add(const NotificationsEvent.started()),
-    child: NotificationsPage(onOpenLink: (_) => const StaffRoute().go(context)),
+    child: NotificationsPage(
+      onOpenLink: (link) => _openStaffLink(context, link),
+    ),
   );
 }

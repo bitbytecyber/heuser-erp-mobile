@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 
 bool _reduced(NavigatorState? navigator) {
   final context = navigator?.context;
@@ -144,7 +145,7 @@ class HSheetPage<T> extends Page<T> {
     scrollableBuilder: (context, controller) => MediaQuery.removePadding(
       context: context,
       removeTop: true,
-      child: HSheetScope(controller: controller, child: child),
+      child: _SheetBody(controller: controller, child: child),
     ),
   );
 }
@@ -165,21 +166,97 @@ class _HSheetRoute<T> extends CupertinoSheetRoute<T> {
       _reduced(navigator) ? Duration.zero : super.reverseTransitionDuration;
 }
 
+/// Owns the unlinked controller a refusing sheet's content scrolls with.
+class _SheetBody extends StatefulWidget {
+  const _SheetBody({required this.controller, required this.child});
+
+  final ScrollController controller;
+  final Widget child;
+
+  @override
+  State<_SheetBody> createState() => _SheetBodyState();
+}
+
+class _SheetBodyState extends State<_SheetBody> {
+  final _still = ScrollController();
+
+  @override
+  void dispose() {
+    _still.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => HSheetScope(
+    controller: widget.controller,
+    still: _still,
+    child: _HeldSheetDrag(child: widget.child),
+  );
+}
+
+/// A form holding something typed refuses to pop, but the engine's drag does
+/// not ask. While the route refuses, this takes the downward drag first.
+class _HeldSheetDrag extends StatelessWidget {
+  const _HeldSheetDrag({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final route = ModalRoute.of(context);
+    bool held() => route?.popDisposition == RoutePopDisposition.doNotPop;
+    return RawGestureDetector(
+      behavior: HitTestBehavior.translucent,
+      excludeFromSemantics: true,
+      gestures: {
+        _HeldDrag: GestureRecognizerFactoryWithHandlers<_HeldDrag>(
+          () => _HeldDrag(held),
+          (drag) => drag.onStart = (_) {},
+        ),
+      },
+      child: child,
+    );
+  }
+}
+
+/// Competes for a drag only while [held].
+class _HeldDrag extends VerticalDragGestureRecognizer {
+  _HeldDrag(this.held);
+
+  final bool Function() held;
+
+  @override
+  bool isPointerAllowed(PointerEvent event) =>
+      held() && super.isPointerAllowed(event);
+}
+
 /// Gives sheet content access to the sheet's scroll controller.
 class HSheetScope extends InheritedWidget {
   /// Creates the scope.
   const HSheetScope({
     required this.controller,
     required super.child,
+    this.still,
     super.key,
   });
 
   /// Controller that links scrolling to the dismiss drag.
   final ScrollController controller;
 
-  /// The enclosing sheet's controller, or null outside a sheet.
-  static ScrollController? scrollControllerOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<HSheetScope>()?.controller;
+  /// Used instead of [controller] while the sheet refuses to pop: a drag
+  /// through scrolling content ignores `enableDrag`, so the content must not
+  /// be linked to the sheet then.
+  final ScrollController? still;
+
+  /// The enclosing sheet's controller, or null outside a sheet. It is never
+  /// null inside one: that would rebuild the scroll view and drop its fields'
+  /// focus.
+  static ScrollController? scrollControllerOf(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<HSheetScope>();
+    final held =
+        ModalRoute.of(context)?.popDisposition == RoutePopDisposition.doNotPop;
+    return held ? scope?.still ?? scope?.controller : scope?.controller;
+  }
 
   @override
   bool updateShouldNotify(HSheetScope oldWidget) =>

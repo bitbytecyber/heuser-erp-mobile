@@ -15,8 +15,12 @@ class DayClasses extends StatelessWidget {
     required this.classes,
     required this.day,
     required this.week,
+    this.onClass,
     super.key,
   });
+
+  /// Opens a class; asked per class, `null` for one that does not open.
+  final VoidCallback? Function(TodayClass k)? onClass;
 
   /// The day's classes, in start order.
   final List<TodayClass> classes;
@@ -26,6 +30,13 @@ class DayClasses extends StatelessWidget {
 
   /// The whole week's classes (for "next classes").
   final List<TodayClass> week;
+
+  Widget _tap(TodayClass k, Widget cell) {
+    final open = onClass?.call(k);
+    return open == null
+        ? cell
+        : HPressable(onPressed: open, builder: (_, _) => cell);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +81,10 @@ class DayClasses extends StatelessWidget {
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [_Time(k, stacked: true), _Details(k)],
+                      children: [
+                        _tap(k, _Time(k, stacked: true)),
+                        _tap(k, _Details(k)),
+                      ],
                     ),
                   ),
               ],
@@ -86,7 +100,7 @@ class DayClasses extends StatelessWidget {
                     decoration: BoxDecoration(
                       border: i == 0 ? null : Border(top: rule),
                     ),
-                    children: [_Time(k), _Details(k)],
+                    children: [_tap(k, _Time(k)), _tap(k, _Details(k))],
                   ),
               ],
             ),

@@ -26,10 +26,13 @@ abstract class DraftFormState<D, R> with _$DraftFormState<D, R> {
 class DraftFormCubit<D, R> extends Cubit<DraftFormState<D, R>> {
   /// Creates the cubit over [initial].
   DraftFormCubit({
-    required D initial,
+    required this.initial,
     required this.send,
     required this.isValid,
   }) : super(DraftFormState<D, R>(draft: initial));
+
+  /// The draft as opened (anything else is something to lose).
+  final D initial;
 
   /// Sends the draft.
   final Future<Result<R>> Function(D draft) send;

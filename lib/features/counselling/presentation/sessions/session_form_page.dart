@@ -108,6 +108,7 @@ class SessionFormPage extends StatelessWidget {
               firstDate: today,
               lastDate: today.add(const Duration(days: 120)),
               doneLabel: tr.common.done,
+              helper: d.day?.weekday == DateTime.sunday ? t.sunday : null,
               error: err(SessionProblem.scheduledAt, t.timeRequired),
               onChanged: (v) => edit((x) => x.copyWith(day: v), recheck: true),
             ),
@@ -145,6 +146,7 @@ class SessionFormPage extends StatelessWidget {
             ClashCard(
               check: cubit.check,
               acknowledged: d.acknowledgeClash,
+              mustConfirm: s.checked && cubit.unconfirmedClash,
               onAcknowledge: (v) =>
                   edit((x) => x.copyWith(acknowledgeClash: v)),
             ),

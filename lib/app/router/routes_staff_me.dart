@@ -55,7 +55,9 @@ class StaffMeRoute extends GoRouteData with $StaffMeRoute {
                     const WorkCounsellingRoute().push<void>(context),
                 onSessions: () =>
                     const WorkCounsellingSessionsRoute().push<void>(context),
-              ),
+              )
+            else
+              _sharedNotesLink(context),
             HListSection(
               header: t.helpSection,
               children: [

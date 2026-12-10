@@ -114,7 +114,8 @@ class ParentResultsRoute extends GoRouteData with $ParentResultsRoute {
                       const ParentAppealsRoute().push<void>(context),
                   onChanges: () =>
                       const ParentChangesRoute().push<void>(context),
-                  onMeetings: () => const ParentMeetingsRoute().go(context),
+                  onMeetings: () =>
+                      const ParentMeetingsRoute().push<void>(context),
                 ),
               ),
             ),
@@ -135,7 +136,7 @@ class ParentInboxRoute extends GoRouteData with $ParentInboxRoute {
         NotificationsBloc(getIt<NotificationsRepository>())
           ..add(const NotificationsEvent.started()),
     child: NotificationsPage(
-      onOpenLink: (_) => const ParentRoute().go(context),
+      onOpenLink: (link) => _openParentLink(context, link),
     ),
   );
 }

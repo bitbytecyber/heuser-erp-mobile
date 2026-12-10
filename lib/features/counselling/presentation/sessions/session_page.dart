@@ -54,7 +54,12 @@ class SessionPage extends StatelessWidget {
     final t = tr.counselling;
     final read = context.read<ReadCubit<CounsellingSession>>();
     void fresh(CounsellingSession? s) {
-      if (s != null) read.replace(s);
+      if (s == null) return;
+      final old = switch (read.state) {
+        ReadReady(:final value) => value,
+        _ => summary,
+      };
+      read.replace(s.keepingStudentOf(old));
     }
 
     return BlocListener<SessionActions, ActionState<CounsellingSession>>(
@@ -64,7 +69,7 @@ class SessionPage extends StatelessWidget {
           unawaited(HHaptics.error());
           HToast.error(context, failureMessage(f, tr));
         } else if (s.result case final r?) {
-          read.replace(r);
+          fresh(r);
           HToast.success(context, t.saved);
         }
       },
@@ -81,13 +86,14 @@ class SessionPage extends StatelessWidget {
             NoteCards(session: s),
             if (s.can.act && s.isProposed) ...[
               HSpace.gap4,
-              CappedText(
-                child: HButton.filled(
-                  label: t.markHeld,
-                  icon: HIcons.check,
-                  onPressed: () async => fresh(await onHold(s)),
+              if (s.isDueBy(clock()))
+                CappedText(
+                  child: HButton.filled(
+                    label: t.markHeld,
+                    icon: HIcons.check,
+                    onPressed: () async => fresh(await onHold(s)),
+                  ),
                 ),
-              ),
               if (passed) ...[
                 HSpace.gap2,
                 CappedText(

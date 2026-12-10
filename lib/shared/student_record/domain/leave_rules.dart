@@ -91,3 +91,10 @@ List<LeaveRow> leaveInOrder(List<LeaveRow> all) {
     ..sort((a, b) => b.startDate.compareTo(a.startDate));
   return [...pending, ...rest];
 }
+
+/// Whether [answerBy] (an ISO date) is over at [now]: the server takes an
+/// answer up to and including that day.
+bool answerPassed(String? answerBy, DateTime now) {
+  final day = DateTime.tryParse(answerBy ?? '');
+  return day != null && DateTime(now.year, now.month, now.day).isAfter(day);
+}

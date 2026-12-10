@@ -46,7 +46,11 @@ class ApplicantShellRoute extends StatefulShellRouteData {
         id: id,
         tab: tab,
       ).go(context),
-      ApplicationsLink() => const ApplicationsRoute().go(context),
+      // Portal links never reach an applicant; the list is the safe place.
+      ApplicationsLink() ||
+      StudentCounsellingLink() ||
+      StaffCounsellingLink() ||
+      PortalLink() => const ApplicationsRoute().go(context),
     },
   );
 }
@@ -173,12 +177,18 @@ class NotificationsRoute extends GoRouteData with $NotificationsRoute {
         NotificationsBloc(getIt<NotificationsRepository>())
           ..add(const NotificationsEvent.started()),
     child: NotificationsPage(
-      onOpenLink: (link) => switch (link) {
-        ApplicationLink(:final id, :final tab) => ApplicationRoute(
-          id: id,
-          tab: tab,
-        ).go(context),
-        ApplicationsLink() => const ApplicationsRoute().go(context),
+      onOpenLink: (link) {
+        switch (link) {
+          case ApplicationLink(:final id, :final tab):
+            ApplicationRoute(id: id, tab: tab).go(context);
+          // Portal links never reach an applicant; the list is the safe place.
+          case ApplicationsLink() ||
+              StudentCounsellingLink() ||
+              StaffCounsellingLink() ||
+              PortalLink():
+            const ApplicationsRoute().go(context);
+        }
+        return true;
       },
     ),
   );

@@ -24,6 +24,7 @@ _TodayClass _$TodayClassFromJson(Map<String, dynamic> json) => _TodayClass(
   crp: json['crp'],
   peerLearning: json['peer_learning'],
   guidedStudy: json['guided_study'] as bool? ?? false,
+  sessionId: (json['session_id'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$TodayClassToJson(_TodayClass instance) =>
@@ -45,4 +46,5 @@ Map<String, dynamic> _$TodayClassToJson(_TodayClass instance) =>
       'crp': instance.crp,
       'peer_learning': instance.peerLearning,
       'guided_study': instance.guidedStudy,
+      'session_id': instance.sessionId,
     };

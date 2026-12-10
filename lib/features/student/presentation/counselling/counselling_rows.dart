@@ -33,6 +33,7 @@ class AwaitingCommitment extends StatelessWidget {
     required this.busy,
     required this.onAccept,
     required this.onReject,
+    this.expired = false,
     super.key,
   });
 
@@ -47,6 +48,9 @@ class AwaitingCommitment extends StatelessWidget {
 
   /// Reject (the page asks for the reason).
   final VoidCallback onReject;
+
+  /// The answer-by day is over; the server would refuse either answer.
+  final bool expired;
 
   @override
   Widget build(BuildContext context) {
@@ -83,26 +87,33 @@ class AwaitingCommitment extends StatelessWidget {
             ],
           ),
           HSpace.gap3,
-          Row(
-            children: [
-              Expanded(
-                child: HButton.filled(
-                  label: t.accept,
-                  size: HButtonSize.sm,
-                  loading: busy,
-                  onPressed: busy ? null : onAccept,
+          if (expired)
+            HText(
+              t.answerPassed,
+              style: HTextStyle.bodySm,
+              tone: HTextTone.secondary,
+            )
+          else
+            Row(
+              children: [
+                Expanded(
+                  child: HButton.filled(
+                    label: t.accept,
+                    size: HButtonSize.sm,
+                    loading: busy,
+                    onPressed: busy ? null : onAccept,
+                  ),
                 ),
-              ),
-              HSpace.hgap3,
-              Expanded(
-                child: HButton.outline(
-                  label: t.reject,
-                  size: HButtonSize.sm,
-                  onPressed: busy ? null : onReject,
+                HSpace.hgap3,
+                Expanded(
+                  child: HButton.outline(
+                    label: t.reject,
+                    size: HButtonSize.sm,
+                    onPressed: busy ? null : onReject,
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
         ],
       ),
     );

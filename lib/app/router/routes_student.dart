@@ -151,12 +151,13 @@ class StudentShellRoute extends StatefulShellRouteData {
   ) => PortalShell(
     spec: PortalShellSpec.student,
     navigationShell: navigationShell,
-    onOpenLink: (_) => _openStudentLink(context),
+    onOpenLink: (link) {
+      if (!_openStudentLink(context, link)) {
+        const StudentInboxRoute().go(context);
+      }
+    },
   );
 }
-
-/// Notification links are applicant-shaped today; a student's open Today.
-void _openStudentLink(BuildContext context) => const StudentRoute().go(context);
 
 /// Today branch.
 class StudentTodayBranch extends StatefulShellBranchData {
