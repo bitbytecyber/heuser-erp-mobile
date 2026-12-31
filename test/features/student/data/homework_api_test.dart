@@ -98,7 +98,13 @@ void main() {
 
   test('handing in posts multipart text and repeated attachments', () async {
     final dir = await Directory.systemTemp.createTemp('hw_upload');
-    addTearDown(() => dir.delete(recursive: true));
+    addTearDown(() async {
+      try {
+        await dir.delete(recursive: true);
+      } on FileSystemException {
+        // Windows keeps the file open: the stub never reads the upload.
+      }
+    });
     final f = File('${dir.path}/p.jpg')..writeAsBytesSync([1, 2, 3]);
     final (a, adapter) = api(
       StubReply(200, homeworkJson('homework_submitted')),
