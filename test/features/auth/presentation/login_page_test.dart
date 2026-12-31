@@ -26,8 +26,15 @@ void main() {
       ),
       textScale: 2,
     );
+    // Under the logo they start below the fold at this size: scroll to them.
+    for (final link in [t.auth.forgotPassword, t.auth.signInWithCode]) {
+      await tester.scrollUntilVisible(
+        find.text(link),
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(link).hitTestable(), findsOneWidget);
+    }
     expect(tester.takeException(), isNull);
-    expect(find.text(t.auth.forgotPassword), findsOneWidget);
-    expect(find.text(t.auth.signInWithCode), findsOneWidget);
   });
 }
