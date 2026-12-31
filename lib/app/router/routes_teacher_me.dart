@@ -70,7 +70,9 @@ class TeacherMeRoute extends GoRouteData with $TeacherMeRoute {
                         const WorkCounsellingRoute().push<void>(context),
                     onSessions: () => const WorkCounsellingSessionsRoute()
                         .push<void>(context),
-                  ),
+                  )
+                else
+                  _sharedNotesLink(context),
                 _staffLinks(context, flags),
               ],
             ),

@@ -29,6 +29,9 @@ abstract class TodayClass with _$TodayClass {
     Object? crp,
     @JsonKey(name: 'peer_learning') Object? peerLearning,
     @JsonKey(name: 'guided_study') @Default(false) bool guidedStudy,
+
+    /// The class session, only in a teacher's week (it opens the register).
+    @JsonKey(name: 'session_id') int? sessionId,
   }) = _TodayClass;
   const TodayClass._();
 

@@ -120,6 +120,20 @@ abstract class CounsellingSession with _$CounsellingSession {
   factory CounsellingSession.fromJson(Map<String, dynamic> json) =>
       _$CounsellingSessionFromJson(json);
 
+  /// This session, keeping [old]'s student when an action's response does
+  /// not name them.
+  CounsellingSession keepingStudentOf(CounsellingSession old) =>
+      studentName.isNotEmpty
+      ? this
+      : copyWith(studentName: old.studentName, stdId: old.stdId);
+
+  /// Whether [now] has reached the planned day (a session can be marked held
+  /// from then on).
+  bool isDueBy(DateTime now) {
+    final at = DateTime.tryParse(scheduledAt ?? '')?.toLocal();
+    return at == null || !DateTime(at.year, at.month, at.day).isAfter(now);
+  }
+
   /// A Wellness session records only that it happened.
   bool get isWellness => kind == 'wellness';
 

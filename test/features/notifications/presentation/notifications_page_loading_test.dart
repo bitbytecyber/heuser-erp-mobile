@@ -30,7 +30,7 @@ void main() {
           BlocProvider<NotificationsBloc>.value(value: bloc),
           BlocProvider<UnreadCubit>.value(value: unread),
         ],
-        child: NotificationsPage(onOpenLink: (_) {}),
+        child: NotificationsPage(onOpenLink: (_) => true),
       ),
     );
     expect(find.byType(NotificationsSkeleton), findsOneWidget);
@@ -52,7 +52,7 @@ void main() {
           BlocProvider<NotificationsBloc>.value(value: bloc),
           BlocProvider<UnreadCubit>.value(value: unread),
         ],
-        child: NotificationsPage(onOpenLink: (_) {}),
+        child: NotificationsPage(onOpenLink: (_) => true),
       ),
     );
     expect(

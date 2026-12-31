@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:heuser_ds/heuser_ds.dart';
 import 'package:heuser_erp_mobile/core/i18n/failure_messages.dart';
 import 'package:heuser_erp_mobile/core/i18n/strings.g.dart';
+import 'package:heuser_erp_mobile/shared/forms/discard_guard.dart';
 import 'package:heuser_erp_mobile/shared/forms/draft_form_cubit.dart';
 import 'package:heuser_erp_mobile/shared/widgets/capped_text.dart';
 
@@ -67,38 +68,41 @@ class FormSheet<D, R> extends StatelessWidget {
           HToast.error(context, failureMessage(f, Translations.of(context)));
         }
       },
-      builder: (context, s) => HLargeTitleScaffold(
-        title: title,
-        showBack: false,
-        actions: [
-          HIconButton(
-            icon: HIcons.close,
-            semanticsLabel: tr.common.close,
-            onPressed: () => Navigator.of(context).maybePop(),
-          ),
-        ],
-        bottomBar: Padding(
-          padding: const EdgeInsets.all(HSpace.gutter),
-          child: CappedText(
-            child: HButton.filled(
-              label: submitLabel,
-              loading: s.sending,
-              onPressed: s.sending ? null : () => unawaited(_send(context)),
-            ),
-          ),
-        ),
-        children: [
-          if (lead != null) ...[lead!, HSpace.gap4],
-          ...fields(context, s),
-          if (s.failure case final f?) ...[
-            HSpace.gap3,
-            HText(
-              failureMessage(f, tr),
-              style: HTextStyle.bodySm,
-              tone: HTextTone.danger,
+      builder: (context, s) => DiscardGuard(
+        dirty: s.done == null && s.draft != cubit.initial,
+        child: HLargeTitleScaffold(
+          title: title,
+          showBack: false,
+          actions: [
+            HIconButton(
+              icon: HIcons.close,
+              semanticsLabel: tr.common.close,
+              onPressed: () => Navigator.of(context).maybePop(),
             ),
           ],
-        ],
+          bottomBar: Padding(
+            padding: const EdgeInsets.all(HSpace.gutter),
+            child: CappedText(
+              child: HButton.filled(
+                label: submitLabel,
+                loading: s.sending,
+                onPressed: s.sending ? null : () => unawaited(_send(context)),
+              ),
+            ),
+          ),
+          children: [
+            if (lead != null) ...[lead!, HSpace.gap4],
+            ...fields(context, s),
+            if (s.failure case final f?) ...[
+              HSpace.gap3,
+              HText(
+                failureMessage(f, tr),
+                style: HTextStyle.bodySm,
+                tone: HTextTone.danger,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }

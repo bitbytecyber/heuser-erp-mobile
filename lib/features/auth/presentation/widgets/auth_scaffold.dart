@@ -87,6 +87,27 @@ class AuthScaffold extends StatelessWidget {
             HSpace.x6,
           ),
           children: [
+            // The college logo, centred on every auth page: the colour
+            // lockup on a light surface, the white lockup on a dark one.
+            Align(
+              child: Builder(
+                builder: (context) => Semantics(
+                  label: 'Heuser College',
+                  image: true,
+                  child: ExcludeSemantics(
+                    child: Image.asset(
+                      context.h.colors.brightness == Brightness.dark
+                          ? 'assets/brand/logo-white-lockup.png'
+                          : 'assets/brand/logo-colour.png',
+                      package: 'heuser_ds',
+                      height: 120,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            HSpace.gap4,
             if (icon != null) ...[
               Align(
                 alignment: AlignmentDirectional.centerStart,

@@ -19,7 +19,7 @@ class NotificationsPage extends StatelessWidget {
   const NotificationsPage({required this.onOpenLink, super.key});
 
   /// Opens a notification's in-app destination.
-  final ValueChanged<AppLink> onOpenLink;
+  final bool Function(AppLink) onOpenLink;
 
   @override
   Widget build(BuildContext context) {
@@ -228,7 +228,23 @@ class NotificationsPage extends StatelessWidget {
     // The badge is re-read once the server has marked it (readSyncSeq).
     context.read<NotificationsBloc>().add(NotificationsEvent.opened(item));
     final link = AppLink.parse(item.link);
-    if (link != null) onOpenLink(link);
+    if (link != null && onOpenLink(link)) return;
+    // No screen for it here: the whole message (the card clips it).
+    unawaited(
+      HDialog.show<void>(
+        context,
+        builder: (context) => HDialog(
+          title: item.title,
+          message: item.body,
+          actions: [
+            HButton.filled(
+              label: Translations.of(context).common.close,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

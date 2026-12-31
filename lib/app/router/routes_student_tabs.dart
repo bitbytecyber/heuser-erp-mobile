@@ -116,6 +116,8 @@ class StudentInboxRoute extends GoRouteData with $StudentInboxRoute {
     create: (_) =>
         NotificationsBloc(getIt<NotificationsRepository>())
           ..add(const NotificationsEvent.started()),
-    child: NotificationsPage(onOpenLink: (_) => _openStudentLink(context)),
+    child: NotificationsPage(
+      onOpenLink: (link) => _openStudentLink(context, link),
+    ),
   );
 }

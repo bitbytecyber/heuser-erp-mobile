@@ -36,6 +36,22 @@ void main() {
 
     test('short and list shapes', () {
       expect(AppLink.parse('/apply/applications/9'), const ApplicationLink(9));
+      expect(
+        AppLink.parse('http://localhost:3000/student/counselling'),
+        const StudentCounsellingLink(),
+      );
+      expect(
+        AppLink.parse('/dashboard/academics/counselling/shared'),
+        const StaffCounsellingLink(page: 'shared'),
+      );
+      expect(
+        AppLink.parse('http://localhost:3000/parent/leave'),
+        const PortalLink('parent', 'leave'),
+      );
+      expect(
+        AppLink.parse('/dashboard/academics/attendance/leave'),
+        const PortalLink('staff', 'attendance/leave'),
+      );
       expect(AppLink.parse('/apply/42'), const ApplicationLink(42));
       expect(AppLink.parse('/apply'), const ApplicationsLink());
       expect(

@@ -17,7 +17,10 @@ import 'package:heuser_erp_mobile/shared/student_record/presentation/widgets/res
 /// [TimetableBloc] from the route.
 class TimetablePage extends StatefulWidget {
   /// Creates the page.
-  const TimetablePage({this.header, super.key});
+  const TimetablePage({this.header, this.onClass, super.key});
+
+  /// Opens a class (a teacher's register); `null` for one that does not.
+  final VoidCallback? Function(TodayClass k)? onClass;
 
   /// On the band above the week (a back row, the child switcher).
   final Widget? header;
@@ -167,6 +170,7 @@ class _TimetablePageState extends State<TimetablePage> {
         classes: classesOn(week, state.selectedDay),
         day: state.selectedDay,
         week: week,
+        onClass: widget.onClass,
       ),
     };
     return [band, _pad(body, top: HSpace.x4)];

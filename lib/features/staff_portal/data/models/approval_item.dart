@@ -161,6 +161,13 @@ abstract class FoundStudent with _$FoundStudent {
     @JsonKey(name: 'std_id') @Default('') String stdId,
     String? avatar,
     @JsonKey(name: 'database_status_display') @Default('') String status,
+
+    /// Portal frozen by their counsellor; only sent to those who may read
+    /// counselling (`counselling/marks/`).
+    @Default(false) bool frozen,
+
+    /// A Counselling flag in force, likewise.
+    @Default(false) bool flagged,
   }) = _FoundStudent;
 
   /// From JSON.

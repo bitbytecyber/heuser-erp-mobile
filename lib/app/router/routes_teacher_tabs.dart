@@ -72,6 +72,14 @@ class TeacherClassesRoute extends GoRouteData with $TeacherClassesRoute {
             ..add(const TimetableEvent.started()),
       child: Builder(
         builder: (context) => TimetablePage(
+          // A class that has started its day opens its register.
+          onClass: (k) {
+            final id = k.sessionId;
+            final day = DateTime.tryParse(k.date);
+            if (id == null || k.cancelled || day == null) return null;
+            if (day.isAfter(DateTime.now())) return null;
+            return () => TeacherRegisterRoute(session: id).push<void>(context);
+          },
           header: _ClassesHeader(
             title: t.title,
             searchLabel: t.findStudent,
@@ -198,7 +206,7 @@ class TeacherInboxRoute extends GoRouteData with $TeacherInboxRoute {
         NotificationsBloc(getIt<NotificationsRepository>())
           ..add(const NotificationsEvent.started()),
     child: NotificationsPage(
-      onOpenLink: (_) => const TeacherRoute().go(context),
+      onOpenLink: (link) => _openTeacherLink(context, link),
     ),
   );
 }

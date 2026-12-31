@@ -93,6 +93,15 @@ class Translations$common$en {
 	/// en: 'Try again'
 	String get retry => 'Try again';
 
+	/// en: 'Discard what you typed?'
+	String get discardTitle => 'Discard what you typed?';
+
+	/// en: 'Discard'
+	String get discard => 'Discard';
+
+	/// en: 'Keep editing'
+	String get keepEditing => 'Keep editing';
+
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
 
@@ -692,8 +701,8 @@ class Translations$notifications$en {
 	/// en: 'You're all caught up'
 	String get emptyTitle => 'You\'re all caught up';
 
-	/// en: 'Updates about your application will appear here.'
-	String get emptyBody => 'Updates about your application will appear here.';
+	/// en: 'New messages from the college will appear here.'
+	String get emptyBody => 'New messages from the college will appear here.';
 
 	/// en: 'Mark all read'
 	String get markAllRead => 'Mark all read';
@@ -1017,8 +1026,11 @@ class Translations$student$en {
 	/// en: 'Overall attendance'
 	String get overall => 'Overall attendance';
 
-	/// en: '{attended} of {delivered} classes'
-	String get ofClasses => '{attended} of {delivered} classes';
+	/// en: '(one) {{attended} of 1 class} (other) {{attended} of {n} classes}'
+	String ofClasses({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '{attended} of 1 class',
+		other: '{attended} of {n} classes',
+	);
 
 	/// en: 'Overall attendance {percent} percent'
 	String get percentSemantics => 'Overall attendance {percent} percent';
@@ -2216,6 +2228,12 @@ class Translations$counselling$en {
 
 	/// en: 'an assessment'
 	String get assessment => 'an assessment';
+
+	/// en: 'Tick this to go ahead, or pick another time.'
+	String get clashConfirm => 'Tick this to go ahead, or pick another time.';
+
+	/// en: 'That is a Sunday.'
+	String get sunday => 'That is a Sunday.';
 
 	/// en: 'Go ahead: the class is excused (with a counsellor)'
 	String get clashGoAhead => 'Go ahead: the class is excused (with a counsellor)';
@@ -4997,6 +5015,9 @@ class Translations$student$idCard$en {
 	/// en: 'The barcode will show once you are online.'
 	String get barcodeMissing => 'The barcode will show once you are online.';
 
+	/// en: 'No barcode yet. Ask the ID card office.'
+	String get noCardYet => 'No barcode yet. Ask the ID card office.';
+
 	/// en: 'Your ID card couldn't be loaded. Pull down to try again.'
 	String get loadFailed => 'Your ID card couldn\'t be loaded. Pull down to try again.';
 
@@ -5195,6 +5216,9 @@ class Translations$student$counselling$en {
 	/// en: 'Due {date}'
 	String get due => 'Due {date}';
 
+	/// en: 'The time to answer has passed. Your counsellor will be in touch.'
+	String get answerPassed => 'The time to answer has passed. Your counsellor will be in touch.';
+
 	/// en: 'Answer by {date}'
 	String get answerBy => 'Answer by {date}';
 
@@ -5285,8 +5309,11 @@ class Translations$student$crp$en {
 		other: 'Counts after {n} more classes',
 	);
 
-	/// en: '{attended} of {delivered} classes'
-	String get attendedOf => '{attended} of {delivered} classes';
+	/// en: '(one) {{attended} of 1 class} (other) {{attended} of {n} classes}'
+	String attendedOf({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '{attended} of 1 class',
+		other: '{attended} of {n} classes',
+	);
 
 	/// en: 'Fee {amount}'
 	String get feeDue => 'Fee {amount}';
@@ -7750,14 +7777,20 @@ class Translations$teacher$today$en {
 	/// en: '{date} · {campus}'
 	String get dateLine => '{date} · {campus}';
 
-	/// en: 'of {n} classes left'
-	String get classesLeft => 'of {n} classes left';
+	/// en: '(one) {of 1 class left} (other) {of {n} classes left}'
+	String classesLeft({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'of 1 class left',
+		other: 'of {n} classes left',
+	);
 
 	/// en: 'No classes today'
 	String get noClassesToday => 'No classes today';
 
-	/// en: '{left} of {n} classes left today'
-	String get figureLabel => '{left} of {n} classes left today';
+	/// en: '(one) {{left} of 1 class left today} (other) {{left} of {n} classes left today}'
+	String figureLabel({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '{left} of 1 class left today',
+		other: '{left} of {n} classes left today',
+	);
 
 	/// en: '(one) {class done today} (other) {classes done today}'
 	String classesDone({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
@@ -8083,8 +8116,11 @@ class Translations$teacher$register$en {
 	/// en: 'Send your marks first?'
 	String get leaveTitle => 'Send your marks first?';
 
-	/// en: 'You've marked {n} students since the last send.'
-	String get leaveMessage => 'You\'ve marked {n} students since the last send.';
+	/// en: '(one) {You've marked 1 student since the last send.} (other) {You've marked {n} students since the last send.}'
+	String leaveMessage({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'You\'ve marked 1 student since the last send.',
+		other: 'You\'ve marked {n} students since the last send.',
+	);
 
 	/// en: 'Send marks'
 	String get leaveSend => 'Send marks';
@@ -8398,11 +8434,17 @@ class Translations$teacher$students$en {
 	/// en: 'Attendance'
 	String get attendance => 'Attendance';
 
-	/// en: 'Overall {percent}% · {attended} of {delivered} classes'
-	String get overallLine => 'Overall {percent}% · {attended} of {delivered} classes';
+	/// en: '(one) {Overall {percent}% · {attended} of 1 class} (other) {Overall {percent}% · {attended} of {n} classes}'
+	String overallLine({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Overall {percent}% · {attended} of 1 class',
+		other: 'Overall {percent}% · {attended} of {n} classes',
+	);
 
-	/// en: 'Overall · {attended} of {delivered} classes, not counting yet'
-	String get overallNotYet => 'Overall · {attended} of {delivered} classes, not counting yet';
+	/// en: '(one) {Overall · {attended} of 1 class, not counting yet} (other) {Overall · {attended} of {n} classes, not counting yet}'
+	String overallNotYet({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Overall · {attended} of 1 class, not counting yet',
+		other: 'Overall · {attended} of {n} classes, not counting yet',
+	);
 
 	/// en: '{requirement}% needed in every subject'
 	String get required => '{requirement}% needed in every subject';
@@ -8987,8 +9029,11 @@ class Translations$teacher$changes$en {
 	/// en: 'The request window has closed, so the Dean decides this first.'
 	String get lateNote => 'The request window has closed, so the Dean decides this first.';
 
-	/// en: 'This student takes {n} subjects. Fewer than three needs the Dean's approval.'
-	String get fewSubjects => 'This student takes {n} subjects. Fewer than three needs the Dean\'s approval.';
+	/// en: '(one) {This student takes 1 subject. Fewer than three needs the Dean's approval.} (other) {This student takes {n} subjects. Fewer than three needs the Dean's approval.}'
+	String fewSubjects({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'This student takes 1 subject. Fewer than three needs the Dean\'s approval.',
+		other: 'This student takes {n} subjects. Fewer than three needs the Dean\'s approval.',
+	);
 
 	/// en: 'This student already has a request in progress. It is decided as one.'
 	String get openRequest => 'This student already has a request in progress. It is decided as one.';
@@ -10000,8 +10045,11 @@ class Translations$staffPortal$today$en {
 		other: 'of {total} students',
 	);
 
-	/// en: '{inNow} of {total} students are in college now'
-	String get figureLabel => '{inNow} of {total} students are in college now';
+	/// en: '(one) {{inNow} of 1 student is in college now} (other) {{inNow} of {n} students are in college now}'
+	String figureLabel({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '{inNow} of 1 student is in college now',
+		other: '{inNow} of {n} students are in college now',
+	);
 
 	/// en: '(one) {decision waiting on you} (other) {decisions waiting on you}'
 	String waitingFigure({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
@@ -11119,6 +11167,9 @@ extension on Translations {
 			'app.name' => 'Heuser',
 			'app.tagline' => 'Where learning knows no limits',
 			'common.retry' => 'Try again',
+			'common.discardTitle' => 'Discard what you typed?',
+			'common.discard' => 'Discard',
+			'common.keepEditing' => 'Keep editing',
 			'common.cancel' => 'Cancel',
 			'common.kContinue' => 'Continue',
 			'common.back' => 'Back',
@@ -11308,7 +11359,7 @@ extension on Translations {
 			'applications.trackerSoon' => 'Tracking arrives in the next update. Watch your email for now.',
 			'notifications.title' => 'Notifications',
 			'notifications.emptyTitle' => 'You\'re all caught up',
-			'notifications.emptyBody' => 'Updates about your application will appear here.',
+			'notifications.emptyBody' => 'New messages from the college will appear here.',
 			'notifications.markAllRead' => 'Mark all read',
 			'notifications.loadFailed' => 'Couldn\'t load your notifications',
 			'notifications.open' => 'Open',
@@ -11625,11 +11676,11 @@ extension on Translations {
 			'form.errors.req.parent_last_name' => 'Add their last name.',
 			'form.errors.req.parent_cnic' => 'Enter their 13-digit CNIC number.',
 			'form.errors.req.parent_mobile' => 'We need a number to call about your interview.',
+			_ => null,
+		} ?? switch (path) {
 			'form.errors.req.parent_email' => 'Add their email address.',
 			'form.errors.req.other' => 'Required.',
 			'form.errors.format.phone' => 'Enter a mobile number (not a landline) for the chosen country. For Pakistan: 0300 1234567.',
-			_ => null,
-		} ?? switch (path) {
 			'form.errors.format.email' => 'That doesn\'t look like an email address. Check for a typo, like name@example.com.',
 			'form.errors.format.cnic' => 'A CNIC or B-Form number has 13 digits, like 42101-1234567-8.',
 			'form.errors.teacher' => 'Pick a teacher for {subject}.',
@@ -11870,7 +11921,7 @@ extension on Translations {
 			'lock.reason' => 'Unlock Heuser',
 			'lock.enableReason' => 'Confirm it is you to turn on app lock',
 			'student.overall' => 'Overall attendance',
-			'student.ofClasses' => '{attended} of {delivered} classes',
+			'student.ofClasses' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '{attended} of 1 class', other: '{attended} of {n} classes', ), 
 			'student.percentSemantics' => 'Overall attendance {percent} percent',
 			'student.notCounting' => 'Your percentage counts after {n} more classes',
 			'student.noStanding' => 'Attendance figures will show here once term starts.',
@@ -11979,6 +12030,7 @@ extension on Translations {
 			'student.idCard.open' => 'Open the ID card full screen',
 			'student.idCard.stdId' => 'ID {id}',
 			'student.idCard.barcodeMissing' => 'The barcode will show once you are online.',
+			'student.idCard.noCardYet' => 'No barcode yet. Ask the ID card office.',
 			'student.idCard.loadFailed' => 'Your ID card couldn\'t be loaded. Pull down to try again.',
 			'student.idCard.close' => 'Close',
 			'student.leave.title' => 'Leave',
@@ -12038,6 +12090,7 @@ extension on Translations {
 			'student.counselling.fromSession' => 'From your {type} session · {date}',
 			'student.counselling.fromSessionTopic' => 'From your {type} session on {topic} · {date}',
 			'student.counselling.due' => 'Due {date}',
+			'student.counselling.answerPassed' => 'The time to answer has passed. Your counsellor will be in touch.',
 			'student.counselling.answerBy' => 'Answer by {date}',
 			'student.counselling.accept' => 'Accept',
 			'student.counselling.reject' => 'Reject',
@@ -12065,7 +12118,7 @@ extension on Translations {
 			'student.crp.apart' => 'CRP attendance is kept apart from your class attendance.',
 			'student.crp.crpPercent' => 'CRP attendance',
 			'student.crp.countsAfter' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Counts after 1 more class', other: 'Counts after {n} more classes', ), 
-			'student.crp.attendedOf' => '{attended} of {delivered} classes',
+			'student.crp.attendedOf' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '{attended} of 1 class', other: '{attended} of {n} classes', ), 
 			'student.crp.feeDue' => 'Fee {amount}',
 			'student.crp.payBy' => 'Pay the challan by {date} to keep the seat',
 			'student.crp.leave' => 'Leave',
@@ -12137,13 +12190,13 @@ extension on Translations {
 			'student.peer.yourClasses' => 'Classes you run',
 			'student.peer.noYourClasses' => 'No classes yet.',
 			'student.peer.newClass' => 'New class',
+			_ => null,
+		} ?? switch (path) {
 			'student.peer.rosterTitle' => 'Who joined',
 			'student.peer.nobody' => 'Nobody has joined yet.',
 			'student.peer.edit' => 'Edit',
 			'student.peer.cancelClass' => 'Cancel class',
 			'student.peer.cancelSession' => 'Cancel',
-			_ => null,
-		} ?? switch (path) {
 			'student.peer.cancelled' => 'Cancelled',
 			'student.peer.cancelledBecause' => 'Cancelled: {reason}',
 			'student.peer.reasonTitle' => 'Why is it cancelled?',
@@ -12651,13 +12704,13 @@ extension on Translations {
 			'student.library.available' => '{n} of {total} on the shelf',
 			'student.library.allOut' => 'All copies out',
 			'student.library.showMore' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Show 1 more', other: 'Show {n} more', ), 
+			_ => null,
+		} ?? switch (path) {
 			'student.library.catalogFailed' => 'Couldn\'t load the catalogue',
 			'gallery.row' => 'Gallery',
 			'gallery.title' => 'Gallery',
 			'gallery.searchHint' => 'Search albums',
 			'gallery.allYears' => 'All years',
-			_ => null,
-		} ?? switch (path) {
 			'gallery.loadFailedTitle' => 'Couldn\'t load the gallery',
 			'gallery.offTitle' => 'The gallery isn\'t available',
 			'gallery.offMessage' => 'The college has switched the gallery off for now.',
@@ -12995,9 +13048,9 @@ extension on Translations {
 			'teacher.refreshFailed' => 'Couldn\'t refresh. Showing what was loaded last.',
 			'teacher.today.title' => 'Today',
 			'teacher.today.dateLine' => '{date} · {campus}',
-			'teacher.today.classesLeft' => 'of {n} classes left',
+			'teacher.today.classesLeft' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'of 1 class left', other: 'of {n} classes left', ), 
 			'teacher.today.noClassesToday' => 'No classes today',
-			'teacher.today.figureLabel' => '{left} of {n} classes left today',
+			'teacher.today.figureLabel' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '{left} of 1 class left today', other: '{left} of {n} classes left today', ), 
 			'teacher.today.classesDone' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'class done today', other: 'classes done today', ), 
 			'teacher.today.doneLabel' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '1 class done today', other: '{n} classes done today', ), 
 			'teacher.today.needsYou' => 'Needs you',
@@ -13093,7 +13146,7 @@ extension on Translations {
 			'teacher.register.timeFuture' => 'Later than now',
 			'teacher.register.timeBeforeStart' => 'Before the door closed',
 			'teacher.register.leaveTitle' => 'Send your marks first?',
-			'teacher.register.leaveMessage' => 'You\'ve marked {n} students since the last send.',
+			'teacher.register.leaveMessage' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'You\'ve marked 1 student since the last send.', other: 'You\'ve marked {n} students since the last send.', ), 
 			'teacher.register.leaveSend' => 'Send marks',
 			'teacher.register.leaveDiscard' => 'Discard changes',
 			'teacher.register.loadFailed' => 'Couldn\'t load this register',
@@ -13165,13 +13218,13 @@ extension on Translations {
 			'teacher.queries.loadFailed' => 'Couldn\'t load the questions',
 			'teacher.queries.threadFailed' => 'Couldn\'t load this question',
 			'teacher.queries.replyHint' => 'Write a reply',
+			_ => null,
+		} ?? switch (path) {
 			'teacher.queries.send' => 'Send',
 			'teacher.queries.resolve' => 'Mark resolved',
 			'teacher.queries.reopen' => 'Reopen',
 			'teacher.queries.you' => 'You',
 			'teacher.queries.private' => 'Only you and the student see this',
-			_ => null,
-		} ?? switch (path) {
 			'teacher.queries.classVisible' => 'The class can see this question',
 			'teacher.queries.threadTitle' => 'Question',
 			'teacher.queries.listTitle' => 'From your students',
@@ -13188,8 +13241,8 @@ extension on Translations {
 			'teacher.students.alerts' => 'On the record',
 			'teacher.students.primary' => 'Main contact',
 			'teacher.students.attendance' => 'Attendance',
-			'teacher.students.overallLine' => 'Overall {percent}% · {attended} of {delivered} classes',
-			'teacher.students.overallNotYet' => 'Overall · {attended} of {delivered} classes, not counting yet',
+			'teacher.students.overallLine' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Overall {percent}% · {attended} of 1 class', other: 'Overall {percent}% · {attended} of {n} classes', ), 
+			'teacher.students.overallNotYet' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Overall · {attended} of 1 class, not counting yet', other: 'Overall · {attended} of {n} classes, not counting yet', ), 
 			'teacher.students.required' => '{requirement}% needed in every subject',
 			'teacher.me.teachingSection' => 'Teaching',
 			'teacher.me.studentsRow' => 'Find a student',
@@ -13365,7 +13418,7 @@ extension on Translations {
 			'teacher.changes.reasonHint' => 'Optional, for Counselling',
 			'teacher.changes.submit' => 'Send to Counselling',
 			'teacher.changes.lateNote' => 'The request window has closed, so the Dean decides this first.',
-			'teacher.changes.fewSubjects' => 'This student takes {n} subjects. Fewer than three needs the Dean\'s approval.',
+			'teacher.changes.fewSubjects' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'This student takes 1 subject. Fewer than three needs the Dean\'s approval.', other: 'This student takes {n} subjects. Fewer than three needs the Dean\'s approval.', ), 
 			'teacher.changes.openRequest' => 'This student already has a request in progress. It is decided as one.',
 			'teacher.changes.notEnrolled' => 'This student isn\'t enrolled this year.',
 			'teacher.changes.notTaught' => 'You don\'t teach this student a subject that can change.',
@@ -13679,13 +13732,13 @@ extension on Translations {
 			'counselling.shareExplainer' => 'Each reader is told. Sharing can be stopped at any time.',
 			'counselling.notShared' => 'Not shared.',
 			'counselling.share' => 'Share the private note',
+			_ => null,
+		} ?? switch (path) {
 			'counselling.unshare' => 'Stop sharing',
 			'counselling.unshareTitle' => 'Stop sharing with {target}?',
 			'counselling.unshareMessage' => 'They no longer read this private note. The record keeps that it was shared.',
 			'counselling.shareTitle' => 'Share the private note',
 			'counselling.shareLead' => 'Pick departments (everyone HR placed in them at the campus) or named staff.',
-			_ => null,
-		} ?? switch (path) {
 			'counselling.shareRequired' => 'Pick a department or a member of staff.',
 			'counselling.loadingOptions' => 'Loading who you can share with…',
 			'counselling.departments' => 'Departments',
@@ -13716,6 +13769,8 @@ extension on Translations {
 			'counselling.clashTitle' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'This is during a class', other: 'This is during {n} classes', ), 
 			'counselling.clashLine' => '{subject}, {from}–{to}',
 			'counselling.assessment' => 'an assessment',
+			'counselling.clashConfirm' => 'Tick this to go ahead, or pick another time.',
+			'counselling.sunday' => 'That is a Sunday.',
 			'counselling.clashGoAhead' => 'Go ahead: the class is excused (with a counsellor)',
 			'counselling.flaggedNow' => 'Flagged: {note}',
 			'counselling.freezeFormTitle' => 'Freeze the portal',
@@ -13921,7 +13976,7 @@ extension on Translations {
 			'staffPortal.today.dateLine' => '{date} · {campus}',
 			'staffPortal.today.inNow' => 'in college now',
 			'staffPortal.today.ofStudents' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'of {total} student', other: 'of {total} students', ), 
-			'staffPortal.today.figureLabel' => '{inNow} of {total} students are in college now',
+			'staffPortal.today.figureLabel' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '{inNow} of 1 student is in college now', other: '{inNow} of {n} students are in college now', ), 
 			'staffPortal.today.waitingFigure' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'decision waiting on you', other: 'decisions waiting on you', ), 
 			'staffPortal.today.nothingFigure' => 'Nothing is waiting on you',
 			'staffPortal.today.asOf' => 'Counted at {time}',
@@ -14191,6 +14246,8 @@ extension on Translations {
 			'announcements.reaches' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Reaches 1 person', other: 'Reaches {n} people', ), 
 			'announcements.pick' => 'Choose who it goes to',
 			'announcements.changeWho' => 'Change who',
+			_ => null,
+		} ?? switch (path) {
 			'announcements.alsoEmail' => 'Also send by email',
 			'announcements.alsoEmailHint' => 'On top of the app and the phone notification.',
 			'announcements.saveDraft' => 'Save draft',
@@ -14198,8 +14255,6 @@ extension on Translations {
 			'announcements.savedToast' => 'Draft saved. You can finish it here or on the web.',
 			'announcements.sentToast' => 'Announcement sent.',
 			'announcements.reachesNobody' => 'This reaches no one. Choose who it goes to first.',
-			_ => null,
-		} ?? switch (path) {
 			'announcements.waitForCount' => 'Still counting who this reaches. Try again in a moment.',
 			'announcements.pickTitle' => 'Who it goes to',
 			'announcements.tabPeople' => 'People',

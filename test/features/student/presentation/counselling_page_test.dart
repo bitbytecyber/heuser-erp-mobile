@@ -50,6 +50,7 @@ void main() {
     WidgetTester tester,
     _Repo repo, {
     double textScale = 1,
+    DateTime? now,
   }) async {
     iPhone(tester);
     await pumpPage(
@@ -58,12 +59,28 @@ void main() {
         create: (_) =>
             CounsellingBloc(repo, userId: 1)
               ..add(const CounsellingEvent.started()),
-        child: const CounsellingPage(),
+        // Before the fixture's answer-by day (2 Dec).
+        child: CounsellingPage(clock: () => now ?? DateTime(2026, 11, 30)),
       ),
       textScale: textScale,
     );
     return repo;
   }
+
+  testWidgets('past the answer-by day there is nothing to press', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      _Repo(res.ok(counsellingFixture('counselling'))),
+      now: DateTime(2026, 12, 3),
+    );
+    expect(find.text('Accept'), findsNothing);
+    expect(
+      find.textContaining('The time to answer has passed'),
+      findsNWidgets(3),
+    );
+  });
 
   testWidgets('counsellor, waiting commitments first, sessions (captured)', (
     tester,

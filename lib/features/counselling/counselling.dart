@@ -18,6 +18,7 @@ export 'presentation/sessions/session_cubits.dart';
 export 'presentation/sessions/session_form_page.dart';
 export 'presentation/sessions/session_page.dart';
 export 'presentation/sessions/share_sheet_page.dart';
+export 'presentation/shared_notes_link.dart';
 export 'presentation/students/freeze_form_page.dart';
 export 'presentation/students/my_students_page.dart';
 export 'presentation/students/recommend_form_page.dart';

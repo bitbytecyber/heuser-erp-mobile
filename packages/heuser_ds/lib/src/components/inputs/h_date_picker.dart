@@ -73,6 +73,8 @@ class HDatePicker extends StatelessWidget {
   final String format;
 
   Future<void> _open(BuildContext context) async {
+    // Or the keyboard of the field typed in last comes back on close.
+    FocusManager.instance.primaryFocus?.unfocus();
     final now = DateTime.now();
     final first = firstDate ?? DateTime(1900);
     final last = lastDate ?? DateTime(now.year + 10, 12, 31);

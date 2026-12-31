@@ -115,3 +115,20 @@ class WorkSharedNotesRoute extends GoRouteData with $WorkSharedNotesRoute {
     );
   }
 }
+
+/// Me → "Shared with me" for a viewer without `counselling.view`.
+Widget _sharedNotesLink(BuildContext context) {
+  final userId = _userId(context);
+  final repo = getIt<CounsellingRepository>();
+  return BlocProvider(
+    create: (_) => ReadCubit<SharedNotes>(
+      cached: () => repo.cachedShared(userId: userId),
+      fetch: () => repo.fetchShared(userId: userId),
+    )..start().ignore(),
+    child: Builder(
+      builder: (context) => SharedNotesLink(
+        onOpen: () => const WorkSharedNotesRoute().push<void>(context),
+      ),
+    ),
+  );
+}

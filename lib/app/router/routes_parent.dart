@@ -112,7 +112,11 @@ class ParentShellRoute extends StatefulShellRouteData {
   ) => PortalShell(
     spec: PortalShellSpec.parent,
     navigationShell: navigationShell,
-    onOpenLink: (_) => const ParentRoute().go(context),
+    onOpenLink: (link) {
+      if (!_openParentLink(context, link)) {
+        const ParentInboxRoute().go(context);
+      }
+    },
   );
 }
 

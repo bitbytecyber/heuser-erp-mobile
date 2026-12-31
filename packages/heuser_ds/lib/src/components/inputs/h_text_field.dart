@@ -186,6 +186,7 @@ class _HTextFieldState extends State<HTextField> {
 
   void _focusNextField() => focusNextTextField(_focus);
 
+
   @override
   void dispose() {
     _focus.removeListener(_onFocus);
@@ -220,7 +221,7 @@ class _HTextFieldState extends State<HTextField> {
               )
             : null);
 
-    return HFieldFrame(
+    final frame = HFieldFrame(
       label: widget.label,
       helper: widget.helper,
       error: widget.error,
@@ -247,41 +248,52 @@ class _HTextFieldState extends State<HTextField> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [?trailing, ?counter],
             ),
-      child: CupertinoTextField.borderless(
-        controller: _controller,
-        focusNode: _focus,
-        enabled: widget.enabled,
-        readOnly: widget.readOnly,
-        autofocus: widget.autofocus,
-        onTap: widget.onTap,
-        onChanged: widget.onChanged,
-        onSubmitted: widget.onSubmitted,
-        onEditingComplete: widget.textInputAction == TextInputAction.next
-            ? _focusNextField
-            : null,
-        keyboardType:
-            widget.keyboardType ?? (multiline ? TextInputType.multiline : null),
-        textInputAction: widget.textInputAction,
-        textCapitalization: widget.textCapitalization,
-        inputFormatters: widget.inputFormatters,
-        obscureText: widget.obscureText && _obscured,
-        maxLines: widget.maxLines,
-        minLines: widget.minLines,
-        maxLength: widget.maxLength,
-        autofillHints: widget.autofillHints,
-        enableSuggestions: widget.enableSuggestions,
-        autocorrect: widget.autocorrect,
-        cursorColor: c.brand,
-        padding: EdgeInsets.zero,
-        style: h.type.bodyLg.copyWith(
-          color: widget.enabled ? c.textPrimary : c.textTertiary,
+      child: Semantics(
+        label: widget.label,
+        child: CupertinoTextField.borderless(
+          controller: _controller,
+          focusNode: _focus,
+          enabled: widget.enabled,
+          readOnly: widget.readOnly,
+          autofocus: widget.autofocus,
+          onTap: widget.onTap,
+          onChanged: widget.onChanged,
+          onSubmitted: widget.onSubmitted,
+          onEditingComplete: widget.textInputAction == TextInputAction.next
+              ? _focusNextField
+              : null,
+          keyboardType:
+              widget.keyboardType ??
+              (multiline ? TextInputType.multiline : null),
+          textInputAction: widget.textInputAction,
+          textCapitalization: widget.textCapitalization,
+          inputFormatters: widget.inputFormatters,
+          obscureText: widget.obscureText && _obscured,
+          maxLines: widget.maxLines,
+          minLines: widget.minLines,
+          maxLength: widget.maxLength,
+          autofillHints: widget.autofillHints,
+          enableSuggestions: widget.enableSuggestions,
+          autocorrect: widget.autocorrect,
+          cursorColor: c.brand,
+          padding: EdgeInsets.zero,
+          style: h.type.bodyLg.copyWith(
+            color: widget.enabled ? c.textPrimary : c.textTertiary,
+          ),
+          placeholder: widget.hint,
+          placeholderStyle: h.type.bodyLg.copyWith(color: c.textTertiary),
+          textAlignVertical: multiline
+              ? TextAlignVertical.top
+              : TextAlignVertical.center,
         ),
-        placeholder: widget.hint,
-        placeholderStyle: h.type.bodyLg.copyWith(color: c.textTertiary),
-        textAlignVertical: multiline
-            ? TextAlignVertical.top
-            : TextAlignVertical.center,
       ),
+    );
+    return TextFieldTapTarget(
+      focus: _focus,
+      enabled: widget.enabled,
+      readOnly: widget.readOnly,
+      onTap: widget.onTap,
+      child: frame,
     );
   }
 }

@@ -26,6 +26,7 @@ TodayClass todayClassOf(MyClass c) => TodayClass(
   kind: c.kind,
   cancelled: c.cancelled,
   online: c.online,
+  sessionId: c.id,
 );
 
 /// [w] as a timetable week.

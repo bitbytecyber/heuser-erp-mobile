@@ -19,7 +19,10 @@ import 'package:heuser_erp_mobile/shared/student_record/presentation/widgets/ser
 /// [CounsellingBloc].
 class CounsellingPage extends StatelessWidget {
   /// Creates the page.
-  const CounsellingPage({super.key});
+  const CounsellingPage({this.clock = DateTime.now, super.key});
+
+  /// The clock (tests): no answering after the answer-by day.
+  final DateTime Function() clock;
 
   static const _placeholder = StudentCounselling(
     counsellor: 'Counsellor name',
@@ -155,6 +158,7 @@ class CounsellingPage extends StatelessWidget {
                 AwaitingCommitment(
                   c: x,
                   busy: busyId == x.id,
+                  expired: answerPassed(x.answerBy, clock()),
                   onAccept: () =>
                       bloc.add(CounsellingEvent.answered(x.id, accept: true)),
                   onReject: () => unawaited(reject(x)),

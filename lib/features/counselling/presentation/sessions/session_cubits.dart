@@ -9,6 +9,7 @@ import 'package:heuser_erp_mobile/features/counselling/domain/small_drafts.dart'
 import 'package:heuser_erp_mobile/shared/forms/action_cubit.dart';
 import 'package:heuser_erp_mobile/shared/forms/draft_form_cubit.dart';
 import 'package:heuser_erp_mobile/shared/forms/lookup_cubit.dart';
+import 'package:heuser_erp_mobile/shared/read/read_cubit.dart';
 
 /// A session's actions; each returns the session as it now stands.
 class SessionActions extends ActionCubit<CounsellingSession> {
@@ -67,6 +68,29 @@ class SessionFormCubit
 
   /// The time check for a proposal.
   final LookupCubit<CheckKey, SessionCheck> check;
+
+  /// A proposal over classes waits for "Go ahead" to be ticked; the card
+  /// says so, rather than the server's refusal landing off screen.
+  bool get unconfirmedClash {
+    final d = state.draft;
+    return d.mode == SessionMode.propose &&
+        !d.acknowledgeClash &&
+        switch (check.state) {
+          ReadReady(:final value) => value.classes.isNotEmpty,
+          _ => false,
+        };
+  }
+
+  @override
+  Future<void> submit() async {
+    if (unconfirmedClash) {
+      // A fresh state each press, so the card scrolls back into view.
+      emit(state.copyWith(checked: false));
+      emit(state.copyWith(checked: true));
+      return;
+    }
+    await super.submit();
+  }
 
   /// Re-checks the proposed time (after a change to the day, time or length).
   Future<void> recheck() {

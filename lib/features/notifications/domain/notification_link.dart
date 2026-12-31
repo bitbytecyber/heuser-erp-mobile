@@ -15,6 +15,20 @@ sealed class AppLink {
     final uri = Uri.tryParse(trimmed);
     if (uri == null) return null;
     final seg = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+    // Counselling: `/student/counselling` for the student, and
+    // `/dashboard/academics/counselling…` for staff.
+    final counselling = seg.indexOf('counselling');
+    if (counselling > 0) {
+      return switch (seg[counselling - 1]) {
+        'student' => const StudentCounsellingLink(),
+        'academics' => StaffCounsellingLink(
+          page: counselling + 1 < seg.length ? seg[counselling + 1] : '',
+        ),
+        _ => null,
+      };
+    }
+    final portal = _portalLink(seg);
+    if (portal != null) return portal;
     // The origin may carry a path prefix: look for the `apply` segment.
     final at = seg.indexOf('apply');
     if (at < 0) return null;
@@ -27,6 +41,69 @@ sealed class AppLink {
     final tab = uri.queryParameters['tab'];
     return ApplicationLink(id, tab: tab == null || tab.isEmpty ? null : tab);
   }
+
+  static PortalLink? _portalLink(List<String> seg) {
+    if (seg.contains('apply')) return null;
+    final staff = seg.indexOf('academics');
+    if (staff > 0 && seg[staff - 1] == 'dashboard') {
+      return PortalLink('staff', seg.sublist(staff + 1).join('/'));
+    }
+    final at = seg.indexWhere(const {'parent', 'student', 'teacher'}.contains);
+    if (at < 0) return null;
+    return PortalLink(seg[at], at + 1 < seg.length ? seg[at + 1] : '');
+  }
+}
+
+/// Another web-portal page: `/parent/leave`, `/student/crp`,
+/// `/dashboard/academics/attendance/leave` (portal `staff`). The portal's
+/// router decides whether the app has a screen for it.
+@immutable
+final class PortalLink extends AppLink {
+  /// Creates the link.
+  const PortalLink(this.portal, this.page);
+
+  /// `parent`, `student`, `teacher` or `staff`.
+  final String portal;
+
+  /// The path under the portal (empty for its home).
+  final String page;
+
+  @override
+  bool operator ==(Object other) =>
+      other is PortalLink && other.portal == portal && other.page == page;
+
+  @override
+  int get hashCode => Object.hash(portal, page);
+}
+
+/// The student's own counselling (sessions and commitments).
+@immutable
+final class StudentCounsellingLink extends AppLink {
+  /// Creates the link.
+  const StudentCounsellingLink();
+
+  @override
+  bool operator ==(Object other) => other is StudentCounsellingLink;
+
+  @override
+  int get hashCode => 1;
+}
+
+/// The staff counselling pages.
+@immutable
+final class StaffCounsellingLink extends AppLink {
+  /// Creates the link.
+  const StaffCounsellingLink({this.page = ''});
+
+  /// `shared`, `recommendations` or empty for the students list.
+  final String page;
+
+  @override
+  bool operator ==(Object other) =>
+      other is StaffCounsellingLink && other.page == page;
+
+  @override
+  int get hashCode => Object.hash('counselling', page);
 }
 
 /// The applications list.

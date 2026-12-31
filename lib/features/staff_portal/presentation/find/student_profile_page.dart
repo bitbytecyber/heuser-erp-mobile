@@ -60,6 +60,25 @@ class StudentProfilePage extends StatelessWidget {
                         style: HTextStyle.bodySm,
                         tone: HTextTone.secondary,
                       ),
+                    if (s.frozen || s.flagged) ...[
+                      HSpace.gap2,
+                      Wrap(
+                        spacing: HSpace.x2,
+                        runSpacing: HSpace.x2,
+                        children: [
+                          if (s.frozen)
+                            HStatusPill(
+                              Translations.of(context).counselling.frozenPill,
+                              tone: HTone.danger,
+                            ),
+                          if (s.flagged)
+                            HStatusPill(
+                              Translations.of(context).counselling.flaggedPill,
+                              tone: HTone.warning,
+                            ),
+                        ],
+                      ),
+                    ],
                   ],
                 ),
               ),

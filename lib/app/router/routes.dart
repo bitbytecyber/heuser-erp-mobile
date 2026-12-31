@@ -231,6 +231,7 @@ import 'package:heuser_erp_mobile/shared/student_record/presentation/widgets/tod
 import 'package:heuser_erp_mobile/shared/widgets/band_back_row.dart';
 
 part 'routes.g.dart';
+part 'portal_links.dart';
 part 'routes_applicant.dart';
 part 'routes_parent.dart';
 part 'routes_parent_account.dart';

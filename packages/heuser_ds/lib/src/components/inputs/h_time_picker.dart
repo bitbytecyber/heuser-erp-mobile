@@ -65,6 +65,8 @@ class HTimePicker extends StatelessWidget {
   }
 
   Future<void> _open(BuildContext context) async {
+    // Or the keyboard of the field typed in last comes back on close.
+    FocusManager.instance.primaryFocus?.unfocus();
     final use24 = MediaQuery.alwaysUse24HourFormatOf(context);
     var chosen = _at(value ?? (hour: 9, minute: 0));
     final picked = await HBottomSheet.show<DateTime>(

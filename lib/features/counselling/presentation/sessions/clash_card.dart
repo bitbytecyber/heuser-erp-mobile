@@ -18,6 +18,7 @@ class ClashCard extends StatelessWidget {
     required this.check,
     required this.acknowledged,
     required this.onAcknowledge,
+    this.mustConfirm = false,
     super.key,
   });
 
@@ -29,6 +30,9 @@ class ClashCard extends StatelessWidget {
 
   /// Confirms (or takes back) going ahead.
   final ValueChanged<bool> onAcknowledge;
+
+  /// Sending was tried without confirming.
+  final bool mustConfirm;
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +87,7 @@ class ClashCard extends StatelessWidget {
                   label: t.clashGoAhead,
                   onChanged: onAcknowledge,
                 ),
+                if (mustConfirm) _Shown(t.clashConfirm),
               ],
               if (value.counsellingFlag case final f?) ...[
                 HSpace.gap2,
@@ -108,4 +113,33 @@ class ClashCard extends StatelessWidget {
       },
     );
   }
+}
+
+/// An error that scrolls itself into view when it appears, clear of the
+/// pinned send button.
+class _Shown extends StatefulWidget {
+  const _Shown(this.message);
+  final String message;
+
+  @override
+  State<_Shown> createState() => _ShownState();
+}
+
+class _ShownState extends State<_Shown> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.6,
+        duration: context.h.motion.of(context.h.motion.standard),
+      ).ignore();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      HText(widget.message, style: HTextStyle.bodySm, tone: HTextTone.danger);
 }
