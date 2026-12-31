@@ -79,6 +79,13 @@ abstract class StudentBrief with _$StudentBrief {
 
     /// The fee account (the 360's `fees` section, likewise).
     FeesBrief? fees,
+
+    /// Portal frozen by their counsellor; only sent to those who may read
+    /// counselling (`counselling/marks/`).
+    @Default(false) bool frozen,
+
+    /// A Counselling flag in force, likewise.
+    @Default(false) bool flagged,
   }) = _StudentBrief;
 
   /// From the cached JSON.

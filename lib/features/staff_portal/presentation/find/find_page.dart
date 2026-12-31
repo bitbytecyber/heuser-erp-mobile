@@ -127,6 +127,17 @@ class _FindPageState extends State<FindPage> {
                           s.stdId,
                           if (s.status.isNotEmpty) s.status,
                         ].join(' · '),
+                        pill: s.frozen
+                            ? (
+                                label: t.counselling.frozenPill,
+                                tone: HTone.danger,
+                              )
+                            : s.flagged
+                            ? (
+                                label: t.counselling.flaggedPill,
+                                tone: HTone.warning,
+                              )
+                            : null,
                         onTap: () => widget.onOpen(s),
                       ),
                     ],

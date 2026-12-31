@@ -66,6 +66,9 @@ class StaffPortalApi {
   /// `students/summary/?search=`
   static const search = 'api/v1/students/summary/';
 
+  /// `subject-change/counselling/marks/?students=`
+  static const marks = 'api/v1/subject-change/counselling/marks/';
+
   /// `students/{id}/360/`
   static String profile(int id) => 'api/v1/students/$id/360/';
 
@@ -170,6 +173,23 @@ class StaffPortalApi {
             if (s is Map<String, dynamic>) FoundStudent.fromJson(s),
         ];
       });
+
+  /// `GET subject-change/counselling/marks/?students=1,2` (bare): which of
+  /// [ids] are frozen or flagged, by student ID. Refused for people who may
+  /// not read counselling.
+  Future<Result<Map<int, ({bool frozen, bool flagged})>>> fetchMarks(
+    List<int> ids,
+  ) => safeCall(() async {
+    final body = await _get(marks, {'students': ids.join(',')});
+    return {
+      for (final m in body['marks'] as List<dynamic>? ?? const [])
+        if (m is Map<String, dynamic>)
+          m['student'] as int: (
+            frozen: m['frozen'] == true,
+            flagged: m['flagged'] == true,
+          ),
+    };
+  });
 
   /// `GET students/{id}/360/?sections=…` (enveloped).
   Future<Result<StudentBrief>> fetchStudent(int id) => safeCall(

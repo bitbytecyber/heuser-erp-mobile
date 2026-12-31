@@ -65,8 +65,24 @@ class StudentFinderRepositoryImpl implements StudentFinderRepository {
   final CachedReads _cached;
 
   @override
-  Future<Result<List<FoundStudent>>> search(String query) =>
-      _api.searchStudents(query);
+  Future<Result<List<FoundStudent>>> search(String query) async {
+    final found = await _api.searchStudents(query);
+    final rows = found.valueOrNull;
+    if (rows == null || rows.isEmpty) return found;
+    // The tags are extra: refused or failed, the matches show without them.
+    final marks = (await _api.fetchMarks([for (final s in rows) s.id]))
+        .valueOrNull;
+    if (marks == null || marks.isEmpty) return found;
+    return found.map(
+      (all) => [
+        for (final s in all)
+          if (marks[s.id] case final m?)
+            s.copyWith(frozen: m.frozen, flagged: m.flagged)
+          else
+            s,
+      ],
+    );
+  }
 
   @override
   Future<StudentBrief?> cachedStudent(int id, {required int userId}) =>
@@ -75,10 +91,18 @@ class StudentFinderRepositoryImpl implements StudentFinderRepository {
   @override
   Future<Result<StudentBrief>> fetchStudent(int id, {required int userId}) =>
       _cached.fetch(_key(userId, 'student_$id'), () async {
-        final (brief, standing) = await (
+        final (brief, standing, marks) = await (
           _api.fetchStudent(id),
           _api.fetchStanding(id),
+          _api.fetchMarks([id]),
         ).wait;
-        return brief.map((b) => b.copyWith(attendance: standing.valueOrNull));
+        final mark = marks.valueOrNull?[id];
+        return brief.map(
+          (b) => b.copyWith(
+            attendance: standing.valueOrNull,
+            frozen: mark?.frozen ?? false,
+            flagged: mark?.flagged ?? false,
+          ),
+        );
       }, (v) => v.toJson());
 }

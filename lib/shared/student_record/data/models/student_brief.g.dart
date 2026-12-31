@@ -80,6 +80,8 @@ _StudentBrief _$StudentBriefFromJson(
   fees: json['fees'] == null
       ? null
       : FeesBrief.fromJson(json['fees'] as Map<String, dynamic>),
+  frozen: json['frozen'] as bool? ?? false,
+  flagged: json['flagged'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$StudentBriefToJson(_StudentBrief instance) =>
@@ -97,4 +99,6 @@ Map<String, dynamic> _$StudentBriefToJson(_StudentBrief instance) =>
       'contacts': instance.contacts,
       'discipline': instance.discipline?.toJson(),
       'fees': instance.fees?.toJson(),
+      'frozen': instance.frozen,
+      'flagged': instance.flagged,
     };

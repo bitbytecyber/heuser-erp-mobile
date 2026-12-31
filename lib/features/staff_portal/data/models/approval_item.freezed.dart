@@ -1013,7 +1013,10 @@ as List<String>,
 /// @nodoc
 mixin _$FoundStudent {
 
- int get id;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'std_id') String get stdId; String? get avatar;@JsonKey(name: 'database_status_display') String get status;
+ int get id;@JsonKey(name: 'full_name') String get fullName;@JsonKey(name: 'std_id') String get stdId; String? get avatar;@JsonKey(name: 'database_status_display') String get status;/// Portal frozen by their counsellor; only sent to those who may read
+/// counselling (`counselling/marks/`).
+ bool get frozen;/// A Counselling flag in force, likewise.
+ bool get flagged;
 /// Create a copy of FoundStudent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1027,20 +1030,20 @@ $FoundStudentCopyWith<FoundStudent> get copyWith => _$FoundStudentCopyWithImpl<F
 @override
 bool operator ==(Object other) {
   final _this = this as FoundStudent;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FoundStudent&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.stdId, _this.stdId) || other.stdId == _this.stdId)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.status, _this.status) || other.status == _this.status));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FoundStudent&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.stdId, _this.stdId) || other.stdId == _this.stdId)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.frozen, _this.frozen) || other.frozen == _this.frozen)&&(identical(other.flagged, _this.flagged) || other.flagged == _this.flagged));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as FoundStudent;
-  return Object.hash(runtimeType,_this.id,_this.fullName,_this.stdId,_this.avatar,_this.status);
+  return Object.hash(runtimeType,_this.id,_this.fullName,_this.stdId,_this.avatar,_this.status,_this.frozen,_this.flagged);
 }
 
 @override
 String toString() {
   final _this = this as FoundStudent;
-  return 'FoundStudent(id: ${_this.id}, fullName: ${_this.fullName}, stdId: ${_this.stdId}, avatar: ${_this.avatar}, status: ${_this.status})';
+  return 'FoundStudent(id: ${_this.id}, fullName: ${_this.fullName}, stdId: ${_this.stdId}, avatar: ${_this.avatar}, status: ${_this.status}, frozen: ${_this.frozen}, flagged: ${_this.flagged})';
 }
 
 
@@ -1051,7 +1054,7 @@ abstract mixin class $FoundStudentCopyWith<$Res>  {
   factory $FoundStudentCopyWith(FoundStudent value, $Res Function(FoundStudent) _then) = _$FoundStudentCopyWithImpl;
 @useResult
 $Res call({
- int id,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'std_id') String stdId, String? avatar,@JsonKey(name: 'database_status_display') String status
+ int id,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'std_id') String stdId, String? avatar,@JsonKey(name: 'database_status_display') String status, bool frozen, bool flagged
 });
 
 
@@ -1068,14 +1071,16 @@ class _$FoundStudentCopyWithImpl<$Res>
 
 /// Create a copy of FoundStudent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fullName = null,Object? stdId = null,Object? avatar = freezed,Object? status = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fullName = null,Object? stdId = null,Object? avatar = freezed,Object? status = null,Object? frozen = null,Object? flagged = null,}) {
   return _then(FoundStudent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,stdId: null == stdId ? _self.stdId : stdId // ignore: cast_nullable_to_non_nullable
 as String,avatar: freezed == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,
+as String,frozen: null == frozen ? _self.frozen : frozen // ignore: cast_nullable_to_non_nullable
+as bool,flagged: null == flagged ? _self.flagged : flagged // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -1160,10 +1165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'std_id')  String stdId,  String? avatar, @JsonKey(name: 'database_status_display')  String status)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'std_id')  String stdId,  String? avatar, @JsonKey(name: 'database_status_display')  String status,  bool frozen,  bool flagged)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FoundStudent() when $default != null:
-return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status);case _:
+return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status,_that.frozen,_that.flagged);case _:
   return orElse();
 
 }
@@ -1181,10 +1186,10 @@ return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'std_id')  String stdId,  String? avatar, @JsonKey(name: 'database_status_display')  String status)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'std_id')  String stdId,  String? avatar, @JsonKey(name: 'database_status_display')  String status,  bool frozen,  bool flagged)  $default,) {final _that = this;
 switch (_that) {
 case _FoundStudent():
-return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status);case _:
+return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status,_that.frozen,_that.flagged);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1201,10 +1206,10 @@ return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'std_id')  String stdId,  String? avatar, @JsonKey(name: 'database_status_display')  String status)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'full_name')  String fullName, @JsonKey(name: 'std_id')  String stdId,  String? avatar, @JsonKey(name: 'database_status_display')  String status,  bool frozen,  bool flagged)?  $default,) {final _that = this;
 switch (_that) {
 case _FoundStudent() when $default != null:
-return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status);case _:
+return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status,_that.frozen,_that.flagged);case _:
   return null;
 
 }
@@ -1216,7 +1221,7 @@ return $default(_that.id,_that.fullName,_that.stdId,_that.avatar,_that.status);c
 @JsonSerializable()
 
 class _FoundStudent implements FoundStudent {
-  const _FoundStudent({required this.id, @JsonKey(name: 'full_name') this.fullName = '', @JsonKey(name: 'std_id') this.stdId = '', this.avatar, @JsonKey(name: 'database_status_display') this.status = ''});
+  const _FoundStudent({required this.id, @JsonKey(name: 'full_name') this.fullName = '', @JsonKey(name: 'std_id') this.stdId = '', this.avatar, @JsonKey(name: 'database_status_display') this.status = '', this.frozen = false, this.flagged = false});
   factory _FoundStudent.fromJson(Map<String, dynamic> json) => _$FoundStudentFromJson(json);
 
 @override final  int id;
@@ -1224,6 +1229,11 @@ class _FoundStudent implements FoundStudent {
 @override@JsonKey(name: 'std_id') final  String stdId;
 @override final  String? avatar;
 @override@JsonKey(name: 'database_status_display') final  String status;
+/// Portal frozen by their counsellor; only sent to those who may read
+/// counselling (`counselling/marks/`).
+@override@JsonKey() final  bool frozen;
+/// A Counselling flag in force, likewise.
+@override@JsonKey() final  bool flagged;
 
 /// Create a copy of FoundStudent
 /// with the given fields replaced by the non-null parameter values.
@@ -1238,18 +1248,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FoundStudent&&(identical(other.id, id) || other.id == id)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.stdId, stdId) || other.stdId == stdId)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FoundStudent&&(identical(other.id, id) || other.id == id)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.stdId, stdId) || other.stdId == stdId)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.status, status) || other.status == status)&&(identical(other.frozen, frozen) || other.frozen == frozen)&&(identical(other.flagged, flagged) || other.flagged == flagged));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,fullName,stdId,avatar,status);
+    return Object.hash(runtimeType,id,fullName,stdId,avatar,status,frozen,flagged);
 }
 
 @override
 String toString() {
-    return 'FoundStudent(id: $id, fullName: $fullName, stdId: $stdId, avatar: $avatar, status: $status)';
+    return 'FoundStudent(id: $id, fullName: $fullName, stdId: $stdId, avatar: $avatar, status: $status, frozen: $frozen, flagged: $flagged)';
 }
 
 
@@ -1260,7 +1270,7 @@ abstract mixin class _$FoundStudentCopyWith<$Res> implements $FoundStudentCopyWi
   factory _$FoundStudentCopyWith(_FoundStudent value, $Res Function(_FoundStudent) _then) = __$FoundStudentCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'std_id') String stdId, String? avatar,@JsonKey(name: 'database_status_display') String status
+ int id,@JsonKey(name: 'full_name') String fullName,@JsonKey(name: 'std_id') String stdId, String? avatar,@JsonKey(name: 'database_status_display') String status, bool frozen, bool flagged
 });
 
 
@@ -1277,14 +1287,16 @@ class __$FoundStudentCopyWithImpl<$Res>
 
 /// Create a copy of FoundStudent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? fullName = null,Object? stdId = null,Object? avatar = freezed,Object? status = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? fullName = null,Object? stdId = null,Object? avatar = freezed,Object? status = null,Object? frozen = null,Object? flagged = null,}) {
   return _then(_FoundStudent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
 as String,stdId: null == stdId ? _self.stdId : stdId // ignore: cast_nullable_to_non_nullable
 as String,avatar: freezed == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,
+as String,frozen: null == frozen ? _self.frozen : frozen // ignore: cast_nullable_to_non_nullable
+as bool,flagged: null == flagged ? _self.flagged : flagged // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

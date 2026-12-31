@@ -857,7 +857,10 @@ mixin _$StudentBrief {
  List<String> get contacts;/// Discipline records (the 360's `discipline` section; `null` when it
 /// was not asked for or the viewer may not see it).
  DisciplineBrief? get discipline;/// The fee account (the 360's `fees` section, likewise).
- FeesBrief? get fees;
+ FeesBrief? get fees;/// Portal frozen by their counsellor; only sent to those who may read
+/// counselling (`counselling/marks/`).
+ bool get frozen;/// A Counselling flag in force, likewise.
+ bool get flagged;
 /// Create a copy of StudentBrief
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -871,20 +874,20 @@ $StudentBriefCopyWith<StudentBrief> get copyWith => _$StudentBriefCopyWithImpl<S
 @override
 bool operator ==(Object other) {
   final _this = this as StudentBrief;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StudentBrief&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.stdId, _this.stdId) || other.stdId == _this.stdId)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.gender, _this.gender) || other.gender == _this.gender)&&(identical(other.campusName, _this.campusName) || other.campusName == _this.campusName)&&const DeepCollectionEquality().equals(other.guardians, _this.guardians)&&const DeepCollectionEquality().equals(other.alerts, _this.alerts)&&(identical(other.attendance, _this.attendance) || other.attendance == _this.attendance)&&const DeepCollectionEquality().equals(other.contacts, _this.contacts)&&(identical(other.discipline, _this.discipline) || other.discipline == _this.discipline)&&(identical(other.fees, _this.fees) || other.fees == _this.fees));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StudentBrief&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.stdId, _this.stdId) || other.stdId == _this.stdId)&&(identical(other.fullName, _this.fullName) || other.fullName == _this.fullName)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.gender, _this.gender) || other.gender == _this.gender)&&(identical(other.campusName, _this.campusName) || other.campusName == _this.campusName)&&const DeepCollectionEquality().equals(other.guardians, _this.guardians)&&const DeepCollectionEquality().equals(other.alerts, _this.alerts)&&(identical(other.attendance, _this.attendance) || other.attendance == _this.attendance)&&const DeepCollectionEquality().equals(other.contacts, _this.contacts)&&(identical(other.discipline, _this.discipline) || other.discipline == _this.discipline)&&(identical(other.fees, _this.fees) || other.fees == _this.fees)&&(identical(other.frozen, _this.frozen) || other.frozen == _this.frozen)&&(identical(other.flagged, _this.flagged) || other.flagged == _this.flagged));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as StudentBrief;
-  return Object.hash(runtimeType,_this.id,_this.stdId,_this.fullName,_this.avatar,_this.status,_this.gender,_this.campusName,const DeepCollectionEquality().hash(_this.guardians),const DeepCollectionEquality().hash(_this.alerts),_this.attendance,const DeepCollectionEquality().hash(_this.contacts),_this.discipline,_this.fees);
+  return Object.hash(runtimeType,_this.id,_this.stdId,_this.fullName,_this.avatar,_this.status,_this.gender,_this.campusName,const DeepCollectionEquality().hash(_this.guardians),const DeepCollectionEquality().hash(_this.alerts),_this.attendance,const DeepCollectionEquality().hash(_this.contacts),_this.discipline,_this.fees,_this.frozen,_this.flagged);
 }
 
 @override
 String toString() {
   final _this = this as StudentBrief;
-  return 'StudentBrief(id: ${_this.id}, stdId: ${_this.stdId}, fullName: ${_this.fullName}, avatar: ${_this.avatar}, status: ${_this.status}, gender: ${_this.gender}, campusName: ${_this.campusName}, guardians: ${_this.guardians}, alerts: ${_this.alerts}, attendance: ${_this.attendance}, contacts: ${_this.contacts}, discipline: ${_this.discipline}, fees: ${_this.fees})';
+  return 'StudentBrief(id: ${_this.id}, stdId: ${_this.stdId}, fullName: ${_this.fullName}, avatar: ${_this.avatar}, status: ${_this.status}, gender: ${_this.gender}, campusName: ${_this.campusName}, guardians: ${_this.guardians}, alerts: ${_this.alerts}, attendance: ${_this.attendance}, contacts: ${_this.contacts}, discipline: ${_this.discipline}, fees: ${_this.fees}, frozen: ${_this.frozen}, flagged: ${_this.flagged})';
 }
 
 
@@ -895,7 +898,7 @@ abstract mixin class $StudentBriefCopyWith<$Res>  {
   factory $StudentBriefCopyWith(StudentBrief value, $Res Function(StudentBrief) _then) = _$StudentBriefCopyWithImpl;
 @useResult
 $Res call({
- int id,@JsonKey(name: 'std_id') String stdId,@JsonKey(name: 'full_name') String fullName, String? avatar, String status, String gender,@JsonKey(name: 'campus_name') String campusName, List<GuardianBrief> guardians, List<String> alerts, AttendanceStanding? attendance, List<String> contacts, DisciplineBrief? discipline, FeesBrief? fees
+ int id,@JsonKey(name: 'std_id') String stdId,@JsonKey(name: 'full_name') String fullName, String? avatar, String status, String gender,@JsonKey(name: 'campus_name') String campusName, List<GuardianBrief> guardians, List<String> alerts, AttendanceStanding? attendance, List<String> contacts, DisciplineBrief? discipline, FeesBrief? fees, bool frozen, bool flagged
 });
 
 
@@ -912,7 +915,7 @@ class _$StudentBriefCopyWithImpl<$Res>
 
 /// Create a copy of StudentBrief
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? stdId = null,Object? fullName = null,Object? avatar = freezed,Object? status = null,Object? gender = null,Object? campusName = null,Object? guardians = null,Object? alerts = null,Object? attendance = freezed,Object? contacts = null,Object? discipline = freezed,Object? fees = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? stdId = null,Object? fullName = null,Object? avatar = freezed,Object? status = null,Object? gender = null,Object? campusName = null,Object? guardians = null,Object? alerts = null,Object? attendance = freezed,Object? contacts = null,Object? discipline = freezed,Object? fees = freezed,Object? frozen = null,Object? flagged = null,}) {
   return _then(StudentBrief(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,stdId: null == stdId ? _self.stdId : stdId // ignore: cast_nullable_to_non_nullable
@@ -927,7 +930,9 @@ as List<String>,attendance: freezed == attendance ? _self.attendance : attendanc
 as AttendanceStanding?,contacts: null == contacts ? _self.contacts : contacts // ignore: cast_nullable_to_non_nullable
 as List<String>,discipline: freezed == discipline ? _self.discipline : discipline // ignore: cast_nullable_to_non_nullable
 as DisciplineBrief?,fees: freezed == fees ? _self.fees : fees // ignore: cast_nullable_to_non_nullable
-as FeesBrief?,
+as FeesBrief?,frozen: null == frozen ? _self.frozen : frozen // ignore: cast_nullable_to_non_nullable
+as bool,flagged: null == flagged ? _self.flagged : flagged // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 /// Create a copy of StudentBrief
@@ -1048,10 +1053,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'std_id')  String stdId, @JsonKey(name: 'full_name')  String fullName,  String? avatar,  String status,  String gender, @JsonKey(name: 'campus_name')  String campusName,  List<GuardianBrief> guardians,  List<String> alerts,  AttendanceStanding? attendance,  List<String> contacts,  DisciplineBrief? discipline,  FeesBrief? fees)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'std_id')  String stdId, @JsonKey(name: 'full_name')  String fullName,  String? avatar,  String status,  String gender, @JsonKey(name: 'campus_name')  String campusName,  List<GuardianBrief> guardians,  List<String> alerts,  AttendanceStanding? attendance,  List<String> contacts,  DisciplineBrief? discipline,  FeesBrief? fees,  bool frozen,  bool flagged)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StudentBrief() when $default != null:
-return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_that.gender,_that.campusName,_that.guardians,_that.alerts,_that.attendance,_that.contacts,_that.discipline,_that.fees);case _:
+return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_that.gender,_that.campusName,_that.guardians,_that.alerts,_that.attendance,_that.contacts,_that.discipline,_that.fees,_that.frozen,_that.flagged);case _:
   return orElse();
 
 }
@@ -1069,10 +1074,10 @@ return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'std_id')  String stdId, @JsonKey(name: 'full_name')  String fullName,  String? avatar,  String status,  String gender, @JsonKey(name: 'campus_name')  String campusName,  List<GuardianBrief> guardians,  List<String> alerts,  AttendanceStanding? attendance,  List<String> contacts,  DisciplineBrief? discipline,  FeesBrief? fees)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id, @JsonKey(name: 'std_id')  String stdId, @JsonKey(name: 'full_name')  String fullName,  String? avatar,  String status,  String gender, @JsonKey(name: 'campus_name')  String campusName,  List<GuardianBrief> guardians,  List<String> alerts,  AttendanceStanding? attendance,  List<String> contacts,  DisciplineBrief? discipline,  FeesBrief? fees,  bool frozen,  bool flagged)  $default,) {final _that = this;
 switch (_that) {
 case _StudentBrief():
-return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_that.gender,_that.campusName,_that.guardians,_that.alerts,_that.attendance,_that.contacts,_that.discipline,_that.fees);case _:
+return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_that.gender,_that.campusName,_that.guardians,_that.alerts,_that.attendance,_that.contacts,_that.discipline,_that.fees,_that.frozen,_that.flagged);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1089,10 +1094,10 @@ return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'std_id')  String stdId, @JsonKey(name: 'full_name')  String fullName,  String? avatar,  String status,  String gender, @JsonKey(name: 'campus_name')  String campusName,  List<GuardianBrief> guardians,  List<String> alerts,  AttendanceStanding? attendance,  List<String> contacts,  DisciplineBrief? discipline,  FeesBrief? fees)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id, @JsonKey(name: 'std_id')  String stdId, @JsonKey(name: 'full_name')  String fullName,  String? avatar,  String status,  String gender, @JsonKey(name: 'campus_name')  String campusName,  List<GuardianBrief> guardians,  List<String> alerts,  AttendanceStanding? attendance,  List<String> contacts,  DisciplineBrief? discipline,  FeesBrief? fees,  bool frozen,  bool flagged)?  $default,) {final _that = this;
 switch (_that) {
 case _StudentBrief() when $default != null:
-return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_that.gender,_that.campusName,_that.guardians,_that.alerts,_that.attendance,_that.contacts,_that.discipline,_that.fees);case _:
+return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_that.gender,_that.campusName,_that.guardians,_that.alerts,_that.attendance,_that.contacts,_that.discipline,_that.fees,_that.frozen,_that.flagged);case _:
   return null;
 
 }
@@ -1104,7 +1109,7 @@ return $default(_that.id,_that.stdId,_that.fullName,_that.avatar,_that.status,_t
 @JsonSerializable()
 
 class _StudentBrief implements StudentBrief {
-  const _StudentBrief({required this.id, @JsonKey(name: 'std_id') this.stdId = '', @JsonKey(name: 'full_name') this.fullName = '', this.avatar, this.status = '', this.gender = '', @JsonKey(name: 'campus_name') this.campusName = '',  List<GuardianBrief> guardians = const <GuardianBrief>[],  List<String> alerts = const <String>[], this.attendance,  List<String> contacts = const <String>[], this.discipline, this.fees}): _guardians = guardians,_alerts = alerts,_contacts = contacts;
+  const _StudentBrief({required this.id, @JsonKey(name: 'std_id') this.stdId = '', @JsonKey(name: 'full_name') this.fullName = '', this.avatar, this.status = '', this.gender = '', @JsonKey(name: 'campus_name') this.campusName = '',  List<GuardianBrief> guardians = const <GuardianBrief>[],  List<String> alerts = const <String>[], this.attendance,  List<String> contacts = const <String>[], this.discipline, this.fees, this.frozen = false, this.flagged = false}): _guardians = guardians,_alerts = alerts,_contacts = contacts;
   factory _StudentBrief.fromJson(Map<String, dynamic> json) => _$StudentBriefFromJson(json);
 
 @override final  int id;
@@ -1143,6 +1148,11 @@ class _StudentBrief implements StudentBrief {
 @override final  DisciplineBrief? discipline;
 /// The fee account (the 360's `fees` section, likewise).
 @override final  FeesBrief? fees;
+/// Portal frozen by their counsellor; only sent to those who may read
+/// counselling (`counselling/marks/`).
+@override@JsonKey() final  bool frozen;
+/// A Counselling flag in force, likewise.
+@override@JsonKey() final  bool flagged;
 
 /// Create a copy of StudentBrief
 /// with the given fields replaced by the non-null parameter values.
@@ -1157,18 +1167,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StudentBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.stdId, stdId) || other.stdId == stdId)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.status, status) || other.status == status)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.campusName, campusName) || other.campusName == campusName)&&const DeepCollectionEquality().equals(other.guardians, _guardians)&&const DeepCollectionEquality().equals(other.alerts, _alerts)&&(identical(other.attendance, attendance) || other.attendance == attendance)&&const DeepCollectionEquality().equals(other.contacts, _contacts)&&(identical(other.discipline, discipline) || other.discipline == discipline)&&(identical(other.fees, fees) || other.fees == fees));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StudentBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.stdId, stdId) || other.stdId == stdId)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.status, status) || other.status == status)&&(identical(other.gender, gender) || other.gender == gender)&&(identical(other.campusName, campusName) || other.campusName == campusName)&&const DeepCollectionEquality().equals(other.guardians, _guardians)&&const DeepCollectionEquality().equals(other.alerts, _alerts)&&(identical(other.attendance, attendance) || other.attendance == attendance)&&const DeepCollectionEquality().equals(other.contacts, _contacts)&&(identical(other.discipline, discipline) || other.discipline == discipline)&&(identical(other.fees, fees) || other.fees == fees)&&(identical(other.frozen, frozen) || other.frozen == frozen)&&(identical(other.flagged, flagged) || other.flagged == flagged));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,stdId,fullName,avatar,status,gender,campusName,const DeepCollectionEquality().hash(_guardians),const DeepCollectionEquality().hash(_alerts),attendance,const DeepCollectionEquality().hash(_contacts),discipline,fees);
+    return Object.hash(runtimeType,id,stdId,fullName,avatar,status,gender,campusName,const DeepCollectionEquality().hash(_guardians),const DeepCollectionEquality().hash(_alerts),attendance,const DeepCollectionEquality().hash(_contacts),discipline,fees,frozen,flagged);
 }
 
 @override
 String toString() {
-    return 'StudentBrief(id: $id, stdId: $stdId, fullName: $fullName, avatar: $avatar, status: $status, gender: $gender, campusName: $campusName, guardians: $guardians, alerts: $alerts, attendance: $attendance, contacts: $contacts, discipline: $discipline, fees: $fees)';
+    return 'StudentBrief(id: $id, stdId: $stdId, fullName: $fullName, avatar: $avatar, status: $status, gender: $gender, campusName: $campusName, guardians: $guardians, alerts: $alerts, attendance: $attendance, contacts: $contacts, discipline: $discipline, fees: $fees, frozen: $frozen, flagged: $flagged)';
 }
 
 
@@ -1179,7 +1189,7 @@ abstract mixin class _$StudentBriefCopyWith<$Res> implements $StudentBriefCopyWi
   factory _$StudentBriefCopyWith(_StudentBrief value, $Res Function(_StudentBrief) _then) = __$StudentBriefCopyWithImpl;
 @override @useResult
 $Res call({
- int id,@JsonKey(name: 'std_id') String stdId,@JsonKey(name: 'full_name') String fullName, String? avatar, String status, String gender,@JsonKey(name: 'campus_name') String campusName, List<GuardianBrief> guardians, List<String> alerts, AttendanceStanding? attendance, List<String> contacts, DisciplineBrief? discipline, FeesBrief? fees
+ int id,@JsonKey(name: 'std_id') String stdId,@JsonKey(name: 'full_name') String fullName, String? avatar, String status, String gender,@JsonKey(name: 'campus_name') String campusName, List<GuardianBrief> guardians, List<String> alerts, AttendanceStanding? attendance, List<String> contacts, DisciplineBrief? discipline, FeesBrief? fees, bool frozen, bool flagged
 });
 
 
@@ -1196,7 +1206,7 @@ class __$StudentBriefCopyWithImpl<$Res>
 
 /// Create a copy of StudentBrief
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? stdId = null,Object? fullName = null,Object? avatar = freezed,Object? status = null,Object? gender = null,Object? campusName = null,Object? guardians = null,Object? alerts = null,Object? attendance = freezed,Object? contacts = null,Object? discipline = freezed,Object? fees = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? stdId = null,Object? fullName = null,Object? avatar = freezed,Object? status = null,Object? gender = null,Object? campusName = null,Object? guardians = null,Object? alerts = null,Object? attendance = freezed,Object? contacts = null,Object? discipline = freezed,Object? fees = freezed,Object? frozen = null,Object? flagged = null,}) {
   return _then(_StudentBrief(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,stdId: null == stdId ? _self.stdId : stdId // ignore: cast_nullable_to_non_nullable
@@ -1211,7 +1221,9 @@ as List<String>,attendance: freezed == attendance ? _self.attendance : attendanc
 as AttendanceStanding?,contacts: null == contacts ? _self._contacts : contacts // ignore: cast_nullable_to_non_nullable
 as List<String>,discipline: freezed == discipline ? _self.discipline : discipline // ignore: cast_nullable_to_non_nullable
 as DisciplineBrief?,fees: freezed == fees ? _self.fees : fees // ignore: cast_nullable_to_non_nullable
-as FeesBrief?,
+as FeesBrief?,frozen: null == frozen ? _self.frozen : frozen // ignore: cast_nullable_to_non_nullable
+as bool,flagged: null == flagged ? _self.flagged : flagged // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

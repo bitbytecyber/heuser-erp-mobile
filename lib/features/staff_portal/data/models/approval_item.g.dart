@@ -160,6 +160,8 @@ _FoundStudent _$FoundStudentFromJson(Map<String, dynamic> json) =>
       stdId: json['std_id'] as String? ?? '',
       avatar: json['avatar'] as String?,
       status: json['database_status_display'] as String? ?? '',
+      frozen: json['frozen'] as bool? ?? false,
+      flagged: json['flagged'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$FoundStudentToJson(_FoundStudent instance) =>
@@ -169,4 +171,6 @@ Map<String, dynamic> _$FoundStudentToJson(_FoundStudent instance) =>
       'std_id': instance.stdId,
       'avatar': instance.avatar,
       'database_status_display': instance.status,
+      'frozen': instance.frozen,
+      'flagged': instance.flagged,
     };
