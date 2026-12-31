@@ -13,7 +13,12 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) {
   return AlchemistConfig.runWithConfig(
     config: const AlchemistConfig(
       platformGoldensConfig: PlatformGoldensConfig(enabled: false),
-      ciGoldensConfig: CiGoldensConfig(renderShadows: true),
+      // Curved edges still differ by a few pixels between machines (at most
+      // 0.01% seen), so allow 0.02% rather than keep pictures per platform.
+      ciGoldensConfig: CiGoldensConfig(
+        renderShadows: true,
+        diffThreshold: 0.0002,
+      ),
     ),
     run: () => Future.sync(testMain),
   );
